@@ -5,7 +5,7 @@ app: pitto-kigen
 primary: 冷蔵庫 アプリ 家族 共有
 publishedAt: 2026-10-12
 image: /guide/reizoko-kazoku-kyoyu/eyecatch.webp
-imageAlt: "「冷蔵庫の中身を家族と共有できるアプリ」の解説記事のアイキャッチ。ピッと期限の使い方ガイド"
+imageAlt: "冷蔵庫の前で、親子がスマホを一緒にのぞき込む後ろ姿の写真に「冷蔵庫を家族で共有」の文字"
 updatedAt: 2026-10-12
 faq:
   - q: 家族と共有するのにアカウント登録は必要？

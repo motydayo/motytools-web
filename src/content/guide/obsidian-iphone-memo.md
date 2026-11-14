@@ -5,7 +5,7 @@ app: memomail
 primary: obsidian iphone メモ 素早く
 publishedAt: 2026-10-12
 image: /guide/obsidian-iphone-memo/eyecatch.webp
-imageAlt: "「iPhoneからObsidianに素早くメモする方法」の解説記事のアイキャッチ。メモびゅんの使い方ガイド"
+imageAlt: "ノートパソコンの前でスマホにすばやくメモを打つ手元の写真に「素早くメモする」の文字"
 updatedAt: 2026-10-12
 faq:
   - q: ObsidianのiPhoneアプリは起動が遅いですか？

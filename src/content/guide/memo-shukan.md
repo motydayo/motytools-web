@@ -5,7 +5,7 @@ app: memomail
 primary: メモ 習慣
 publishedAt: 2026-10-12
 image: /guide/memo-shukan/eyecatch.webp
-imageAlt: "「メモを取る習慣のつけ方」の解説記事のアイキャッチ。メモびゅんの使い方ガイド"
+imageAlt: "朝の机で、小さなノートにペンで書き込む手元とコーヒーの写真に「メモの習慣」の文字"
 updatedAt: 2026-10-12
 faq:
   - q: メモの習慣は何から始めればよいですか？

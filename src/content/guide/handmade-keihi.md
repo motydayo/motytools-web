@@ -5,7 +5,7 @@ app: tsukulog
 primary: ハンドメイド 経費 になるもの
 publishedAt: 2026-10-12
 image: /guide/handmade-keihi/eyecatch.webp
-imageAlt: "「ハンドメイドの経費になるもの一覧」の解説記事のアイキャッチ。つくログの使い方ガイド"
+imageAlt: "作業机に並ぶ材料の袋、梱包資材、道具と、レシートの束の写真に「手作り販売の経費」の文字"
 updatedAt: 2026-10-12
 faq:
   - q: 材料を買った年に全部経費にできますか？

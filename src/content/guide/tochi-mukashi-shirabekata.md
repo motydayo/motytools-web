@@ -5,7 +5,7 @@ app: machi-anzen-map
 primary: 土地 昔 調べ方
 publishedAt: 2026-10-12
 image: /guide/tochi-mukashi-shirabekata/eyecatch.webp
-imageAlt: "「土地の昔を調べる方法」の解説記事のアイキャッチ。まちの安全マップの使い方ガイド"
+imageAlt: "昔の田んぼの面影が残る住宅地の風景と、遠くの川と山の写真に「土地の昔を調べる」の文字"
 updatedAt: 2026-10-12
 faq:
   - q: 昔田んぼだった土地は地盤が弱いですか？

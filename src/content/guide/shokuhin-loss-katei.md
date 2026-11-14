@@ -5,7 +5,7 @@ app: pitto-kigen
 primary: 食品ロス 家庭 でできること
 publishedAt: 2026-10-12
 image: /guide/shokuhin-loss-katei/eyecatch.webp
-imageAlt: "「食品ロスを家庭で減らすためにできること」の解説記事のアイキャッチ。ピッと期限の使い方ガイド"
+imageAlt: "冷蔵庫から少ししなびた野菜を取り出し、使い切ろうとする手元の写真に「家庭の食品ロス」の文字"
 updatedAt: 2026-10-29
 faq:
   - q: 家庭の食品ロスの量は？

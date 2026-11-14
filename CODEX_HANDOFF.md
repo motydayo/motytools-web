@@ -146,3 +146,9 @@
 - 既存 yachin-tainou-taiou.md に督促状の記事への文中リンクを1本追加（updatedAt据え置き）。
 - 点検: 記事ごとに別担当が一次資料（国税庁・e-Gov・消費者庁・日本郵便・裁判所・Instagram/Microsoft/Google公式ヘルプ）で照合と日本語校閲、題は別担当が題だけで判定。
 - 次の確認: **11/25（14日後）と12/9（28日後）** に8本のURL検査と表示回数を見る。8本のうち4本以上が「登録済み」なら第2段（16本）へ。2本未満なら止めて外部リンク不足の手当てを優先（計画 PLAN.md §3・§9）。
+
+## 2026-11-14 アイキャッチを写真に差し替え
+- /guide/ 全130本のアイキャッチを、画像生成で作った実写風の写真に差し替え（文字は記事の題材の短い言葉と「motytools」の2つだけ。題や数字を並べた文字カードはやめた）。ファイル名は同じ `public/guide/<slug>/eyecatch.webp`（1200x630・300KB以下、130本で約9MB）、`imageAlt` は写真の説明文に書き換え。
+- 旧 `scripts/gen-guide-eyecatch*.mjs`（文字カード）は削除。置くのは `node scripts/place-guide-eyecatch.mjs <slug> <画像> "<imageAlt>"`。`scripts/check-guide-images.mjs` は上限を60KB→300KBにし、画像の無い記事でビルドを止める検品はそのまま。
+- 真相メモ: 9本の共有画像 `public/buzzmeter/og/<slug>.png` を写真（「真相メモ」入り）に差し替え。文字カードだった記事先頭の2枚（`images/onicha-discussion.svg`・`images/stealth-marketing.svg`）は同じ名前のまま写真を埋め込んだSVGにし、alt を書き換え。`scripts/patch-buzzmeter-og.mjs` は既存の og 画像を上書きしないように変更。
+- npm run build OK（guide アイキャッチ検品 130本 OK）。本番は未反映（`npm run deploy` で出る）。

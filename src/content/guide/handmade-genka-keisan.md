@@ -5,7 +5,7 @@ app: tsukulog
 primary: ハンドメイド 原価計算
 publishedAt: 2026-10-12
 image: /guide/handmade-genka-keisan/eyecatch.webp
-imageAlt: "「ハンドメイドの原価計算のやり方」の解説記事のアイキャッチ。つくログの使い方ガイド"
+imageAlt: "作業机の上の布・糸・ボタン・ビーズなどの材料と、電卓を使う手元の写真に「手作り品の原価計算」の文字"
 updatedAt: 2026-10-12
 faq:
   - q: 材料の仕入れの送料は原価に入れますか？

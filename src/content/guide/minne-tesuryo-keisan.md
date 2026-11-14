@@ -5,7 +5,7 @@ app: tsukulog
 primary: minne 手数料 計算
 publishedAt: 2026-10-12
 image: /guide/minne-tesuryo-keisan/eyecatch.webp
-imageAlt: "「minneの手数料の計算方法」の解説記事のアイキャッチ。つくログの使い方ガイド"
+imageAlt: "作業机で完成した手作りの小物を小箱に詰める手元と電卓の写真に「手作り作品の手取り」の文字"
 updatedAt: 2026-10-12
 faq:
   - q: minneの手数料は何%ですか？

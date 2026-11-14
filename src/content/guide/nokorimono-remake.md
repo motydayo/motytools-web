@@ -5,7 +5,7 @@ app: arumono-recipe
 primary: 残り物 リメイク レシピ
 publishedAt: 2026-10-12
 image: /guide/nokorimono-remake/eyecatch.webp
-imageAlt: "「残り物リメイクレシピ」の解説記事のアイキャッチ。あるものレシピの使い方ガイド"
+imageAlt: "前日のカレーをアレンジして作ったカレーうどんと、残り物の鍋の写真に「残り物リメイク」の文字"
 updatedAt: 2026-10-12
 faq:
   - q: 残ったカレーは、常温で置いておいてもいいですか？

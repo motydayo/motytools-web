@@ -5,7 +5,7 @@ app: machi-anzen-map
 primary: 防犯 アプリ おすすめ
 publishedAt: 2026-10-12
 image: /guide/bouhan-app-hikaku/eyecatch.webp
-imageAlt: "「防犯アプリおすすめ比較」の解説記事のアイキャッチ。まちの安全マップの使い方ガイド"
+imageAlt: "夕方の住宅街を歩く親子の後ろ姿と、親の手にあるスマホの写真に「防犯アプリ比較」の文字"
 updatedAt: 2026-10-12
 faq:
   - q: 警察の公式の防犯アプリはありますか？

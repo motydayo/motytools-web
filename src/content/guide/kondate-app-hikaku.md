@@ -5,7 +5,7 @@ app: arumono-recipe
 primary: 献立 アプリ おすすめ
 publishedAt: 2026-10-12
 image: /guide/kondate-app-hikaku/eyecatch.webp
-imageAlt: "「献立アプリおすすめ比較」の解説記事のアイキャッチ。あるものレシピの使い方ガイド"
+imageAlt: "台所の壁際で、スマホを見ながら今日の献立を考える人の手元と、並べた野菜の写真に「献立アプリ比較」の文字"
 updatedAt: 2026-10-12
 faq:
   - q: 無料で使える献立アプリはありますか？

@@ -5,7 +5,7 @@ app: arumono-recipe
 primary: 材料 から レシピ 検索
 publishedAt: 2026-10-12
 image: /guide/zairyo-kara-recipe-kensaku/eyecatch.webp
-imageAlt: "「材料からレシピを検索する方法」の解説記事のアイキャッチ。あるものレシピの使い方ガイド"
+imageAlt: "台所のカウンターに並ぶ食材と、スマホで検索する手元の写真に「材料からレシピ検索」の文字"
 updatedAt: 2026-10-12
 faq:
   - q: 複数の材料でレシピを検索すると、何も出ません。どうすればいいですか？

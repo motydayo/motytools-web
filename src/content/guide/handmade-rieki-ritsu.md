@@ -5,7 +5,7 @@ app: tsukulog
 primary: ハンドメイド 利益率
 publishedAt: 2026-10-12
 image: /guide/handmade-rieki-ritsu/eyecatch.webp
-imageAlt: "「ハンドメイドの利益率の計算と目安」の解説記事のアイキャッチ。つくログの使い方ガイド"
+imageAlt: "完成した手作りのバッグと、電卓とノートを前に考える作り手の手元の写真に「手作り品の利益率」の文字"
 updatedAt: 2026-10-12
 faq:
   - q: ハンドメイドの利益率の平均はどれくらいですか？

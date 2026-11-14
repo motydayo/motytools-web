@@ -5,7 +5,7 @@ app: machi-anzen-map
 primary: 声かけ事案 とは
 publishedAt: 2026-10-12
 image: /guide/koegake-jian/eyecatch.webp
-imageAlt: "「声かけ事案とは？警察が公表する理由と不審者情報の読み方」の解説記事のアイキャッチ。まちの安全マップの使い方ガイド"
+imageAlt: "夕方の住宅街の道を歩く子どもの後ろ姿と、遠くから見守る保護者の写真に「声かけ事案とは」の文字"
 updatedAt: 2026-10-12
 faq:
   - q: 声かけ事案は犯罪ですか？

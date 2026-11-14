@@ -5,7 +5,7 @@ app: pitto-kigen
 primary: 冷凍 保存 期限 目安
 publishedAt: 2026-10-12
 image: /guide/reitou-hozon-kigen/eyecatch.webp
-imageAlt: "「冷凍保存の期限の目安」の解説記事のアイキャッチ。ピッと期限の使い方ガイド"
+imageAlt: "冷凍庫の中に整然と並ぶ保存袋に入った肉・魚・ご飯・野菜の写真に「冷凍保存の期限」の文字"
 updatedAt: 2026-10-29
 faq:
   - q: 冷凍した肉はいつまで食べられますか？

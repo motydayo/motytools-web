@@ -5,7 +5,7 @@ app: arumono-recipe
 primary: 余り 野菜 レシピ
 publishedAt: 2026-10-12
 image: /guide/amari-yasai-recipe/eyecatch.webp
-imageAlt: "「余り野菜を使い切るレシピ」の解説記事のアイキャッチ。あるものレシピの使い方ガイド"
+imageAlt: "木のまな板に、少しずつ残ったにんじん・キャベツ・玉ねぎ・ピーマンと、湯気の立つ野菜スープの鍋の写真に「余り野菜を使い切る」の文字"
 updatedAt: 2026-10-12
 faq:
   - q: しなびた野菜は使えますか？

@@ -5,7 +5,7 @@ app: arumono-recipe
 primary: 余り物 ご飯 レシピ
 publishedAt: 2026-10-12
 image: /guide/amarimono-gohan-recipe/eyecatch.webp
-imageAlt: "「余り物とご飯で作るレシピ」の解説記事のアイキャッチ。あるものレシピの使い方ガイド"
+imageAlt: "フライパンで炒めた具だくさんのチャーハンと、残り物の具材が入った小皿の写真に「余り物とご飯」の文字"
 updatedAt: 2026-10-29
 faq:
   - q: 冷蔵庫に入れたご飯は、いつまで使えますか？

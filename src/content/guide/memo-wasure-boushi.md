@@ -5,7 +5,7 @@ app: memomail
 primary: メモ 忘れ 防止
 publishedAt: 2026-10-12
 image: /guide/memo-wasure-boushi/eyecatch.webp
-imageAlt: "「メモしたのに忘れる人へ」の解説記事のアイキャッチ。メモびゅんの使い方ガイド"
+imageAlt: "冷蔵庫や机に貼られたたくさんの無地の付せんを見て考え込む人の後ろ姿の写真に「メモしたのに忘れる」の文字"
 updatedAt: 2026-10-12
 faq:
   - q: メモを見返す習慣をつけるには？

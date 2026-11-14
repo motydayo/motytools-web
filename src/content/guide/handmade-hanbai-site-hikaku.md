@@ -5,7 +5,7 @@ app: tsukulog
 primary: ハンドメイド 販売サイト 手数料 比較
 publishedAt: 2026-10-12
 image: /guide/handmade-hanbai-site-hikaku/eyecatch.webp
-imageAlt: "「ハンドメイド販売サイトの手数料比較」の解説記事のアイキャッチ。つくログの使い方ガイド"
+imageAlt: "作業机で、手作りの雑貨を撮影するスマホの手元の写真に「販売サイトの手数料」の文字"
 updatedAt: 2026-10-12
 faq:
   - q: 一番手数料が安いのはどこですか？

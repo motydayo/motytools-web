@@ -5,7 +5,7 @@ app: memomail
 primary: アイデア メモ アプリ
 publishedAt: 2026-10-12
 image: /guide/idea-memo-app/eyecatch.webp
-imageAlt: "「アイデアメモアプリおすすめ」の解説記事のアイキャッチ。メモびゅんの使い方ガイド"
+imageAlt: "カフェでふと思いついてスマホにメモを打つ手元と、電球のようにきらめく光の写真に「アイデアメモ」の文字"
 updatedAt: 2026-10-29
 faq:
   - q: 一番速くメモできるアプリはどれですか？

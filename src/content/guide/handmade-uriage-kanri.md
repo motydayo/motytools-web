@@ -5,7 +5,7 @@ app: tsukulog
 primary: ハンドメイド 売上 管理
 publishedAt: 2026-10-12
 image: /guide/handmade-uriage-kanri/eyecatch.webp
-imageAlt: "「ハンドメイドの売上管理表の作り方」の解説記事のアイキャッチ。つくログの使い方ガイド"
+imageAlt: "ノートパソコンで表を付ける作り手の手元と、横に積まれた発送前の小包の写真に「売上管理表」の文字"
 updatedAt: 2026-10-12
 faq:
   - q: 売上管理表に必要な項目は？

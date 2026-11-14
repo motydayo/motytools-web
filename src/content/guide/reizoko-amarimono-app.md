@@ -5,7 +5,7 @@ app: arumono-recipe
 primary: 冷蔵庫 余り物 レシピ アプリ
 publishedAt: 2026-10-12
 image: /guide/reizoko-amarimono-app/eyecatch.webp
-imageAlt: "「冷蔵庫の余り物でレシピがわかるアプリ比較」の解説記事のアイキャッチ。あるものレシピの使い方ガイド"
+imageAlt: "開いた冷蔵庫の前で、スマホを手にレシピを探す人の手元の写真に「余り物からレシピ」の文字"
 updatedAt: 2026-10-12
 faq:
   - q: 冷蔵庫の中身から献立を考えてくれる無料アプリはありますか？

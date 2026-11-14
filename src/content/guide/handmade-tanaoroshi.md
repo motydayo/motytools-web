@@ -5,7 +5,7 @@ app: tsukulog
 primary: ハンドメイド 確定申告 棚卸し
 publishedAt: 2026-10-12
 image: /guide/handmade-tanaoroshi/eyecatch.webp
-imageAlt: "「ハンドメイドの棚卸しのやり方」の解説記事のアイキャッチ。つくログの使い方ガイド"
+imageAlt: "棚に並んだ手作り作品と材料の箱を数えながら確認する人の後ろ姿と手元の写真に「手作り品の棚卸し」の文字"
 updatedAt: 2026-10-12
 faq:
   - q: 棚卸しは必ずやりますか？

@@ -5,7 +5,7 @@ app: pitto-kigen
 primary: 非常食 賞味期限 管理
 publishedAt: 2026-10-12
 image: /guide/hijoushoku-kigen-kanri/eyecatch.webp
-imageAlt: "「非常食の賞味期限管理」の解説記事のアイキャッチ。ピッと期限の使い方ガイド"
+imageAlt: "棚に並ぶ保存水のボトルや缶詰、レトルト食品の非常食を点検する手元の写真に「非常食の期限管理」の文字"
 updatedAt: 2026-10-29
 faq:
   - q: 非常食の賞味期限はどのくらい？

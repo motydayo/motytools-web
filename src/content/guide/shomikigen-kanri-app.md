@@ -5,7 +5,7 @@ app: pitto-kigen
 primary: 賞味期限 管理 アプリ おすすめ
 publishedAt: 2026-10-12
 image: /guide/shomikigen-kanri-app/eyecatch.webp
-imageAlt: "「賞味期限管理アプリおすすめ比較」の解説記事のアイキャッチ。ピッと期限の使い方ガイド"
+imageAlt: "冷蔵庫の前でスマホを操作する手元と、並んだ食品の写真に「期限管理アプリ」の文字"
 updatedAt: 2026-10-12
 faq:
   - q: 無料で使える賞味期限管理アプリは？

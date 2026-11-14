@@ -5,7 +5,7 @@ app: tsukulog
 primary: アクセサリー 原価 計算
 publishedAt: 2026-10-12
 image: /guide/accessory-genka-keisan/eyecatch.webp
-imageAlt: "「ハンドメイドアクセサリーの原価計算」の解説記事のアイキャッチ。つくログの使い方ガイド"
+imageAlt: "作業机の上に並ぶ手作りのピアスと天然石ビーズ、小さなパーツ、ペンチ、電卓を使う手元の写真に「アクセサリーの原価」の文字"
 updatedAt: 2026-10-12
 faq:
   - q: ピアスの値段は原価の何倍ですか？

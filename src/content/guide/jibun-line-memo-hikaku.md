@@ -5,7 +5,7 @@ app: memomail
 primary: 自分 に LINE メモ
 publishedAt: 2026-10-12
 image: /guide/jibun-line-memo-hikaku/eyecatch.webp
-imageAlt: "「LINEのKeepメモで自分にメモを送る方法」の解説記事のアイキャッチ。メモびゅんの使い方ガイド"
+imageAlt: "ソファでスマホにメッセージを打つ手元と、横に置かれた付せんの写真に「自分にメモを送る」の文字"
 updatedAt: 2026-10-12
 faq:
   - q: Keepメモが見つかりません。どこにありますか？

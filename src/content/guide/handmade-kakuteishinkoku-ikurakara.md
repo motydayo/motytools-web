@@ -5,7 +5,7 @@ app: tsukulog
 primary: ハンドメイド 確定申告 いくらから
 publishedAt: 2026-10-12
 image: /guide/handmade-kakuteishinkoku-ikurakara/eyecatch.webp
-imageAlt: "「ハンドメイドの確定申告はいくらから？立場別の早見表つき」の解説記事のアイキャッチ。つくログの使い方ガイド"
+imageAlt: "手作り雑貨が並ぶ棚の前の机で、領収書とノートを整理する手元の写真に「手作り販売の確定申告」の文字"
 updatedAt: 2026-10-29
 faq:
   - q: ハンドメイドの売上が20万円以下なら申告は不要ですか？

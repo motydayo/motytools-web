@@ -5,7 +5,7 @@ app: tsukulog
 primary: ハンドメイド 値段 決め方
 publishedAt: 2026-10-12
 image: /guide/handmade-nedan-kimekata/eyecatch.webp
-imageAlt: "「ハンドメイドの値段の決め方」の解説記事のアイキャッチ。つくログの使い方ガイド"
+imageAlt: "手作りの陶器のカップに、無地の小さな値札タグを付けようとする手元の写真に「手作り品の値段」の文字"
 updatedAt: 2026-10-12
 faq:
   - q: ハンドメイドは原価の何倍が目安ですか？

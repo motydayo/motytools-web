@@ -5,7 +5,7 @@ app: machi-anzen-map
 primary: 不審者情報 マップ
 publishedAt: 2026-10-12
 image: /guide/fushinsha-joho-map/eyecatch.webp
-imageAlt: "「不審者情報をマップで見る方法」の解説記事のアイキャッチ。まちの安全マップの使い方ガイド"
+imageAlt: "住宅街の歩道で、スマホを見ながら周りを確かめる保護者の後ろ姿の写真に「不審者情報を地図で」の文字"
 updatedAt: 2026-10-12
 faq:
   - q: 不審者情報をリアルタイムで見られますか？

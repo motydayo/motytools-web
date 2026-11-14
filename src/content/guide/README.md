@@ -37,7 +37,7 @@ draft: false
 | `updatedAt` | 任意 | 更新日。書き直したら必ず更新する（サイトマップと「◯月◯日更新」に出る） |
 | `faq` | 任意 | よくある質問。`q` と `a` の組を3〜5個。**`a` はプレーンテキストだけ**（リンク・太字・HTMLは書かない。構造化データにそのまま入るため） |
 | `draft` | 任意 | `true` にすると公開されない（一覧・サイトマップからも消える） |
-| `image` / `imageAlt` | 新規は必須 | アイキャッチ。`image: /guide/<slug>/eyecatch.webp`（1200x630・WebP・60KB以下。`public/guide/<slug>/` に置く）、`imageAlt` は画像に写るものと文字を説明する文（10〜160字）。記事の先頭と og:image に出る。draft 以外の全記事で、無いとビルドが止まる（自動生成は `node scripts/gen-guide-eyecatch-auto.mjs <slug>`。`npm run guide:images` で単独検品） |
+| `image` / `imageAlt` | 新規は必須 | アイキャッチ。`image: /guide/<slug>/eyecatch.webp`（1200x630・WebP・300KB以下。`public/guide/<slug>/` に置く）、`imageAlt` は画像に写るものと文字を説明する文（10〜160字）。記事の先頭と og:image に出る。draft 以外の全記事で、無いとビルドが止まる。画像は実写風のイメージ写真で、文字は記事の題材の短い言葉と「motytools」の2つだけ（画像生成で一度に作る。題や数字を並べた文字カードは作らない）。置くのは `node scripts/place-guide-eyecatch.mjs <slug> <画像> "<imageAlt>"`、`npm run guide:images` で単独検品 |
 | `noindex` | 任意 | `true` にすると検索に出さない（`noindex,follow`・サイトマップから外す）。ページと一覧のリンクは残る。2026-10-17 の記事監査で69本に付けた（docs/guide-audit-2026-10-17.tsv）。戻すときは行ごと消す |
 
 ## 3. 本文

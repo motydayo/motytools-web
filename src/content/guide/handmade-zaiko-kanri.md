@@ -5,7 +5,7 @@ app: tsukulog
 primary: ハンドメイド 在庫管理
 publishedAt: 2026-10-12
 image: /guide/handmade-zaiko-kanri/eyecatch.webp
-imageAlt: "「ハンドメイドの在庫管理のやり方」の解説記事のアイキャッチ。つくログの使い方ガイド"
+imageAlt: "透明な収納ケースに色ごとに整理されたビーズや布の材料と、それを並べる手元の写真に「在庫管理のやり方」の文字"
 updatedAt: 2026-10-12
 faq:
   - q: 材料の在庫管理に向くアプリはありますか？

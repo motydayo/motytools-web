@@ -5,7 +5,7 @@ app: machi-anzen-map
 primary: 行政処分 業者 調べ方
 publishedAt: 2026-10-12
 image: /guide/gyosei-shobun-shirabekata/eyecatch.webp
-imageAlt: "「業者の行政処分の調べ方」の解説記事のアイキャッチ。まちの安全マップの使い方ガイド"
+imageAlt: "自宅のリビングで、ノートパソコンで業者を調べる人の手元の写真に「業者の行政処分」の文字"
 updatedAt: 2026-10-12
 faq:
   - q: 業者の処分歴は無料で調べられますか？

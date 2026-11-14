@@ -5,7 +5,7 @@ app: arumono-recipe
 primary: 余り物 パスタ
 publishedAt: 2026-10-12
 image: /guide/amarimono-pasta/eyecatch.webp
-imageAlt: "「冷蔵庫の余り物で作るパスタ」の解説記事のアイキャッチ。あるものレシピの使い方ガイド"
+imageAlt: "冷蔵庫の余り野菜とベーコンで作ったパスタをフライパンからお皿に盛る手元の写真に「余り物でパスタ」の文字"
 updatedAt: 2026-10-12
 faq:
   - q: 余り物パスタで失敗しないコツは何ですか？

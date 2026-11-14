@@ -5,7 +5,7 @@ app: ooya-note
 primary: 家賃管理 エクセル アプリ
 publishedAt: 2026-10-12
 image: /guide/yachin-kanri-excel-app/eyecatch.webp
-imageAlt: "「家賃管理をエクセルからアプリに変える方法」の解説記事のアイキャッチ。大家ノートの使い方ガイド"
+imageAlt: "机の上のノートパソコンとスマホ、アパートの鍵の写真に「エクセルからアプリへ」の文字"
 updatedAt: 2026-10-12
 faq:
   - q: エクセルの家賃管理表をそのまま取り込めますか？

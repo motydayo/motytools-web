@@ -5,7 +5,7 @@ app: machi-anzen-map
 primary: 通学路 安全 点検 チェックリスト
 publishedAt: 2026-10-12
 image: /guide/tsugakuro-anzen-tenken/eyecatch.webp
-imageAlt: "「通学路の安全点検チェックリスト」の解説記事のアイキャッチ。まちの安全マップの使い方ガイド"
+imageAlt: "朝の通学路を、クリップボードを手に歩いて確かめる保護者の後ろ姿の写真に「通学路の安全点検」の文字"
 updatedAt: 2026-10-12
 faq:
   - q: 通学路の点検はいつやるとよいですか？

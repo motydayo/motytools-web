@@ -5,7 +5,7 @@ app: tsukulog
 primary: クリーマ 手数料 計算
 publishedAt: 2026-10-12
 image: /guide/creema-tesuryo-keisan/eyecatch.webp
-imageAlt: "「Creema（クリーマ）の手数料の計算方法」の解説記事のアイキャッチ。つくログの使い方ガイド"
+imageAlt: "梱包前の手作りの布小物と封筒、電卓を使う手元の写真に「手作り作品の手数料」の文字"
 updatedAt: 2026-10-12
 faq:
   - q: Creemaの手数料は何%ですか？

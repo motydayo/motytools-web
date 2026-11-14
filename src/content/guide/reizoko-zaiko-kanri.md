@@ -5,7 +5,7 @@ app: pitto-kigen
 primary: 冷蔵庫 在庫 管理
 publishedAt: 2026-10-12
 image: /guide/reizoko-zaiko-kanri/eyecatch.webp
-imageAlt: "「冷蔵庫の在庫管理のやり方」の解説記事のアイキャッチ。ピッと期限の使い方ガイド"
+imageAlt: "冷蔵庫の扉に貼られた無地のホワイトボードと、ペンを持つ手元の写真に「冷蔵庫の在庫管理」の文字"
 updatedAt: 2026-10-12
 faq:
   - q: 冷蔵庫の在庫管理は何から始めればいい？

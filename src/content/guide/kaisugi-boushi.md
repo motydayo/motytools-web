@@ -5,7 +5,7 @@ app: pitto-kigen
 primary: 食品 買いすぎ 防止
 publishedAt: 2026-10-12
 image: /guide/kaisugi-boushi/eyecatch.webp
-imageAlt: "「食品の買いすぎを防ぐ方法」の解説記事のアイキャッチ。ピッと期限の使い方ガイド"
+imageAlt: "台所で、同じ食材が二つずつ入った買い物袋を見て困った様子の人の手元の写真に「買いすぎを防ぐ」の文字"
 updatedAt: 2026-10-29
 faq:
   - q: 二重買いを防ぐ一番簡単な方法は？

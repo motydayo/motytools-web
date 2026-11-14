@@ -5,7 +5,7 @@ app: machi-anzen-map
 primary: 引っ越し 治安 調べ方
 publishedAt: 2026-10-12
 image: /guide/hikkoshi-chian-shirabekata/eyecatch.webp
-imageAlt: "「引っ越し先の治安の調べ方」の解説記事のアイキャッチ。まちの安全マップの使い方ガイド"
+imageAlt: "新しい街の駅前の商店街を歩く人の後ろ姿と、肩にかけたバッグの写真に「引っ越し先の治安」の文字"
 updatedAt: 2026-10-12
 faq:
   - q: 引っ越し先の治安を無料で調べるには？

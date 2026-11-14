@@ -5,7 +5,7 @@ app: pitto-kigen
 primary: ローリングストック 管理
 publishedAt: 2026-10-12
 image: /guide/rolling-stock-kanri/eyecatch.webp
-imageAlt: "「ローリングストックの管理方法」の解説記事のアイキャッチ。ピッと期限の使い方ガイド"
+imageAlt: "台所の棚に並ぶ缶詰やレトルト食品を、手前に古い物を回して並べ替える手元の写真に「ローリングストック」の文字"
 updatedAt: 2026-10-12
 faq:
   - q: ローリングストックは何日分必要ですか？

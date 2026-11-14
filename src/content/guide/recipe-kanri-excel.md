@@ -6,7 +6,7 @@ primary: レシピ 管理 エクセル
 publishedAt: 2026-11-11
 updatedAt: 2026-11-11
 image: /guide/recipe-kanri-excel/eyecatch.webp
-imageAlt: 「レシピ管理表 材料で探せる」の文字と、料理名・主な材料・時間・評価の列が並ぶ表の見本。「キャベツ」で探して2品が色付きで表示されている
+imageAlt: "台所近くのテーブルでノートパソコンに表を作る手元と、料理本の写真に「レシピ管理表」の文字"
 faq:
   - q: FILTER関数が使えない古いExcelでもテンプレートは動きますか？
     a: 配布しているテンプレートはFILTER関数を使わず、IF・SEARCH・INDEX・MATCHなど古くからある関数だけで作っています。そのためFILTER関数の無い版のExcelでも動きます。FILTER関数はMicrosoftのヘルプによるとMicrosoft 365やExcel 2021以降などで使えます。

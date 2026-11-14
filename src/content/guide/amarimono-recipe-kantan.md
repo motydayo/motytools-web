@@ -5,7 +5,7 @@ app: arumono-recipe
 primary: 余り物 レシピ 簡単
 publishedAt: 2026-10-12
 image: /guide/amarimono-recipe-kantan/eyecatch.webp
-imageAlt: "「冷蔵庫の余り物で作る簡単レシピ」の解説記事のアイキャッチ。あるものレシピの使い方ガイド"
+imageAlt: "開けた冷蔵庫の中に少しずつ残った食材と、それで作った手軽な炒め物の皿の写真に「余り物で簡単レシピ」の文字"
 updatedAt: 2026-10-12
 faq:
   - q: 余り物で一番簡単な料理は何ですか？

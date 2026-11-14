@@ -5,7 +5,7 @@ app: memomail
 primary: iphone 音声入力 メモ
 publishedAt: 2026-10-12
 image: /guide/iphone-onsei-memo/eyecatch.webp
-imageAlt: "「iPhoneの音声入力でメモする方法」の解説記事のアイキャッチ。メモびゅんの使い方ガイド"
+imageAlt: "歩きながらスマホを口元に近づけて話す人の手元と肩の写真に「音声でメモ」の文字"
 updatedAt: 2026-10-12
 faq:
   - q: 音声入力で句読点は入りますか？

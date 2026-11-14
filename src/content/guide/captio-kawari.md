@@ -5,7 +5,7 @@ app: memomail
 primary: captio 代わり
 publishedAt: 2026-10-12
 image: /guide/captio-kawari/eyecatch.webp
-imageAlt: "「Captioの代わりになるアプリ比較」の解説記事のアイキャッチ。メモびゅんの使い方ガイド"
+imageAlt: "朝の電車でスマホに素早くメモを打ち込む手元の写真に「自分宛てメール」の文字"
 updatedAt: 2026-10-12
 faq:
   - q: Captioはもう使えませんか？

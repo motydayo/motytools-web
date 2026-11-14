@@ -5,7 +5,7 @@ app: machi-anzen-map
 primary: 通学路 不審者 対策
 publishedAt: 2026-10-12
 image: /guide/kodomo-bouhan-tsugakuro/eyecatch.webp
-imageAlt: "「通学路の不審者対策」の解説記事のアイキャッチ。まちの安全マップの使い方ガイド"
+imageAlt: "朝の通学路を歩くランドセル姿の子どもたちの後ろ姿と見守る大人の写真に「通学路の不審者対策」の文字"
 updatedAt: 2026-10-12
 faq:
   - q: 防犯ブザーは効果がありますか？

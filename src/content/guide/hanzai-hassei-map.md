@@ -5,7 +5,7 @@ app: machi-anzen-map
 primary: 犯罪 発生 マップ
 publishedAt: 2026-10-12
 image: /guide/hanzai-hassei-map/eyecatch.webp
-imageAlt: "「犯罪発生マップの見方」の解説記事のアイキャッチ。まちの安全マップの使い方ガイド"
+imageAlt: "夜の住宅街の街灯の下、スマホを見る人の手元の写真に「犯罪発生マップの見方」の文字"
 updatedAt: 2026-10-12
 faq:
   - q: 全国の犯罪発生マップはありますか？

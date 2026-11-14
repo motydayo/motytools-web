@@ -5,7 +5,7 @@ app: arumono-recipe
 primary: あるもので料理 コツ
 publishedAt: 2026-10-12
 image: /guide/arumono-ryori-kotsu/eyecatch.webp
-imageAlt: "「あるもので料理するコツ5つ」の解説記事のアイキャッチ。あるものレシピの使い方ガイド"
+imageAlt: "家庭の台所で、冷蔵庫にあった卵・豆腐・青菜で手早く料理する人の手元の写真に「あるもので料理」の文字"
 updatedAt: 2026-10-12
 faq:
   - q: 料理が苦手でも、あるもので作れるようになりますか？

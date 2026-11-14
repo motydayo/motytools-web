@@ -5,7 +5,7 @@ app: pitto-kigen
 primary: 賞味期限 バーコード
 publishedAt: 2026-10-12
 image: /guide/shomikigen-barcode/eyecatch.webp
-imageAlt: "「賞味期限はバーコードでわかる？仕組みと家庭での管理方法」の解説記事のアイキャッチ。ピッと期限の使い方ガイド"
+imageAlt: "食品パッケージのバーコード部分にスマホをかざす手元の写真に「期限はバーコードで」の文字"
 updatedAt: 2026-10-29
 faq:
   - q: バーコードアプリで賞味期限はわかりますか？

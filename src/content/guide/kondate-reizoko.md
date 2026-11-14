@@ -5,7 +5,7 @@ app: arumono-recipe
 primary: 献立 冷蔵庫 に ある もの
 publishedAt: 2026-10-12
 image: /guide/kondate-reizoko/eyecatch.webp
-imageAlt: "「冷蔵庫にあるもので献立を決める手順」の解説記事のアイキャッチ。あるものレシピの使い方ガイド"
+imageAlt: "開いた冷蔵庫の中の食材を見ながら、手元のメモに書き出す人の手の写真に「冷蔵庫で献立を決める」の文字"
 updatedAt: 2026-10-12
 faq:
   - q: 献立を考える時間を減らすには、どうすればいいですか？

@@ -5,7 +5,7 @@ app: memomail
 primary: 自分宛て メール 振り分け
 publishedAt: 2026-10-12
 image: /guide/jibun-ate-mail-furiwake/eyecatch.webp
-imageAlt: "「自分宛てメールを自動で振り分ける方法」の解説記事のアイキャッチ。メモびゅんの使い方ガイド"
+imageAlt: "整然と仕分けされた木のレターケースと、スマホを持つ手元の写真に「メールの自動振り分け」の文字"
 updatedAt: 2026-10-12
 faq:
   - q: Gmailで自分宛てのメモのメールだけ分けるには？

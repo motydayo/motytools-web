@@ -5,7 +5,7 @@ app: pitto-kigen
 primary: 消費期限 賞味期限 違い
 publishedAt: 2026-10-12
 image: /guide/shomi-shohi-chigai/eyecatch.webp
-imageAlt: "「消費期限と賞味期限の違い」の解説記事のアイキャッチ。ピッと期限の使い方ガイド"
+imageAlt: "台所のカウンターに並ぶ牛乳パック、卵、パンを見比べる手元の写真に「消費期限と賞味期限」の文字"
 updatedAt: 2026-10-29
 faq:
   - q: 賞味期限が切れたらすぐ捨てるべき？

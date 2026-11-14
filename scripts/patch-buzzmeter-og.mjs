@@ -1,6 +1,6 @@
 // 真相メモ(/buzzmeter/articles/*)は Next.js の書き出し済みHTML。記事ごとの og:image 等を head に差し込む（何度実行しても同じ）。
-// 画像は記事先頭の画像(PNG/SVG)を 1200x630 の PNG にして public/buzzmeter/og/<slug>.png へ。
-import { readFileSync, readdirSync, writeFileSync, mkdirSync } from 'node:fs';
+// 画像は public/buzzmeter/og/<slug>.png（画像生成で作った写真）。無い記事だけ記事先頭の画像から仮に作る。
+import { existsSync, readFileSync, readdirSync, writeFileSync, mkdirSync } from 'node:fs';
 import path from 'node:path';
 import sharp from 'sharp';
 const ROOT = 'public/buzzmeter';
@@ -14,8 +14,13 @@ for (const slug of readdirSync(`${ROOT}/articles`, { withFileTypes: true }).filt
   const src = (h.match(/<img[^>]*src="(\/buzzmeter\/images\/[^"]+)"/) ?? [])[1];
   if (!title || !src) { console.error(`${slug}: 題か画像が見つからない`); process.exitCode = 1; continue; }
   const out = `${ROOT}/og/${slug}.png`;
-  const input = src.endsWith('.svg') ? await sharp(path.join('public', src), { density: 144 }).resize(1200, 630).png().toBuffer() : path.join('public', src);
-  await sharp(input).resize(1200, 630, { fit: 'cover', kernel: 'lanczos3' }).flatten({ background: '#0f172a' }).png({ compressionLevel: 9, palette: false }).toFile(out);
+  // 2026-11-14: og/<slug>.png は画像生成で作った写真（題材の短い言葉と「真相メモ」入り）を置く。あれば上書きしない。
+  // 無い記事だけ、記事先頭の画像から仮に作る（あとで写真に差し替える）。
+  if (!existsSync(out)) {
+    const input = src.endsWith('.svg') ? await sharp(path.join('public', src), { density: 144 }).resize(1200, 630).png().toBuffer() : path.join('public', src);
+    await sharp(input).resize(1200, 630, { fit: 'cover', kernel: 'lanczos3' }).flatten({ background: '#0f172a' }).png({ compressionLevel: 9, palette: false }).toFile(out);
+    console.error(`${slug}: og 画像が無かったので仮に作った。写真に差し替えること`);
+  }
   const url = `${SITE}/buzzmeter/articles/${slug}/`;
   const t = `${title}｜真相メモ`;
   const desc = (h.match(/<meta name="description" content="([^"]*)"/) ?? [])[1] ?? '';

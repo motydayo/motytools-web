@@ -5,7 +5,7 @@ app: machi-anzen-map
 primary: 不審者情報 メール 登録
 publishedAt: 2026-10-12
 image: /guide/fushinsha-joho-mail/eyecatch.webp
-imageAlt: "「不審者情報メールの登録方法」の解説記事のアイキャッチ。まちの安全マップの使い方ガイド"
+imageAlt: "夕方の通学路の近くで、スマホの通知を確認する保護者の手元の写真に「不審者情報メール」の文字"
 updatedAt: 2026-10-12
 faq:
   - q: 不審者情報メールは無料ですか？

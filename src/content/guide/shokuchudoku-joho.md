@@ -5,7 +5,7 @@ app: machi-anzen-map
 primary: 食中毒 速報
 publishedAt: 2026-10-12
 image: /guide/shokuchudoku-joho/eyecatch.webp
-imageAlt: "「食中毒の速報はどこで見る？自治体の公表と過去の記録の調べ方」の解説記事のアイキャッチ。まちの安全マップの使い方ガイド"
+imageAlt: "台所で、まな板と包丁を丁寧に洗う手元と、清潔なふきんの写真に「食中毒の情報」の文字"
 updatedAt: 2026-10-12
 faq:
   - q: 食中毒が起きた店は公表されますか？

@@ -5,7 +5,7 @@ app: memomail
 primary: メモ を メール で 送る iphone
 publishedAt: 2026-10-12
 image: /guide/memo-mail-okuru-iphone/eyecatch.webp
-imageAlt: "「iPhoneのメモをメールで送る方法」の解説記事のアイキャッチ。メモびゅんの使い方ガイド"
+imageAlt: "スマホのメモから送信しようとする手元と、横の紙の手帳の写真に「メモをメールで送る」の文字"
 updatedAt: 2026-10-12
 faq:
   - q: メモの「コピーを送信」とは何ですか？
