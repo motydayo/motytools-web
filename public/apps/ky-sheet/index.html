@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KY活動の用紙をスマホで作るアプリ「KYシート」｜危険予知の用紙を署名つきPDFに</title>
+  <meta name="description" content="工事現場の職長・一人親方のためのiPhoneアプリ「KYシート」。朝の危険予知（KY）活動の用紙をスマホで作り、参加者に指で署名してもらい、PDFにして送れます。広告なし・アカウント登録なし・用紙は端末の中。" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://motytools.com/apps/ky-sheet/" />
+  <meta property="og:title" content="KY活動の用紙をスマホで作るアプリ「KYシート」" />
+  <meta property="og:description" content="朝のKY活動の用紙をiPhoneで作り、指の署名をもらってPDFに。広告なし・アカウント登録なし・用紙は端末の中。" />
+  <meta property="og:url" content="https://motytools.com/apps/ky-sheet/" />
+  <meta property="og:site_name" content="KYシート" />
+  <meta property="og:locale" content="ja_JP" />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="https://motytools.com/apps/ky-sheet/img/ogp-v1.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="theme-color" content="#1C1A16" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="/app-icons/ky-sheet-512.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    /* 色はアプリ本体（lib/theme.ts）に合わせる。安全標識の黄と墨、済みの緑だけ */
+    :root {
+      --ink: #1C1A16;
+      --ink-2: #4A463D;
+      --ink-3: #6A6558;
+      --yellow: #FFC629;
+      --yellow-soft: #FFF1C4;
+      --bg: #F6F3EA;
+      --card: #FFFFFF;
+      --line: #E2DCCB;
+      --ok: #1E7A3C;
+      --ok-soft: #E3F1E6;
+    }
+
+    html { scroll-behavior: smooth; }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+    body { background: var(--bg); color: var(--ink); font-family: 'Inter', 'Noto Sans JP', sans-serif; line-height: 1.7; -webkit-font-smoothing: antialiased; }
+    img { max-width: 100%; height: auto; display: block; }
+    a { color: var(--ink); }
+    a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; border-radius: 8px; }
+    .container { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+
+    /* ── 墨のナビと、黄と墨のしま模様 ── */
+    nav { background: var(--ink); }
+    nav .inner { max-width: 1080px; margin: 0 auto; padding: 0 24px; height: 56px; display: flex; align-items: center; justify-content: space-between; }
+    .logo { font-size: 15px; font-weight: 700; color: #fff; text-decoration: none; min-height: 44px; display: inline-flex; align-items: center; }
+    .logo span { color: var(--yellow); font-weight: 400; }
+    .nav-link { font-size: 14px; color: #D9D3C2; text-decoration: none; min-height: 44px; display: inline-flex; align-items: center; padding: 0 8px; }
+    .nav-link:hover { color: #fff; }
+    .stripe { height: 16px; background: repeating-linear-gradient(-45deg, var(--yellow) 0 20px, var(--ink) 20px 40px); }
+
+    /* ── 黄の地のヒーロー ── */
+    .hero { background: var(--yellow); padding: 48px 0 56px; }
+    .hero .container { display: grid; grid-template-columns: 1fr 1.1fr; gap: 48px; align-items: center; }
+    .hero-head { display: flex; align-items: center; gap: 16px; margin-bottom: 20px; }
+    .hero-head img { width: 64px; height: 64px; border-radius: 14px; box-shadow: 0 0 0 2px var(--ink); }
+    .hero h1 { font-family: 'Noto Sans JP', 'Inter', sans-serif; font-size: 34px; font-weight: 900; line-height: 1.25; }
+    .hero .kind { font-size: 14px; font-weight: 700; color: var(--ink-2); }
+    .lead { font-size: 18px; font-weight: 500; line-height: 1.8; max-width: 26em; }
+    .facts { list-style: none; display: grid; gap: 8px; margin: 20px 0 28px; }
+    .facts li { display: flex; align-items: center; gap: 10px; font-size: 15px; font-weight: 700; }
+    .facts svg { flex: none; }
+    .store { display: inline-flex; align-items: center; gap: 10px; min-height: 52px; background: var(--ink); color: #fff; border-radius: 12px; padding: 10px 22px; text-decoration: none; transition: transform 0.15s; }
+    a.store:active { transform: scale(0.97); }
+    .store .sub { display: block; font-size: 11px; line-height: 1.3; color: #D9D3C2; }
+    .store .main { display: block; font-size: 16px; font-weight: 700; line-height: 1.3; }
+    .store.soon { cursor: default; }
+    .hero-art { border: 3px solid var(--ink); border-radius: 16px; overflow: hidden; box-shadow: 10px 10px 0 var(--ink); background: var(--bg); }
+    .hero-art img { width: 100%; height: auto; aspect-ratio: 1600 / 1000; object-fit: cover; }
+
+    /* ── 共通 ── */
+    section.block { padding: 72px 0; }
+    section.block.white { background: var(--card); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    .tag { display: inline-block; font-size: 13px; font-weight: 800; background: var(--ink); color: var(--yellow); border-radius: 6px; padding: 2px 10px; margin-bottom: 12px; }
+    .section-title { font-family: 'Noto Sans JP', 'Inter', sans-serif; font-size: clamp(22px, 3.6vw, 28px); font-weight: 900; line-height: 1.4; margin-bottom: 32px; }
+
+    /* ── 4つの段 ── */
+    .steps { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; counter-reset: s; }
+    .steps li { background: var(--card); border: 2px solid var(--ink); border-radius: 12px; padding: 20px; counter-increment: s; }
+    .steps li::before { content: counter(s); display: flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 50%; background: var(--yellow); border: 2px solid var(--ink); font-family: 'Inter', sans-serif; font-weight: 800; font-size: 18px; margin-bottom: 12px; }
+    .steps b { display: block; font-size: 17px; line-height: 1.5; }
+    .steps span { font-size: 14px; color: var(--ink-2); }
+
+    /* ── 画面 ── */
+    .shots { list-style: none; display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; }
+    .shots figure { display: grid; gap: 10px; }
+    .shots img { width: 100%; height: auto; aspect-ratio: 560 / 1218; border-radius: 16px; border: 2px solid var(--ink); background: var(--bg); }
+    .shots figcaption { font-size: 14px; font-weight: 700; }
+
+    /* ── 挿絵つきの2項目 ── */
+    .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+    .pair article { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 16px; display: grid; grid-template-columns: 160px 1fr; gap: 20px; align-items: center; }
+    .pair img { width: 160px; height: auto; aspect-ratio: 1 / 1; border-radius: 12px; }
+    .pair h3 { font-size: 20px; font-weight: 800; line-height: 1.5; margin-bottom: 4px; }
+    .pair p { font-size: 15px; color: var(--ink-2); }
+
+    /* ── 料金 ── */
+    .plans { max-width: 820px; background: var(--card); border: 2px solid var(--ink); border-radius: 16px; overflow: hidden; }
+    .plans table { width: 100%; border-collapse: collapse; }
+    .plans th, .plans td { padding: 14px 20px; border-bottom: 1px solid var(--line); font-size: 15px; text-align: left; line-height: 1.6; }
+    .plans thead th { font-size: 14px; background: var(--ink); color: #fff; border-bottom: 0; }
+    .plans thead th.col { text-align: center; width: 120px; }
+    .plans thead .price { display: block; font-size: 12px; color: var(--yellow); font-weight: 500; font-variant-numeric: tabular-nums; }
+    .plans td.c { text-align: center; font-weight: 700; color: var(--ok); }
+    .plans td.c .no { color: var(--ink-3); font-weight: 400; font-size: 13px; }
+    .plans tr:last-child td { border-bottom: 0; }
+    .price-note { max-width: 820px; margin-top: 16px; font-size: 14px; color: var(--ink-2); line-height: 1.8; }
+    .price-note b { font-variant-numeric: tabular-nums; }
+
+    .notice { max-width: 820px; margin-top: 24px; display: flex; gap: 12px; align-items: flex-start; background: var(--yellow-soft); border-left: 6px solid var(--ink); border-radius: 8px; padding: 16px 20px; font-size: 15px; font-weight: 700; line-height: 1.7; }
+    .notice svg { flex: none; margin-top: 3px; }
+
+    /* ── よくある質問 ── */
+    .faq { max-width: 760px; border-top: 2px solid var(--ink); }
+    .faq details { border-bottom: 1px solid var(--line); }
+    .faq summary { list-style: none; cursor: pointer; min-height: 56px; padding: 16px 40px 16px 0; font-size: 16px; font-weight: 700; position: relative; }
+    .faq summary::-webkit-details-marker { display: none; }
+    .faq summary::after { content: '+'; position: absolute; right: 8px; top: 50%; transform: translateY(-50%); font-size: 22px; font-weight: 400; transition: transform 0.2s ease-out; }
+    .faq details[open] summary::after { transform: translateY(-50%) rotate(45deg); }
+    .faq summary:active { background: var(--yellow-soft); }
+    .faq .a { padding: 0 0 20px; font-size: 15px; color: var(--ink-2); }
+
+    /* ── 最後の案内 ── */
+    .cta { background: var(--ink); color: #fff; padding: 56px 0; }
+    .cta .inner { display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
+    .cta h2 { font-family: 'Noto Sans JP', 'Inter', sans-serif; font-size: clamp(20px, 3.2vw, 24px); font-weight: 800; line-height: 1.5; }
+    .cta h2 em { font-style: normal; color: var(--yellow); }
+    .cta .store { background: var(--yellow); color: var(--ink); }
+    .cta .store .sub { color: var(--ink-2); }
+
+    footer { padding: 32px 0; }
+    footer .inner { max-width: 1080px; margin: 0 auto; padding: 0 24px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+    footer p { font-size: 13px; color: var(--ink-3); }
+    footer .links { display: flex; flex-wrap: wrap; gap: 4px 8px; }
+    footer .links a { font-size: 13px; color: var(--ink-2); text-decoration: none; min-height: 44px; display: inline-flex; align-items: center; padding: 0 8px; }
+    footer .links a:hover { text-decoration: underline; }
+
+    @media (max-width: 1023px) {
+      .shots { grid-template-columns: repeat(3, 1fr); }
+      .steps { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 767px) {
+      .container, nav .inner, footer .inner { padding: 0 16px; }
+      .hero { padding: 32px 0 40px; }
+      .hero .container { grid-template-columns: 1fr; gap: 32px; }
+      .hero h1 { font-size: 28px; }
+      .lead { font-size: 16px; }
+      .hero-art { box-shadow: 6px 6px 0 var(--ink); }
+      section.block { padding: 56px 0; }
+      .pair { grid-template-columns: 1fr; }
+      .pair article { grid-template-columns: 112px 1fr; gap: 16px; }
+      .pair img { width: 112px; }
+      .shots { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 12px; margin: 0 -16px; padding: 4px 16px 16px; -webkit-overflow-scrolling: touch; }
+      .shots li { flex: 0 0 200px; scroll-snap-align: center; }
+      .plans th, .plans td { padding: 12px; font-size: 14px; }
+      .plans thead th.col { width: 64px; padding-left: 4px; padding-right: 4px; }
+      .plans thead .price { display: none; }
+      footer .inner { flex-direction: column; align-items: flex-start; }
+    }
+    @media (max-width: 400px) {
+      .steps li { padding: 16px; }
+      .steps b { font-size: 16px; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav aria-label="サイト">
+    <div class="inner">
+      <a href="/" class="logo">moty<span>tools</span></a>
+      <a href="/apps/" class="nav-link">ほかのアプリ</a>
+    </div>
+  </nav>
+  <div class="stripe" aria-hidden="true"></div>
+
+  <header class="hero">
+    <div class="container">
+      <div>
+        <div class="hero-head">
+          <img src="/app-icons/ky-sheet-256.webp" alt="KYシートのアイコン" width="64" height="64" />
+          <div>
+            <h1>KYシート</h1>
+            <p class="kind">工事現場の朝のKY活動の iPhoneアプリ</p>
+          </div>
+        </div>
+        <p class="lead">危険予知（KY）活動の用紙をiPhoneで作り、参加者に指で署名してもらい、PDFにして送れます。</p>
+        <ul class="facts" aria-label="このアプリの約束">
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>毎日の用紙づくりは無料で、回数の上限なし</li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>広告なし・アカウント登録なし</li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>用紙はこのiPhoneの中だけ</li>
+        </ul>
+        <div data-store></div>
+      </div>
+      <div class="hero-art">
+        <img src="/apps/ky-sheet/img/hero-v1.webp" alt="" width="1600" height="1000" fetchpriority="high" />
+      </div>
+    </div>
+  </header>
+
+  <main>
+  <section class="block" aria-labelledby="flow-h">
+    <div class="container">
+      <p class="tag">朝の流れ</p>
+      <h2 class="section-title" id="flow-h">4つの段で1枚できあがり</h2>
+      <ol class="steps">
+        <li><b>今日の作業</b><span>作業・場所・リーダーは前回から</span></li>
+        <li><b>危険と対策</b><span>見本から選ぶか、自分で書く</span></li>
+        <li><b>行動目標</b><span>チーム行動目標と指差し呼称</span></li>
+        <li><b>署名</b><span>1人ずつ指で書いてもらう</span></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="block white" aria-labelledby="shots-h">
+    <div class="container">
+      <p class="tag">画面</p>
+      <h2 class="section-title" id="shots-h">KYシートの画面</h2>
+      <ul class="shots">
+        <li><figure><img src="/apps/ky-sheet/shots/lp-01-v1.webp" alt="けさのKYの画面。今日できた用紙と、現場を選ぶカードが並ぶ" width="560" height="1218" loading="lazy" decoding="async" /><figcaption>現場を選んではじめる</figcaption></figure></li>
+        <li><figure><img src="/apps/ky-sheet/shots/lp-02-v1.webp" alt="見本から選ぶ画面。足場の作業の危険と対策の組が並び、2つにチェックが入っている" width="560" height="1218" loading="lazy" decoding="async" /><figcaption>危険と対策を見本から</figcaption></figure></li>
+        <li><figure><img src="/apps/ky-sheet/shots/lp-03-v1.webp" alt="署名の画面。4人のうち2人の署名と体調の札が入っている" width="560" height="1218" loading="lazy" decoding="async" /><figcaption>指で署名</figcaption></figure></li>
+        <li><figure><img src="/apps/ky-sheet/shots/lp-04-v1.webp" alt="用紙ができましたの画面。危険予知活動表の形で中身が見え、下にPDFを作って送るボタン" width="560" height="1218" loading="lazy" decoding="async" /><figcaption>PDFにして送る</figcaption></figure></li>
+        <li><figure><img src="/apps/ky-sheet/shots/lp-05-v1.webp" alt="控えの画面。11月の用紙が日付順に並び、署名した人数が出ている" width="560" height="1218" loading="lazy" decoding="async" /><figcaption>控えは月ごとに</figcaption></figure></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="block" aria-labelledby="feat-h">
+    <div class="container">
+      <p class="tag">できること</p>
+      <h2 class="section-title" id="feat-h">紙の回収と写真撮りをなくす</h2>
+      <div class="pair">
+        <article>
+          <img src="/apps/ky-sheet/img/f-sign-v1.webp" alt="" width="640" height="640" loading="lazy" decoding="async" />
+          <div class="txt">
+            <h3>署名はその場で、指で</h3>
+            <p>書いた時刻も用紙に残ります。体調は「ヨシ」をひと押し。</p>
+          </div>
+        </article>
+        <article>
+          <img src="/apps/ky-sheet/img/f-pdf-v1.webp" alt="" width="640" height="640" loading="lazy" decoding="async" />
+          <div class="txt">
+            <h3>1枚ずつPDFで送れる</h3>
+            <p>A4の用紙の形で、メールなど、iPhoneの共有先へ。</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="block white" aria-labelledby="price-h">
+    <div class="container">
+      <p class="tag">料金</p>
+      <h2 class="section-title" id="price-h">毎日の用紙づくりは、ずっと無料</h2>
+      <div class="plans">
+        <table>
+          <thead>
+            <tr><th scope="col">機能</th><th scope="col" class="col">無料</th><th scope="col" class="col">有料<span class="price">月480円<br>年3,800円</span></th></tr>
+          </thead>
+          <tbody>
+            <tr><td>用紙づくり・指の署名・体調（回数の上限なし）</td><td class="c">○</td><td class="c">○</td></tr>
+            <tr><td>1枚ずつのPDF・控えの閲覧・直す・複製</td><td class="c">○</td><td class="c">○</td></tr>
+            <tr><td>組み込みの見本・参加者の名簿</td><td class="c">○</td><td class="c">○</td></tr>
+            <tr><td>バックアップと復元（機種変更）</td><td class="c">○</td><td class="c">○</td></tr>
+            <tr><td>現場</td><td class="c">1つ</td><td class="c">上限なし</td></tr>
+            <tr><td>自分用の見本</td><td class="c">3組</td><td class="c">上限なし</td></tr>
+            <tr><td>1か月分をまとめたPDF</td><td class="c"><span class="no">なし</span></td><td class="c">○</td></tr>
+            <tr><td>会社名・用紙の見出しを変える</td><td class="c"><span class="no">なし</span></td><td class="c">○</td></tr>
+            <tr><td>署名を登録して選ぶだけ</td><td class="c"><span class="no">なし</span></td><td class="c">○</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="price-note">有料プランは月額 <b>480円</b> または年額 <b>3,800円</b>（税込）の自動更新のサブスクリプションです。年額には1週間の無料期間があります。期間が終わる24時間前までにiPhoneの「設定」から解約すれば、次の更新は行われません。詳しくは<a href="/apps/ky-sheet/terms/">利用規約</a>へ。</p>
+      <p class="notice"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><path d="M12 9v4M12 17h.01"/></svg>用紙を作る道具です。作業の安全や、法令・元請けの決まりへの適合は保証しません。</p>
+    </div>
+  </section>
+
+  <section class="block" aria-labelledby="faq-h">
+    <div class="container">
+      <p class="tag">よくある質問</p>
+      <h2 class="section-title" id="faq-h">よくある質問</h2>
+      <div class="faq">
+        <details>
+          <summary>前の日の危険と対策は自動で入りますか</summary>
+          <p class="a">入りません。毎日同じ文面にならないよう、「前回の危険と対策を使う」を押したときだけ入ります。作業・場所・参加者は引き継ぎます。</p>
+        </details>
+        <details>
+          <summary>見本の危険と対策はそのまま使えますか</summary>
+          <p class="a">考えるきっかけとしての見本です。その日の現場に合わせて直してください。</p>
+        </details>
+        <details>
+          <summary>電波の届かない現場でも使えますか</summary>
+          <p class="a">使えます。用紙づくりと署名に通信は要りません。PDFを送るときだけ、送り先のアプリの通信を使います。</p>
+        </details>
+        <details>
+          <summary>機種変更のときは、どう移しますか</summary>
+          <p class="a">前のiPhoneで「今すぐ保存」、新しいiPhoneで「保存から戻す」を選びます。</p>
+        </details>
+        <details>
+          <summary>有料プランをやめたら、用紙は消えますか</summary>
+          <p class="a">消えません。控えもそのまま見られ、毎日の用紙づくりも続けられます。</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta">
+    <div class="container inner">
+      <h2>KYシートは、<em>App Store</em>で公開予定です</h2>
+      <div data-store></div>
+    </div>
+  </section>
+  </main>
+
+  <footer>
+    <div class="inner">
+      <p>© 2026 motytools</p>
+      <div class="links">
+        <a href="/apps/ky-sheet/privacy/">プライバシーポリシー</a>
+        <a href="/apps/ky-sheet/terms/">利用規約</a>
+        <a href="/apps/">ほかのアプリ</a>
+        <a href="/">motytools.com</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    /* App Store のリンクはここ1か所だけ。公開されたら APP_STORE_URL に
+       https://apps.apple.com/jp/app/id〇〇〇 を入れる（空のあいだは「近日公開」）。
+       あわせて <head> に <meta name="apple-itunes-app" content="app-id=〇〇〇"> を足し、
+       最後の案内の見出し「公開予定です」を「公開中です」に直す。 */
+    var APP_STORE_URL = '';
+    (function () {
+      var apple = '<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.05 20.28c-.98.95-2.05.8-3.08.35-1.09-.46-2.09-.48-3.24 0-1.44.62-2.2.44-3.06-.35C2.79 15.25 3.51 7.59 9.05 7.31c1.35.07 2.29.74 3.08.8 1.18-.24 2.31-.93 3.57-.84 1.51.12 2.65.72 3.4 1.8-3.12 1.87-2.38 5.98.48 7.13-.57 1.5-1.31 2.99-2.54 4.09zM12.03 7.25c-.15-2.23 1.66-4.07 3.74-4.25.29 2.58-2.34 4.5-3.74 4.25z"/></svg>';
+      var html = APP_STORE_URL
+        ? '<a class="store" href="' + APP_STORE_URL + '" target="_blank" rel="noopener">' + apple + '<span><span class="sub">Download on the</span><span class="main">App Store</span></span></a>'
+        : '<span class="store soon" role="note">' + apple + '<span><span class="sub">App Store</span><span class="main">近日公開</span></span></span>';
+      var slots = document.querySelectorAll('[data-store]');
+      for (var i = 0; i < slots.length; i++) slots[i].innerHTML = html;
+    })();
+  </script>
+</body>
+</html>
