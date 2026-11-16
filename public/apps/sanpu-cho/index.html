@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>農薬の希釈計算と散布の記録アプリ「農薬計算」｜倍率とタンクの量から薬の量</title>
+  <meta name="description" content="農家と家庭菜園の方のためのiPhoneアプリ「農薬計算」。倍率とタンクの量から薬の量を出し、その計算のまま散布の記録に残せます。広告なし・アカウント登録なし・記録は端末の中。" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://motytools.com/apps/sanpu-cho/" />
+  <meta property="og:title" content="農薬の希釈計算と散布の記録アプリ「農薬計算」" />
+  <meta property="og:description" content="倍率とタンクの量から薬の量を出し、散布の記録に残すiPhoneアプリ。広告なし・アカウント登録なし・記録は端末の中。" />
+  <meta property="og:url" content="https://motytools.com/apps/sanpu-cho/" />
+  <meta property="og:site_name" content="農薬計算" />
+  <meta property="og:locale" content="ja_JP" />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="https://motytools.com/apps/sanpu-cho/img/ogp-v1.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="theme-color" content="#2F6B3F" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="/app-icons/sanpu-cho-512.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    /* 色はアプリ本体に合わせる。畑の深い緑1色と、土の色を少し */
+    :root {
+      --green: #2F6B3F;
+      --green-dark: #1F4A2B;
+      --green-soft: #E2EFE4;
+      --soil: #8A6A48;
+      --soil-soft: #F3ECE2;
+      --bg: #EEF2EC;
+      --card: #FFFFFF;
+      --line: #D5DED3;
+      --text: #18221A;
+      --text-2: #435045;
+      --text-3: #5D6A5F;
+      --warn: #6B4600;
+      --warn-soft: #FFF2CC;
+    }
+
+    html { scroll-behavior: smooth; }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+    body { background: var(--bg); color: var(--text); font-family: 'Inter', 'Noto Sans JP', sans-serif; line-height: 1.7; -webkit-font-smoothing: antialiased; }
+    img { max-width: 100%; height: auto; display: block; }
+    a { color: var(--green); }
+    a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px solid var(--soil); outline-offset: 3px; border-radius: 8px; }
+    .container { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+
+    nav { background: var(--card); border-bottom: 1px solid var(--line); }
+    nav .inner { max-width: 1080px; margin: 0 auto; padding: 0 24px; height: 56px; display: flex; align-items: center; justify-content: space-between; }
+    .logo { font-size: 15px; font-weight: 700; color: var(--text); text-decoration: none; min-height: 44px; display: inline-flex; align-items: center; }
+    .logo span { color: var(--green); font-weight: 400; }
+    .nav-link { font-size: 14px; color: var(--text-2); text-decoration: none; min-height: 44px; display: inline-flex; align-items: center; padding: 0 8px; }
+
+    /* ── 絵を上に広く、その上に白い札を重ねる ── */
+    .hero-art { max-width: 1080px; margin: 24px auto 0; padding: 0 24px; }
+    .hero-art img { width: 100%; height: auto; aspect-ratio: 1600 / 1000; max-height: 460px; object-fit: cover; border-radius: 24px; }
+    .hero-card { position: relative; max-width: 760px; margin: -96px auto 0; background: var(--card); border-radius: 24px; padding: 32px 40px; box-shadow: 0 12px 40px rgba(24, 50, 30, 0.14); }
+    .hero-head { display: flex; align-items: center; gap: 16px; margin-bottom: 16px; }
+    .hero-head img { width: 64px; height: 64px; border-radius: 14px; box-shadow: 0 0 0 1px var(--line); }
+    .hero h1 { font-family: 'Noto Sans JP', 'Inter', sans-serif; font-size: 32px; font-weight: 900; line-height: 1.3; }
+    .hero .kind { font-size: 14px; color: var(--text-3); font-weight: 500; }
+    .lead { font-size: 18px; line-height: 1.8; }
+    .facts { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; margin: 20px 0 24px; }
+    .facts li { font-size: 14px; font-weight: 700; color: var(--green-dark); background: var(--green-soft); border-radius: 999px; padding: 6px 14px; }
+    .hero-bottom { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+    .label-mini { font-size: 13px; color: var(--warn); font-weight: 700; }
+    .store { display: inline-flex; align-items: center; gap: 10px; min-height: 52px; background: var(--green); color: #fff; border-radius: 14px; padding: 10px 22px; text-decoration: none; transition: transform 0.15s; }
+    a.store:active { transform: scale(0.97); }
+    .store .sub { display: block; font-size: 11px; line-height: 1.3; color: #CFE3D3; }
+    .store .main { display: block; font-size: 16px; font-weight: 700; line-height: 1.3; }
+    .store.soon { cursor: default; }
+
+    section.block { padding: 72px 0; }
+    section.block.white { background: var(--card); }
+    .section-title { font-family: 'Noto Sans JP', 'Inter', sans-serif; font-size: clamp(22px, 3.6vw, 28px); font-weight: 800; line-height: 1.4; margin-bottom: 8px; text-align: center; }
+    .section-sub { text-align: center; font-size: 15px; color: var(--text-2); margin-bottom: 32px; }
+
+    /* ── 計算の4種類 ── */
+    .kinds { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+    .kinds li { background: var(--card); border-radius: 16px; padding: 20px; border-top: 6px solid var(--green); }
+    .kinds b { display: block; font-size: 17px; margin-bottom: 4px; }
+    .kinds .f { font-size: 14px; color: var(--text-2); font-variant-numeric: tabular-nums; }
+
+    .shots { list-style: none; display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; }
+    .shots figure { display: grid; gap: 10px; }
+    .shots img { width: 100%; height: auto; aspect-ratio: 560 / 1218; border-radius: 20px; box-shadow: 0 6px 20px rgba(24, 50, 30, 0.12); background: var(--bg); }
+    .shots figcaption { font-size: 14px; color: var(--text-2); text-align: center; }
+
+    /* ── 挿絵と文 ── */
+    .feats { display: grid; gap: 24px; max-width: 880px; margin: 0 auto; }
+    .feat { display: grid; grid-template-columns: 200px 1fr; gap: 32px; align-items: center; }
+    .feat img { width: 200px; height: auto; aspect-ratio: 1 / 1; border-radius: 50%; }
+    .feat h3 { font-size: 20px; font-weight: 800; line-height: 1.5; margin-bottom: 4px; }
+    .feat p { font-size: 15px; color: var(--text-2); }
+    .pill { display: inline-block; margin-top: 8px; font-size: 12px; font-weight: 700; color: var(--soil); background: var(--soil-soft); border-radius: 999px; padding: 2px 10px; }
+
+    /* ── 丸めの向き ── */
+    .round { max-width: 720px; margin: 0 auto; background: var(--card); border-radius: 16px; overflow: hidden; }
+    .round table { width: 100%; border-collapse: collapse; }
+    .round th, .round td { padding: 14px 20px; border-bottom: 1px solid var(--line); text-align: left; font-size: 15px; }
+    .round tr:last-child th, .round tr:last-child td { border-bottom: 0; }
+    .round td { font-weight: 700; color: var(--green-dark); white-space: nowrap; }
+
+    .notice { max-width: 720px; margin: 24px auto 0; display: flex; gap: 12px; align-items: flex-start; background: var(--warn-soft); color: var(--warn); border-radius: 12px; padding: 16px 20px; font-size: 15px; font-weight: 700; line-height: 1.7; }
+    .notice svg { flex: none; margin-top: 3px; }
+
+    /* ── 料金 ── */
+    .plans { max-width: 720px; margin: 0 auto; background: var(--card); border-radius: 16px; overflow: hidden; border: 1px solid var(--line); }
+    .plans table { width: 100%; border-collapse: collapse; }
+    .plans th, .plans td { padding: 14px 20px; border-bottom: 1px solid var(--line); font-size: 15px; text-align: left; line-height: 1.6; }
+    .plans thead th { font-size: 14px; background: var(--green-soft); color: var(--green-dark); }
+    .plans thead th.col { text-align: center; width: 120px; }
+    .plans thead .price { display: block; font-size: 12px; font-weight: 500; font-variant-numeric: tabular-nums; }
+    .plans td.c { text-align: center; color: var(--green); font-weight: 700; }
+    .plans td.c .no { color: var(--text-3); font-weight: 400; font-size: 13px; }
+    .plans tr:last-child td { border-bottom: 0; }
+    .price-note { max-width: 720px; margin: 16px auto 0; font-size: 14px; color: var(--text-2); line-height: 1.8; }
+    .price-note b { font-variant-numeric: tabular-nums; }
+
+    .faq { max-width: 720px; margin: 0 auto; }
+    .faq details { background: var(--card); border-radius: 12px; margin-bottom: 8px; padding: 0 20px; }
+    .faq summary { list-style: none; cursor: pointer; min-height: 56px; padding: 16px 32px 16px 0; font-size: 16px; font-weight: 700; position: relative; }
+    .faq summary::-webkit-details-marker { display: none; }
+    .faq summary::after { content: '+'; position: absolute; right: 0; top: 50%; transform: translateY(-50%); font-size: 22px; font-weight: 400; color: var(--green); transition: transform 0.2s ease-out; }
+    .faq details[open] summary::after { transform: translateY(-50%) rotate(45deg); }
+    .faq .a { padding: 0 0 20px; font-size: 15px; color: var(--text-2); }
+
+    .cta { background: var(--green); color: #fff; padding: 56px 0; text-align: center; }
+    .cta h2 { font-family: 'Noto Sans JP', 'Inter', sans-serif; font-size: clamp(20px, 3.2vw, 24px); font-weight: 800; line-height: 1.5; margin-bottom: 20px; }
+    .cta .store { background: #fff; color: var(--green-dark); }
+    .cta .store .sub { color: var(--text-3); }
+
+    footer { padding: 32px 0; }
+    footer .inner { max-width: 1080px; margin: 0 auto; padding: 0 24px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+    footer p { font-size: 13px; color: var(--text-3); }
+    footer .links { display: flex; flex-wrap: wrap; gap: 4px 8px; }
+    footer .links a { font-size: 13px; color: var(--text-2); text-decoration: none; min-height: 44px; display: inline-flex; align-items: center; padding: 0 8px; }
+    footer .links a:hover { color: var(--green); text-decoration: underline; }
+
+    @media (max-width: 1023px) {
+      .shots { grid-template-columns: repeat(3, 1fr); }
+      .kinds { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 767px) {
+      .container, nav .inner, footer .inner, .hero-art { padding: 0 16px; }
+      .hero-art { margin-top: 16px; }
+      .hero-art img { border-radius: 16px; }
+      .hero-card { margin: -48px 16px 0; padding: 24px 20px; border-radius: 20px; }
+      .hero h1 { font-size: 26px; }
+      .lead { font-size: 16px; }
+      section.block { padding: 56px 0; }
+      .shots { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 12px; margin: 0 -16px; padding: 4px 16px 16px; -webkit-overflow-scrolling: touch; }
+      .shots li { flex: 0 0 200px; scroll-snap-align: center; }
+      .feat { grid-template-columns: 112px 1fr; gap: 16px; }
+      .feat img { width: 112px; }
+      .kinds li { padding: 16px; }
+      .round th, .round td, .plans th, .plans td { padding: 12px; font-size: 14px; }
+      .plans thead th.col { width: 64px; padding-left: 4px; padding-right: 4px; }
+      .plans thead .price { display: none; }
+      footer .inner { flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav aria-label="サイト">
+    <div class="inner">
+      <a href="/" class="logo">moty<span>tools</span></a>
+      <a href="/apps/" class="nav-link">ほかのアプリ</a>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="hero-art">
+      <img src="/apps/sanpu-cho/img/hero-v1.webp" alt="" width="1600" height="1000" fetchpriority="high" />
+    </div>
+    <div class="hero-card">
+      <div class="hero-head">
+        <img src="/app-icons/sanpu-cho-256.webp" alt="農薬計算のアイコン" width="64" height="64" />
+        <div>
+          <h1>農薬計算</h1>
+          <p class="kind">農家と家庭菜園の iPhoneアプリ</p>
+        </div>
+      </div>
+      <p class="lead">倍率とタンクの量から薬の量を出し、その計算のまま散布の記録に残せます。</p>
+      <ul class="facts" aria-label="このアプリの約束">
+        <li>計算と記録は無料で上限なし</li>
+        <li>広告なし</li>
+        <li>アカウント登録なし</li>
+        <li>記録はこのiPhoneの中だけ</li>
+      </ul>
+      <div class="hero-bottom">
+        <div data-store></div>
+        <p class="label-mini">使う前に必ず農薬のラベルを確認してください</p>
+      </div>
+    </div>
+  </header>
+
+  <main>
+  <section class="block" aria-labelledby="calc-h">
+    <div class="container">
+      <h2 class="section-title" id="calc-h">計算は4種類</h2>
+      <p class="section-sub">開いてすぐ、大きな数字ボタンで入れます。</p>
+      <ul class="kinds">
+        <li><b>タンクの量から</b><span class="f">薬の量 ＝ 液の量 ÷ 倍率</span></li>
+        <li><b>薬の量から</b><span class="f">作れる液 ＝ 薬の量 × 倍率</span></li>
+        <li><b>面積から</b><span class="f">10aあたりの量と面積から</span></li>
+        <li><b>換算</b><span class="f">ml・L・g・kg・㎡・a・10a・ha・坪</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="block white" aria-labelledby="shots-h">
+    <div class="container">
+      <h2 class="section-title" id="shots-h">農薬計算の画面</h2>
+      <p class="section-sub">見本の薬の名前は架空のものです。</p>
+      <ul class="shots">
+        <li><figure><img src="/apps/sanpu-cho/shots/lp-01-v1.webp" alt="計算の画面。液の量20Lに、殺菌剤A 1,500倍で13.3ml、展着剤B 5,000倍で4mlと出ている" width="560" height="1218" loading="lazy" decoding="async" /><figcaption>タンクの量から</figcaption></figure></li>
+        <li><figure><img src="/apps/sanpu-cho/shots/lp-02-v1.webp" alt="面積からの計算の画面。面積8aと10aあたりの液の量を入れている" width="560" height="1218" loading="lazy" decoding="async" /><figcaption>面積から</figcaption></figure></li>
+        <li><figure><img src="/apps/sanpu-cho/shots/lp-03-v1.webp" alt="散布の記録の画面。日付、場所、作物、液の量、使った薬と倍率と量が並ぶ" width="560" height="1218" loading="lazy" decoding="async" /><figcaption>散布の記録</figcaption></figure></li>
+        <li><figure><img src="/apps/sanpu-cho/shots/lp-04-v1.webp" alt="作物の画面。収穫できる日と、薬ごと・成分ごとの使った回数が棒で出ている" width="560" height="1218" loading="lazy" decoding="async" /><figcaption>回数と収穫できる日</figcaption></figure></li>
+        <li><figure><img src="/apps/sanpu-cho/shots/lp-05-v1.webp" alt="よく使う薬の一覧。薬の名前と、いつもの倍率と作物が並ぶ" width="560" height="1218" loading="lazy" decoding="async" /><figcaption>よく使う薬</figcaption></figure></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="block" aria-labelledby="feat-h">
+    <div class="container">
+      <h2 class="section-title" id="feat-h">計算して、そのまま残す</h2>
+      <p class="section-sub">記録は件数の上限なく、全部見られます。</p>
+      <div class="feats">
+        <div class="feat">
+          <img src="/apps/sanpu-cho/img/f-measure-v1.webp" alt="" width="640" height="640" loading="lazy" decoding="async" />
+          <div>
+            <h3>1つのタンクに薬を6つまで</h3>
+            <p>展着剤も同じ式で。薬ごとの量を、それぞれの倍率で出します。</p>
+          </div>
+        </div>
+        <div class="feat">
+          <img src="/apps/sanpu-cho/img/f-record-v1.webp" alt="" width="640" height="640" loading="lazy" decoding="async" />
+          <div>
+            <h3>使った回数を、作物ごとに数える</h3>
+            <p>ラベルから入れた回数の上限と比べ、収穫できる日も出します。</p>
+            <span class="pill">有料プラン</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block white" aria-labelledby="round-h">
+    <div class="container">
+      <h2 class="section-title" id="round-h">濃くならない向きに丸めます</h2>
+      <p class="section-sub">「○倍」は、できあがりの液の量 ÷ 薬の量で計算します。</p>
+      <div class="round">
+        <table>
+          <tbody>
+            <tr><th scope="row">薬の量</th><td>切り捨て</td></tr>
+            <tr><th scope="row">作れる液・要る液の量</th><td>切り上げ</td></tr>
+            <tr><th scope="row">面積あたりの上限の量</th><td>切り捨て</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="notice"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><path d="M12 9v4M12 17h.01"/></svg>必ず農薬のラベルを確認してください。このアプリは計算と記録の道具で、使用方法の助言ではありません。</p>
+    </div>
+  </section>
+
+  <section class="block" aria-labelledby="price-h">
+    <div class="container">
+      <h2 class="section-title" id="price-h">計算と記録は、ずっと無料</h2>
+      <p class="section-sub">有料プランは、畑や薬が多い方のためのものです。</p>
+      <div class="plans">
+        <table>
+          <thead>
+            <tr><th scope="col">機能</th><th scope="col" class="col">無料</th><th scope="col" class="col">有料<span class="price">月300円<br>年2,400円</span></th></tr>
+          </thead>
+          <tbody>
+            <tr><td>計算（4種類・複数の薬・展着剤・換算）</td><td class="c">○</td><td class="c">○</td></tr>
+            <tr><td>散布の記録（件数の上限なし）</td><td class="c">○</td><td class="c">○</td></tr>
+            <tr><td>ラベルより濃い倍率の注意</td><td class="c">○</td><td class="c">○</td></tr>
+            <tr><td>バックアップと復元（機種変更）</td><td class="c">○</td><td class="c">○</td></tr>
+            <tr><td>畑</td><td class="c">1つ</td><td class="c">上限なし</td></tr>
+            <tr><td>よく使う薬の登録</td><td class="c">5つ</td><td class="c">上限なし</td></tr>
+            <tr><td>作物ごとの回数と上限の注意</td><td class="c"><span class="no">なし</span></td><td class="c">○</td></tr>
+            <tr><td>収穫できる日の計算</td><td class="c"><span class="no">なし</span></td><td class="c">○</td></tr>
+            <tr><td>記録のPDF・表計算（CSV）への書き出し</td><td class="c"><span class="no">なし</span></td><td class="c">○</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="price-note">有料プランは月額 <b>300円</b> または年額 <b>2,400円</b>（税込）の自動更新のサブスクリプションです。年額には1週間の無料期間があります。期間が終わる24時間前までにiPhoneの「設定」から解約すれば、次の更新は行われません。詳しくは<a href="/apps/sanpu-cho/terms/">利用規約</a>へ。</p>
+    </div>
+  </section>
+
+  <section class="block white" aria-labelledby="faq-h">
+    <div class="container">
+      <h2 class="section-title" id="faq-h">よくある質問</h2>
+      <div class="faq">
+        <details>
+          <summary>薬の名前や倍率は入っていますか</summary>
+          <p class="a">入っていません。薬の名前・倍率・回数の上限・収穫前の日数は、ラベルを見てご自身で入れます。</p>
+        </details>
+        <details>
+          <summary>混ぜる順番や、混ぜてよい組み合わせは分かりますか</summary>
+          <p class="a">案内していません。ラベルと指導機関の資料で確かめてください。</p>
+        </details>
+        <details>
+          <summary>水を何L足せばよいかは出ますか</summary>
+          <p class="a">出しません。出すのは「できあがりの液の量」です。</p>
+        </details>
+        <details>
+          <summary>機種変更のときは、どう移しますか</summary>
+          <p class="a">前のiPhoneで「今すぐ保存」、新しいiPhoneで「保存から戻す」を選びます。</p>
+        </details>
+        <details>
+          <summary>有料プランをやめたら、記録は消えますか</summary>
+          <p class="a">消えません。記録はすべてそのまま見られます。</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta">
+    <div class="container">
+      <h2>農薬計算は、App Storeで公開予定です</h2>
+      <div data-store></div>
+    </div>
+  </section>
+  </main>
+
+  <footer>
+    <div class="inner">
+      <p>© 2026 motytools</p>
+      <div class="links">
+        <a href="/apps/sanpu-cho/privacy/">プライバシーポリシー</a>
+        <a href="/apps/sanpu-cho/terms/">利用規約</a>
+        <a href="/apps/">ほかのアプリ</a>
+        <a href="/">motytools.com</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    /* App Store のリンクはここ1か所だけ。公開されたら APP_STORE_URL に
+       https://apps.apple.com/jp/app/id〇〇〇 を入れる（空のあいだは「近日公開」）。
+       あわせて <head> に <meta name="apple-itunes-app" content="app-id=〇〇〇"> を足し、
+       最後の案内の見出し「公開予定です」を「公開中です」に直す。 */
+    var APP_STORE_URL = '';
+    (function () {
+      var apple = '<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.05 20.28c-.98.95-2.05.8-3.08.35-1.09-.46-2.09-.48-3.24 0-1.44.62-2.2.44-3.06-.35C2.79 15.25 3.51 7.59 9.05 7.31c1.35.07 2.29.74 3.08.8 1.18-.24 2.31-.93 3.57-.84 1.51.12 2.65.72 3.4 1.8-3.12 1.87-2.38 5.98.48 7.13-.57 1.5-1.31 2.99-2.54 4.09zM12.03 7.25c-.15-2.23 1.66-4.07 3.74-4.25.29 2.58-2.34 4.5-3.74 4.25z"/></svg>';
+      var html = APP_STORE_URL
+        ? '<a class="store" href="' + APP_STORE_URL + '" target="_blank" rel="noopener">' + apple + '<span><span class="sub">Download on the</span><span class="main">App Store</span></span></a>'
+        : '<span class="store soon" role="note">' + apple + '<span><span class="sub">App Store</span><span class="main">近日公開</span></span></span>';
+      var slots = document.querySelectorAll('[data-store]');
+      for (var i = 0; i < slots.length; i++) slots[i].innerHTML = html;
+    })();
+  </script>
+</body>
+</html>
