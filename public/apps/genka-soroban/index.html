@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>原価計算アプリ「原価そろばん」｜パン・お菓子・飲食店の1個の原価と原価率</title>
+  <meta name="description" content="小さな飲食店・パン屋・菓子屋のためのiPhoneアプリ「原価そろばん」。材料の買った量と値段を入れるだけで、品ごとの1個の原価・原価率・もうけが出ます。仕入れ値が上がったときは、苦しくなる品が原価率の増え方の大きい順に並びます。広告なし・アカウント登録なし・データは端末の中。" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://motytools.com/apps/genka-soroban/" />
+  <meta property="og:title" content="原価計算アプリ「原価そろばん」" />
+  <meta property="og:description" content="材料の買った量と値段から、1個の原価・原価率・もうけを出すiPhoneアプリ。値上げで苦しくなる品も一覧で。広告なし・アカウント登録なし。" />
+  <meta property="og:url" content="https://motytools.com/apps/genka-soroban/" />
+  <meta property="og:site_name" content="原価そろばん" />
+  <meta property="og:locale" content="ja_JP" />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="https://motytools.com/apps/genka-soroban/img/ogp-v1.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="theme-color" content="#F7F4EE" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="/app-icons/genka-soroban-512.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    /* 色はアプリ本体（明るい表示）に合わせる。アクセントは焼き色1色 */
+    :root {
+      --accent: #9A5A12;
+      --accent-dark: #7F4A0E;
+      --accent-soft: #F5E7D2;
+      --bg: #F7F4EE;
+      --bg-2: #EFEAE0;
+      --card: #FFFDF9;
+      --line: #E3DCCF;
+      --text: #24211C;
+      --text-2: #4F4840;
+      --text-3: #6B6357;
+      --ok: #3D6B3A;
+      --ok-soft: #E4EEDC;
+      --warn: #6B5600;
+      --warn-soft: #FAF0C2;
+      --danger: #B3261E;
+    }
+
+    html { scroll-behavior: smooth; }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+    body { background: var(--bg); color: var(--text); font-family: 'Inter', 'Noto Sans JP', sans-serif; line-height: 1.7; -webkit-font-smoothing: antialiased; }
+    img { max-width: 100%; height: auto; display: block; }
+    a { color: var(--accent); }
+    a:focus-visible, button:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 8px; }
+    .container { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+    .num { font-variant-numeric: tabular-nums; }
+
+    nav .inner { max-width: 1080px; margin: 0 auto; padding: 0 24px; height: 56px; display: flex; align-items: center; justify-content: space-between; }
+    .logo { font-size: 15px; font-weight: 700; color: var(--text); text-decoration: none; min-height: 44px; display: inline-flex; align-items: center; }
+    .logo span { color: var(--text-3); font-weight: 400; }
+    .nav-link { font-size: 14px; color: var(--text-2); text-decoration: none; min-height: 44px; display: inline-flex; align-items: center; padding: 0 8px; }
+    .nav-link:hover { color: var(--accent); }
+
+    /* ── ヒーロー：絵を上に横長で、その下に名前と説明 ── */
+    .hero { padding: 8px 0 64px; }
+    .hero-art { border-radius: 24px; overflow: hidden; aspect-ratio: 16 / 7; background: var(--bg-2); }
+    .hero-art img { width: 100%; height: 100%; object-fit: cover; object-position: center 60%; }
+    .hero-body { display: grid; grid-template-columns: 1.2fr 1fr; gap: 48px; margin-top: 40px; align-items: start; }
+    .hero-app { display: flex; align-items: center; gap: 16px; margin-bottom: 20px; }
+    .hero-app img { width: 72px; height: 72px; border-radius: 16px; box-shadow: 0 6px 18px rgba(60,40,15,0.18); }
+    .hero h1 { font-family: 'Noto Sans JP', 'Inter', sans-serif; font-size: 32px; font-weight: 900; line-height: 1.3; }
+    .hero .kind { font-size: 14px; color: var(--text-2); font-weight: 500; }
+    .lead { font-size: 18px; line-height: 1.85; }
+    .side { background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 24px; }
+    .side h2 { font-size: 14px; color: var(--text-3); font-weight: 700; margin-bottom: 12px; }
+    .facts { list-style: none; display: grid; gap: 10px; margin-bottom: 24px; }
+    .facts li { display: flex; gap: 10px; align-items: flex-start; font-size: 15px; font-weight: 700; line-height: 1.6; }
+    .facts svg { flex: none; margin-top: 3px; color: var(--accent); }
+    .store { display: inline-flex; align-items: center; gap: 10px; min-height: 52px; background: var(--text); color: #FFFBF5; border-radius: 12px; padding: 10px 22px; text-decoration: none; transition: transform 0.15s; }
+    a.store:active { transform: scale(0.97); }
+    .store .sub { display: block; font-size: 11px; line-height: 1.3; color: #D8CFC2; }
+    .store .main { display: block; font-size: 16px; font-weight: 700; line-height: 1.3; }
+    .store.soon { background: var(--bg-2); color: var(--text); border: 1px solid var(--line); cursor: default; }
+    .store.soon .sub { color: var(--text-3); }
+    .store-note { margin-top: 12px; font-size: 13px; color: var(--text-3); }
+
+    section.block { padding: 80px 0; border-top: 1px solid var(--line); }
+    section.block.tint { background: var(--bg-2); }
+    .section-title { font-family: 'Noto Sans JP', 'Inter', sans-serif; font-size: clamp(22px, 3.6vw, 28px); font-weight: 800; line-height: 1.4; margin-bottom: 12px; }
+    .section-lead { font-size: 16px; color: var(--text-2); margin-bottom: 40px; max-width: 40em; }
+
+    /* ── 使う場面（3つ） ── */
+    .scenes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; counter-reset: s; }
+    .scene { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 24px; }
+    .scene .no { font-family: 'Inter', sans-serif; font-size: 28px; font-weight: 800; color: var(--accent); line-height: 1; margin-bottom: 12px; font-variant-numeric: tabular-nums; }
+    .scene h3 { font-size: 17px; font-weight: 700; line-height: 1.5; margin-bottom: 8px; }
+    .scene p { font-size: 15px; color: var(--text-2); line-height: 1.75; }
+
+    /* ── 画面 ── */
+    .shots { list-style: none; display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; }
+    .shots figure { display: grid; gap: 12px; }
+    .shots img { width: 100%; height: auto; aspect-ratio: 560 / 1218; border-radius: 20px; border: 6px solid #2E261E; background: var(--bg); }
+    .shots figcaption { font-size: 14px; line-height: 1.6; color: var(--text-2); }
+    .shots figcaption b { display: block; color: var(--text); font-size: 15px; }
+
+    /* ── 計算の例 ── */
+    .calc { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .calc-card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 24px; }
+    .calc-card h3 { font-size: 17px; font-weight: 700; margin-bottom: 12px; }
+    .calc-card dl { display: grid; grid-template-columns: 1fr auto; gap: 8px 16px; font-size: 15px; }
+    .calc-card dt { color: var(--text-2); }
+    .calc-card dd { text-align: right; font-weight: 700; font-variant-numeric: tabular-nums; }
+    .calc-card dd.big { font-size: 22px; color: var(--accent); }
+    .calc-card .rule { grid-column: 1 / -1; border-top: 1px solid var(--line); }
+    .calc-note { margin-top: 16px; font-size: 14px; color: var(--text-2); line-height: 1.8; max-width: 52em; }
+
+    /* ── 挿絵つき（絵を大きく上、文を下の3枚） ── */
+    .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    .card { background: var(--card); border: 1px solid var(--line); border-radius: 20px; overflow: hidden; }
+    .card img { width: 100%; height: auto; aspect-ratio: 1 / 1; }
+    .card .body { padding: 20px 24px 24px; }
+    .card h3 { font-size: 18px; font-weight: 700; line-height: 1.5; margin-bottom: 8px; }
+    .card p { font-size: 15px; color: var(--text-2); line-height: 1.8; }
+    .plan-tag { display: inline-block; margin-top: 12px; font-size: 12px; font-weight: 700; color: var(--accent-dark); background: var(--accent-soft); border-radius: 999px; padding: 2px 10px; }
+
+    /* ── 料金 ── */
+    .price-wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 0; max-width: 880px; background: var(--card); border: 1px solid var(--line); border-radius: 20px; overflow: hidden; }
+    .price-col { padding: 28px; }
+    .price-col + .price-col { border-left: 1px solid var(--line); background: #FFFBF3; }
+    .price-col .plan { font-size: 15px; font-weight: 700; color: var(--accent); margin-bottom: 4px; }
+    .price-col .price { font-family: 'Noto Sans JP', 'Inter', sans-serif; font-size: 30px; font-weight: 900; line-height: 1.3; font-variant-numeric: tabular-nums; }
+    .price-col .price .unit { font-size: 14px; font-weight: 700; color: var(--text-3); }
+    .price-col .sub-price { font-size: 14px; color: var(--text-2); margin: 4px 0 16px; font-variant-numeric: tabular-nums; }
+    .price-col ul { list-style: none; display: grid; gap: 8px; }
+    .price-col li { position: relative; padding-left: 24px; font-size: 15px; color: var(--text-2); line-height: 1.6; }
+    .price-col li svg { position: absolute; left: 0; top: 4px; color: var(--ok); }
+    .promise { display: flex; gap: 12px; align-items: flex-start; max-width: 880px; margin-top: 16px; background: var(--ok-soft); color: var(--ok); border-radius: 16px; padding: 16px 20px; font-size: 15px; font-weight: 700; line-height: 1.7; }
+    .promise svg { flex: none; margin-top: 3px; }
+    .price-note { max-width: 880px; margin-top: 16px; font-size: 14px; color: var(--text-2); line-height: 1.8; }
+
+    /* ── よくある質問（2列） ── */
+    .faq { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .faq .q { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 20px 24px; }
+    .faq h3 { font-size: 16px; font-weight: 700; line-height: 1.6; margin-bottom: 8px; }
+    .faq p { font-size: 15px; color: var(--text-2); line-height: 1.8; }
+
+    .cta { padding: 72px 0; border-top: 1px solid var(--line); }
+    .cta .box { display: flex; align-items: center; gap: 24px; justify-content: space-between; flex-wrap: wrap; background: var(--accent-soft); border-radius: 24px; padding: 32px; }
+    .cta .who { display: flex; align-items: center; gap: 16px; }
+    .cta .who img { width: 56px; height: 56px; border-radius: 12px; }
+    .cta h2 { font-family: 'Noto Sans JP', 'Inter', sans-serif; font-size: clamp(18px, 3vw, 22px); font-weight: 800; line-height: 1.5; }
+    .cta p { font-size: 14px; color: var(--text-2); }
+
+    footer { border-top: 1px solid var(--line); padding: 32px 0; }
+    footer .inner { max-width: 1080px; margin: 0 auto; padding: 0 24px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+    footer p { font-size: 13px; color: var(--text-3); }
+    footer .links { display: flex; flex-wrap: wrap; gap: 4px 8px; }
+    footer .links a { font-size: 13px; color: var(--text-2); text-decoration: none; min-height: 44px; display: inline-flex; align-items: center; padding: 0 8px; }
+    footer .links a:hover { color: var(--accent); text-decoration: underline; }
+
+    @media (max-width: 1023px) {
+      .shots { grid-template-columns: repeat(3, 1fr); }
+      .cards { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 767px) {
+      .container, nav .inner, footer .inner { padding: 0 16px; }
+      .hero { padding-bottom: 48px; }
+      .hero-art { aspect-ratio: 4 / 3; border-radius: 16px; }
+      .hero-body { grid-template-columns: 1fr; gap: 24px; margin-top: 24px; }
+      .hero h1 { font-size: 26px; }
+      .lead { font-size: 16px; }
+      section.block { padding: 56px 0; }
+      .scenes, .calc, .cards, .faq, .price-wrap { grid-template-columns: 1fr; }
+      .price-col + .price-col { border-left: 0; border-top: 1px solid var(--line); }
+      .shots { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 12px; margin: 0 -16px; padding: 4px 16px 16px; -webkit-overflow-scrolling: touch; }
+      .shots li { flex: 0 0 200px; scroll-snap-align: center; }
+      .cta { padding: 48px 0; }
+      .cta .box { padding: 24px; }
+      footer .inner { flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav aria-label="サイト">
+    <div class="inner">
+      <a href="/" class="logo">moty<span>tools</span></a>
+      <a href="/apps/" class="nav-link">ほかのアプリ</a>
+    </div>
+  </nav>
+
+  <main>
+  <section class="hero">
+    <div class="container">
+      <div class="hero-art">
+        <img src="/apps/genka-soroban/img/hero-v1.webp" alt="" width="1600" height="1001" fetchpriority="high" />
+      </div>
+      <div class="hero-body">
+        <div>
+          <div class="hero-app">
+            <img src="/app-icons/genka-soroban-256.webp" alt="原価そろばんのアイコン" width="72" height="72" />
+            <div>
+              <h1>原価そろばん</h1>
+              <p class="kind">小さな食べ物の店の iPhoneアプリ</p>
+            </div>
+          </div>
+          <p class="lead">パン屋・菓子屋・弁当屋・小さな飲食店・キッチンカーの店主のための原価計算です。材料の「買った量と値段」を入れておくと、品ごとの1個（1皿）の原価・原価率・もうけが出ます。仕入れ値が上がったときは、どの品がどれだけ苦しくなるかが並びます。</p>
+        </div>
+        <div class="side">
+          <h2>このアプリの約束</h2>
+          <ul class="facts">
+            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>広告なし・アカウント登録なし</li>
+            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>データはこのiPhoneの中だけ</li>
+            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>原価・原価率の計算は、ずっと無料</li>
+          </ul>
+          <div data-store></div>
+          <p class="store-note">無料で始められます（品目10品まで）</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" aria-labelledby="scene-h">
+    <div class="container">
+      <h2 class="section-title" id="scene-h">こんなときに開きます</h2>
+      <p class="section-lead">電卓とメモで値付けしてきた方が、表計算なしで同じことをできるようにしています。</p>
+      <div class="scenes">
+        <div class="scene">
+          <p class="no">01</p>
+          <h3>新しい品の売値を決めるとき</h3>
+          <p>材料と使う量、何個できるかを入れると、1個の原価がその場で出ます。売値を入れれば原価率ともうけも。</p>
+        </div>
+        <div class="scene">
+          <p class="no">02</p>
+          <h3>仕入れ先から値上げの知らせが来たとき</h3>
+          <p>材料の値段を直して保存すると、その材料を使う品が、原価率の増え方が大きい順に並びます。</p>
+        </div>
+        <div class="scene">
+          <p class="no">03</p>
+          <h3>季節ごとに品書きを見直すとき</h3>
+          <p>品目の一覧には、品ごとの原価率と、目標の原価率に対して「目標内・少し超え・超え」の印が並びます。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block tint" aria-labelledby="shots-h">
+    <div class="container">
+      <h2 class="section-title" id="shots-h">原価そろばんの画面</h2>
+      <p class="section-lead">一覧を開くと、品ごとの原価率と目標との差が並びます。</p>
+      <ul class="shots">
+        <li><figure><img src="/apps/genka-soroban/shots/lp-01-v1.webp" alt="品目の一覧。塩パン、クロワッサン、カレーパン、シュークリーム、生チョコなどが、1個の原価・売値と原価率、目標内・少し超え・超えの印つきで並ぶ" width="560" height="1218" loading="lazy" decoding="async" /><figcaption><b>品目の一覧</b>品ごとの原価率と目標との差</figcaption></figure></li>
+        <li><figure><img src="/apps/genka-soroban/shots/lp-02-v1.webp" alt="シュークリームの詳しい原価。1個の原価63.6円、原価率28.6%、もうけ159円と、仕込み品のカスタードクリームや無塩バターなど材料ごとの金額と割合" width="560" height="1218" loading="lazy" decoding="async" /><figcaption><b>詳しい原価</b>何が原価を押し上げているか</figcaption></figure></li>
+        <li><figure><img src="/apps/genka-soroban/shots/lp-03-v1.webp" alt="材料を直す画面。無塩バター450gを1680円に変えると、1gあたり3.46円（前は3.05円、13.5%増）と出て、3品の原価が変わると知らせている" width="560" height="1218" loading="lazy" decoding="async" /><figcaption><b>材料</b>買った量と値段だけ</figcaption></figure></li>
+        <li><figure><img src="/apps/genka-soroban/shots/lp-04-v1.webp" alt="値上げの影響。無塩バターが1480円から1680円になり、原価が変わる品3品、目標30%を超える品2品。クロワッサン、シュークリーム、生チョコの原価率の変化と目標に戻す売値" width="560" height="1218" loading="lazy" decoding="async" /><figcaption><b>値上げの影響</b>苦しくなる順に並ぶ</figcaption></figure></li>
+        <li><figure><img src="/apps/genka-soroban/shots/lp-05-v1.webp" alt="塩パンの詳しい原価。目標30%にする売値として、税込220円なら原価率29.0%と出ている" width="560" height="1218" loading="lazy" decoding="async" /><figcaption><b>目標からの売値</b>税込で、切りのいい値に</figcaption></figure></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="block" aria-labelledby="calc-h">
+    <div class="container">
+      <h2 class="section-title" id="calc-h">食べ物の店の計算を、そのまま</h2>
+      <p class="section-lead">歩留まり、単位の換算、生地から何個取れるか、仕込み品、税込と税抜。店で実際にやっている計算を持っています。</p>
+      <div class="calc">
+        <div class="calc-card">
+          <h3>材料の単価の出し方</h3>
+          <dl>
+            <dt>玉ねぎ 1kg を税込324円で買った（税抜300円）</dt><dd class="num">300円</dd>
+            <dt>皮やヘタを除いて使える割合（歩留まり）</dt><dd class="num">90%</dd>
+            <div class="rule"></div>
+            <dt>使える1gあたり（300円 ÷ 1000g ÷ 0.9）</dt><dd class="big num">約0.33円</dd>
+          </dl>
+        </div>
+        <div class="calc-card">
+          <h3>1個の原価の出し方</h3>
+          <dl>
+            <dt>シュークリーム1回分の材料の合計</dt><dd class="num">636円</dd>
+            <dt>できる数</dt><dd class="num">10個</dd>
+            <div class="rule"></div>
+            <dt>1個の原価</dt><dd class="big num">63.6円</dd>
+          </dl>
+        </div>
+      </div>
+      <p class="calc-note">上の数字はアプリの見本データの値です。仕入れ値はレシートの税込の金額のまま入れられ、はじめの設定では税抜に直して原価率を比べます。仕入れ値を税込・税抜のどちらで入れるか、原価率を税抜どうし・税込どうしのどちらで比べるかは、設定で選べます。g・kg・ml・L・大さじ・小さじ・カップ・個などの単位は自動で換え、「1個の重さ」を入れた材料は個とgを換えて使えます。計算の途中では丸めず、表示するときだけ丸めます。人件費・光熱費は入れず、材料の原価だけを出します。</p>
+    </div>
+  </section>
+
+  <section class="block tint" aria-labelledby="feat-h">
+    <div class="container">
+      <h2 class="section-title" id="feat-h">値上げに強い、店の原価表</h2>
+      <p class="section-lead">一度入れた材料と品目は、値段を直すだけで全部の品に反映されます。</p>
+      <div class="cards">
+        <div class="card">
+          <img src="/apps/genka-soroban/img/f-rise-v1.webp" alt="" width="480" height="480" decoding="async" />
+          <div class="body">
+            <h3>値上げで苦しくなる品が並ぶ</h3>
+            <p>材料の値段を直して保存すると、値段の記録が残り、影響する品の数と、一番苦しくなる1品が出ます。全部の品の一覧と「目標の原価率に戻す売値」は有料プランです。値段を変えずに「何%上がったら」を試すこともできます。</p>
+            <span class="plan-tag">全部の品の一覧は有料プラン</span>
+          </div>
+        </div>
+        <div class="card">
+          <img src="/apps/genka-soroban/img/f-prep-v1.webp" alt="" width="480" height="480" decoding="async" />
+          <div class="body">
+            <h3>仕込み品も、ほかの品の材料に</h3>
+            <p>カスタードやタレ、生地のような仕込み品を「できあがり量」と一緒に登録すると、1gあたりの単価が出て、別の品の材料として使えます。仕込み品の値段が変われば、使っている品の原価も変わります。</p>
+          </div>
+        </div>
+        <div class="card">
+          <img src="/apps/genka-soroban/img/f-device-v1.webp" alt="" width="480" height="480" decoding="async" />
+          <div class="body">
+            <h3>データはこのiPhoneの中だけ</h3>
+            <p>材料・品目・値段の記録は、すべてお使いのiPhoneの中に保存します。私たちのサーバーへは送りません。ログインはいりません。機種変更はファイル1つで移せます。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" aria-labelledby="price-h">
+    <div class="container">
+      <h2 class="section-title" id="price-h">料金</h2>
+      <p class="section-lead">10品までは無料で、原価・原価率・もうけの計算は全部使えます。</p>
+      <div class="price-wrap">
+        <div class="price-col">
+          <p class="plan">無料</p>
+          <p class="price">¥0</p>
+          <p class="sub-price">品目10品・材料60個まで</p>
+          <ul>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>原価・原価率・もうけの計算</li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>歩留まり・単位の換算・仕込み品・できる数・税込と税抜</li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>値上げの影響の件数と、一番苦しくなる1品</li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>名前順・新しい順の並べ替え</li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>バックアップと復元</li>
+          </ul>
+        </div>
+        <div class="price-col">
+          <p class="plan">有料プラン</p>
+          <p class="price">¥480<span class="unit"> / 月</span></p>
+          <p class="sub-price">または ¥3,800 / 年（年額は1週間の無料期間つき）</p>
+          <ul>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>品目・材料の数に上限なし</li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>値上げの影響の全部の品と、目標に戻す売値</li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>目標の原価率からの売値の提案</li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>原価率の高い順・もうけの少ない順と、全体のまとめ</li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>原価表のPDFと表計算のファイル（CSV）</li>
+          </ul>
+        </div>
+      </div>
+      <p class="promise"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>無料は10品まで。この範囲を後から減らしません。バックアップと復元、原価・原価率の計算は、ずっと無料です。</p>
+      <p class="price-note">有料プランは自動更新のサブスクリプションです。お支払いはApp Storeを通じて行われます。期間が終わる24時間前までにiPhoneの「設定」から解約すれば、次の更新は行われません。年額の無料期間中に解約すれば料金はかかりません。価格は税込です。詳しくは<a href="/apps/genka-soroban/terms/">利用規約</a>をご覧ください。</p>
+    </div>
+  </section>
+
+  <section class="block tint" aria-labelledby="faq-h">
+    <div class="container">
+      <h2 class="section-title" id="faq-h">よくある質問</h2>
+      <div class="faq">
+        <div class="q">
+          <h3>消費税の税率は何%で計算しますか</h3>
+          <p>はじめは、持ち帰り・物販を8%、店内で食べるものを10%として計算します。税率は設定で直せます。税率が変わったときは、設定の数字を直してください。</p>
+        </div>
+        <div class="q">
+          <h3>11品目を登録しようとするとどうなりますか</h3>
+          <p>保存するときに有料プランの案内が開きます。入力中の内容は消えずに残ります。品目には、売る品と仕込み品の両方を数えます。</p>
+        </div>
+        <div class="q">
+          <h3>使っている材料を消すとどうなりますか</h3>
+          <p>その材料を使っている品があるうちは、「◯品で使っています」と出て消えません。先に品目から外してください。</p>
+        </div>
+        <div class="q">
+          <h3>入力の途中でアプリを閉じてしまいました</h3>
+          <p>品目と材料の入力は、打つたびに端末に書きかけとして残ります。次に開くと「書きかけを戻しました」と出て、続きから入れられます。</p>
+        </div>
+        <div class="q">
+          <h3>人件費や光熱費も入れられますか</h3>
+          <p>入れられません。材料の原価だけを出すアプリです。食品表示ラベル・在庫・売上の記録もありません。</p>
+        </div>
+        <div class="q">
+          <h3>有料プランをやめたら、データは消えますか</h3>
+          <p>消えません。登録した品目と材料はそのまま見られ、原価の計算も続けて使えます。11品目からの新しい登録と、有料プランの機能が使えなくなります。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta">
+    <div class="container">
+      <div class="box">
+        <div class="who">
+          <img src="/app-icons/genka-soroban-256.webp" alt="" width="56" height="56" loading="lazy" />
+          <div>
+            <h2>原価そろばんは、App Storeで公開予定です</h2>
+            <p>10品までは無料で、原価・原価率の計算が使えます。</p>
+          </div>
+        </div>
+        <div data-store></div>
+      </div>
+    </div>
+  </section>
+  </main>
+
+  <footer>
+    <div class="inner">
+      <p>© 2026 motytools</p>
+      <div class="links">
+        <a href="/apps/genka-soroban/privacy/">プライバシーポリシー</a>
+        <a href="/apps/genka-soroban/terms/">利用規約</a>
+        <a href="/apps/">ほかのアプリ</a>
+        <a href="/">motytools.com</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    /* App Store のリンクはここ1か所だけ。公開されたら APP_STORE_URL に
+       https://apps.apple.com/jp/app/id〇〇〇 を入れる（空のあいだは「近日公開」）。
+       あわせて <head> に <meta name="apple-itunes-app" content="app-id=〇〇〇"> を足し、
+       最後の案内の見出し「公開予定です」を「公開中です」に直す。 */
+    var APP_STORE_URL = '';
+    (function () {
+      var apple = '<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.05 20.28c-.98.95-2.05.8-3.08.35-1.09-.46-2.09-.48-3.24 0-1.44.62-2.2.44-3.06-.35C2.79 15.25 3.51 7.59 9.05 7.31c1.35.07 2.29.74 3.08.8 1.18-.24 2.31-.93 3.57-.84 1.51.12 2.65.72 3.4 1.8-3.12 1.87-2.38 5.98.48 7.13-.57 1.5-1.31 2.99-2.54 4.09zM12.03 7.25c-.15-2.23 1.66-4.07 3.74-4.25.29 2.58-2.34 4.5-3.74 4.25z"/></svg>';
+      var html = APP_STORE_URL
+        ? '<a class="store" href="' + APP_STORE_URL + '" target="_blank" rel="noopener">' + apple + '<span><span class="sub">Download on the</span><span class="main">App Store</span></span></a>'
+        : '<span class="store soon" role="note">' + apple + '<span><span class="sub">App Store</span><span class="main">近日公開</span></span></span>';
+      var slots = document.querySelectorAll('[data-store]');
+      for (var i = 0; i < slots.length; i++) slots[i].innerHTML = html;
+    })();
+  </script>
+</body>
+</html>

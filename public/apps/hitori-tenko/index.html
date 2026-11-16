@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>軽貨物の点呼記録アプリ「ひとり点呼」｜乗務前後の点呼・業務記録・事故の記録</title>
+  <meta name="description" content="1人で軽貨物を走らせる個人事業主のためのiPhoneアプリ「ひとり点呼」。乗務前後の点呼（アルコール検知器の数値・体調・日常点検）、業務の記録、事故の記録を朝と夜に残し、1日分ずつPDFにできます。広告なし・アカウント登録なし・記録は端末の中。" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://motytools.com/apps/hitori-tenko/" />
+  <meta property="og:title" content="軽貨物の点呼記録アプリ「ひとり点呼」" />
+  <meta property="og:description" content="乗務前後の点呼・業務記録・事故の記録をiPhoneに残すアプリ。広告なし・アカウント登録なし・記録は端末の中。" />
+  <meta property="og:url" content="https://motytools.com/apps/hitori-tenko/" />
+  <meta property="og:site_name" content="ひとり点呼" />
+  <meta property="og:locale" content="ja_JP" />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="https://motytools.com/apps/hitori-tenko/img/ogp-v1.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="theme-color" content="#14284D" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="/app-icons/hitori-tenko-512.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    /* 色はアプリ本体（明るい表示）に合わせる。主の色は紺1色、黄は「印」にだけ使う */
+    :root {
+      --band: #14284D;
+      --band-sub: #B7C4DD;
+      --accent: #1E3A6E;
+      --accent-soft: #E3EAF6;
+      --mark: #F2B300;
+      --bg: #F2F4F7;
+      --card: #FFFFFF;
+      --line: #DCE2EA;
+      --text: #141B26;
+      --text-2: #4A5565;
+      --text-3: #5E6979;
+      --ok: #1F6B3A;
+      --ok-soft: #E2F1E7;
+      --warn: #6B4600;
+      --warn-soft: #FFF2CC;
+    }
+
+    html { scroll-behavior: smooth; }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+    body { background: var(--bg); color: var(--text); font-family: 'Inter', 'Noto Sans JP', sans-serif; line-height: 1.7; -webkit-font-smoothing: antialiased; }
+    img { max-width: 100%; height: auto; display: block; }
+    a { color: var(--accent); }
+    a:focus-visible, button:focus-visible { outline: 3px solid var(--mark); outline-offset: 3px; border-radius: 8px; }
+    .container { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+
+    /* ── 上の紺の帯（ナビ＋ヒーロー） ── */
+    .top { background: var(--band); color: #fff; }
+    nav .inner { max-width: 1080px; margin: 0 auto; padding: 0 24px; height: 56px; display: flex; align-items: center; justify-content: space-between; }
+    .logo { font-size: 15px; font-weight: 700; color: #fff; text-decoration: none; min-height: 44px; display: inline-flex; align-items: center; }
+    .logo span { color: var(--band-sub); font-weight: 400; }
+    .nav-link { font-size: 14px; color: var(--band-sub); text-decoration: none; min-height: 44px; display: inline-flex; align-items: center; padding: 0 8px; }
+    .nav-link:hover { color: #fff; }
+
+    .hero { padding: 48px 0 0; }
+    .hero-head { display: flex; align-items: center; gap: 16px; margin-bottom: 24px; }
+    .hero-head img { width: 64px; height: 64px; border-radius: 14px; box-shadow: 0 0 0 1px rgba(255,255,255,0.18); }
+    .hero h1 { font-family: 'Noto Sans JP', 'Inter', sans-serif; font-size: 32px; font-weight: 900; line-height: 1.3; }
+    .hero .kind { font-size: 14px; color: var(--band-sub); font-weight: 500; }
+    .hero-body { display: grid; grid-template-columns: 1.15fr 1fr; gap: 48px; align-items: end; }
+    .lead { font-size: 18px; line-height: 1.85; max-width: 32em; }
+    .facts { list-style: none; display: grid; gap: 8px; margin: 24px 0 32px; }
+    .facts li { display: flex; align-items: center; gap: 10px; font-size: 15px; font-weight: 700; }
+    .facts svg { flex: none; color: var(--mark); }
+    .store-wrap { padding-bottom: 48px; }
+    .store { display: inline-flex; align-items: center; gap: 10px; min-height: 52px; background: #fff; color: var(--band); border-radius: 12px; padding: 10px 22px; text-decoration: none; transition: transform 0.15s; }
+    a.store:active { transform: scale(0.97); }
+    .store .sub { display: block; font-size: 11px; line-height: 1.3; color: var(--text-3); }
+    .store .main { display: block; font-size: 16px; font-weight: 700; line-height: 1.3; }
+    .store.soon { background: transparent; color: #fff; border: 1px solid rgba(255,255,255,0.4); cursor: default; }
+    .store.soon .sub { color: var(--band-sub); }
+    .store-note { margin-top: 12px; font-size: 13px; color: var(--band-sub); }
+    /* 絵は帯の下端にかかるように置く */
+    .hero-art { border-radius: 20px 20px 0 0; overflow: hidden; aspect-ratio: 1600 / 1001; align-self: end; }
+    .hero-art img { width: 100%; height: auto; aspect-ratio: 1600 / 1001; }
+
+    /* ── 共通 ── */
+    section.block { padding: 80px 0; }
+    section.block.white { background: var(--card); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    .eyebrow { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 700; color: var(--accent); margin-bottom: 8px; }
+    .eyebrow::before { content: ''; width: 24px; height: 4px; border-radius: 2px; background: var(--mark); }
+    .section-title { font-family: 'Noto Sans JP', 'Inter', sans-serif; font-size: clamp(22px, 3.6vw, 28px); font-weight: 800; line-height: 1.4; margin-bottom: 12px; }
+    .section-lead { font-size: 16px; color: var(--text-2); margin-bottom: 40px; max-width: 40em; }
+
+    /* ── 朝と夜の流れ ── */
+    .flow { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .flow-card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 24px; display: grid; grid-template-columns: 48px 1fr; gap: 16px; align-items: start; }
+    .flow-icon { width: 48px; height: 48px; border-radius: 12px; background: var(--accent-soft); color: var(--accent); display: flex; align-items: center; justify-content: center; }
+    .flow-card h3 { font-size: 18px; font-weight: 700; line-height: 1.5; }
+    .flow-card .when { font-size: 13px; color: var(--text-3); font-weight: 700; }
+    .flow-card ol { margin-top: 12px; padding-left: 20px; display: grid; gap: 4px; }
+    .flow-card li { font-size: 15px; color: var(--text-2); }
+    .flow-note { margin-top: 16px; font-size: 15px; color: var(--text-2); }
+
+    /* ── 画面 ── */
+    .shots { list-style: none; display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; }
+    .shots figure { display: grid; gap: 12px; }
+    .shots img { width: 100%; height: auto; aspect-ratio: 560 / 1218; border-radius: 16px; border: 1px solid var(--line); background: var(--bg); }
+    .shots figcaption { font-size: 14px; line-height: 1.6; color: var(--text-2); }
+    .shots figcaption b { display: block; color: var(--text); font-size: 15px; }
+
+    /* ── 挿絵つきの3項目（絵と文を左右交互に） ── */
+    .rows { display: grid; gap: 48px; }
+    .row { display: grid; grid-template-columns: 240px 1fr; gap: 40px; align-items: center; }
+    .row:nth-child(even) { grid-template-columns: 1fr 240px; }
+    .row:nth-child(even) img { order: 2; }
+    .row img { width: 240px; height: 240px; border-radius: 20px; }
+    .row h3 { font-size: 21px; font-weight: 700; line-height: 1.5; margin-bottom: 8px; }
+    .row p { font-size: 16px; color: var(--text-2); line-height: 1.85; }
+    .plan-tag { display: inline-block; margin-top: 12px; font-size: 12px; font-weight: 700; color: var(--accent); background: var(--accent-soft); border-radius: 999px; padding: 2px 10px; }
+
+    /* ── 決まりとの関係 ── */
+    .rules { background: var(--card); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; max-width: 880px; }
+    .rules table { width: 100%; border-collapse: collapse; font-size: 15px; }
+    .rules th, .rules td { text-align: left; padding: 14px 20px; border-bottom: 1px solid var(--line); vertical-align: top; line-height: 1.7; }
+    .rules thead th { background: var(--bg); font-size: 13px; color: var(--text-3); font-weight: 700; }
+    .rules tbody th { font-weight: 700; white-space: nowrap; }
+    .rules td.keep { white-space: nowrap; font-variant-numeric: tabular-nums; }
+    .rules thead th:last-child { white-space: nowrap; }
+    .rules tr:last-child th, .rules tr:last-child td { border-bottom: 0; }
+    .src { max-width: 880px; margin-top: 16px; font-size: 14px; color: var(--text-2); line-height: 1.8; }
+    .disclaimer { max-width: 880px; margin-top: 16px; display: flex; gap: 12px; align-items: flex-start; background: var(--warn-soft); color: var(--warn); border-radius: 12px; padding: 16px 20px; font-size: 15px; font-weight: 700; line-height: 1.7; }
+    .disclaimer svg { flex: none; margin-top: 3px; }
+
+    /* ── 料金（無料と有料を1つの表で比べる） ── */
+    .plans { max-width: 880px; background: var(--card); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; }
+    .plans table { width: 100%; border-collapse: collapse; }
+    .plans th, .plans td { padding: 14px 20px; border-bottom: 1px solid var(--line); font-size: 15px; text-align: left; line-height: 1.6; }
+    .plans thead th { font-size: 14px; background: var(--bg); }
+    .plans thead th.col { text-align: center; width: 120px; }
+    .plans thead .price { display: block; font-size: 13px; color: var(--text-3); font-weight: 500; font-variant-numeric: tabular-nums; }
+    .plans td.c { text-align: center; color: var(--ok); }
+    .plans td.c .no { color: var(--text-3); font-size: 13px; }
+    .plans tr:last-child td, .plans tr:last-child th { border-bottom: 0; }
+    .plans .group th { background: var(--accent-soft); color: var(--accent); font-size: 13px; padding: 8px 20px; }
+    .promise { max-width: 880px; margin-top: 16px; display: flex; gap: 12px; align-items: flex-start; background: var(--ok-soft); color: var(--ok); border-radius: 12px; padding: 16px 20px; font-size: 15px; font-weight: 700; line-height: 1.7; }
+    .promise svg { flex: none; margin-top: 3px; }
+    .price-note { max-width: 880px; margin-top: 16px; font-size: 14px; color: var(--text-2); line-height: 1.8; }
+    .price-note b { font-variant-numeric: tabular-nums; }
+
+    /* ── よくある質問 ── */
+    .faq { max-width: 760px; border-top: 1px solid var(--line); }
+    .faq details { border-bottom: 1px solid var(--line); }
+    .faq summary { list-style: none; cursor: pointer; min-height: 56px; padding: 16px 40px 16px 0; font-size: 16px; font-weight: 700; position: relative; }
+    .faq summary::-webkit-details-marker { display: none; }
+    .faq summary::after { content: '+'; position: absolute; right: 8px; top: 50%; transform: translateY(-50%); font-size: 22px; font-weight: 400; color: var(--accent); transition: transform 0.2s ease-out; }
+    .faq details[open] summary::after { transform: translateY(-50%) rotate(45deg); }
+    .faq summary:active { background: var(--accent-soft); }
+    .faq .a { padding: 0 0 20px; font-size: 15px; color: var(--text-2); line-height: 1.85; }
+
+    /* ── 最後の案内 ── */
+    .cta { background: var(--band); color: #fff; padding: 64px 0; }
+    .cta .inner { display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
+    .cta h2 { font-family: 'Noto Sans JP', 'Inter', sans-serif; font-size: clamp(20px, 3.2vw, 24px); font-weight: 800; line-height: 1.5; }
+    .cta p { font-size: 15px; color: var(--band-sub); margin-top: 4px; }
+
+    footer { padding: 32px 0; }
+    footer .inner { max-width: 1080px; margin: 0 auto; padding: 0 24px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+    footer p { font-size: 13px; color: var(--text-3); }
+    footer .links { display: flex; flex-wrap: wrap; gap: 4px 8px; }
+    footer .links a { font-size: 13px; color: var(--text-2); text-decoration: none; min-height: 44px; display: inline-flex; align-items: center; padding: 0 8px; }
+    footer .links a:hover { color: var(--accent); text-decoration: underline; }
+
+    @media (max-width: 1023px) {
+      .shots { grid-template-columns: repeat(3, 1fr); }
+    }
+    @media (max-width: 767px) {
+      .container, nav .inner, footer .inner { padding: 0 16px; }
+      .hero { padding-top: 32px; }
+      .hero h1 { font-size: 26px; }
+      .hero-body { grid-template-columns: 1fr; gap: 0; }
+      .lead { font-size: 16px; }
+      .store-wrap { padding-bottom: 32px; }
+      .hero-art { margin: 0 -16px; border-radius: 0; }
+      section.block { padding: 56px 0; }
+      .flow { grid-template-columns: 1fr; }
+      .shots { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 12px; margin: 0 -16px; padding: 4px 16px 16px; -webkit-overflow-scrolling: touch; }
+      .shots li { flex: 0 0 200px; scroll-snap-align: center; }
+      .row, .row:nth-child(even) { grid-template-columns: 1fr; gap: 16px; }
+      .row:nth-child(even) img { order: 0; }
+      .row img { width: 160px; height: 160px; }
+      .rules th, .rules td, .plans th, .plans td { padding: 12px; font-size: 14px; }
+      .rules tbody th, .rules td.keep { white-space: normal; }
+      .rules .col-what { display: none; }
+      .plans thead th.col { width: 64px; padding-left: 4px; padding-right: 4px; }
+      .plans thead .price { display: none; }
+      .cta { padding: 48px 0; }
+      footer .inner { flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="top">
+    <nav aria-label="サイト">
+      <div class="inner">
+        <a href="/" class="logo">moty<span>tools</span></a>
+        <a href="/apps/" class="nav-link">ほかのアプリ</a>
+      </div>
+    </nav>
+
+    <section class="hero">
+      <div class="container">
+        <div class="hero-head">
+          <img src="/app-icons/hitori-tenko-256.webp" alt="ひとり点呼のアイコン" width="64" height="64" />
+          <div>
+            <h1>ひとり点呼</h1>
+            <p class="kind">1人で走る軽貨物の方の iPhoneアプリ</p>
+          </div>
+        </div>
+        <div class="hero-body">
+          <div>
+            <p class="lead">黒ナンバーの軽バンを1人で走らせる個人事業主のための記録帳です。乗務前と乗務後の点呼（アルコール検知器の数値・体調・日常点検）、業務の記録、事故の記録をiPhoneに残し、1日分ずつPDFにできます。</p>
+            <ul class="facts" aria-label="このアプリの約束">
+              <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>毎日の記録は無料で、回数の上限なし</li>
+              <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>広告なし・アカウント登録なし</li>
+              <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>記録はこのiPhoneの中だけ</li>
+            </ul>
+            <div class="store-wrap">
+              <div data-store></div>
+            </div>
+          </div>
+          <div class="hero-art">
+            <img src="/apps/hitori-tenko/img/hero-v1.webp" alt="" width="1600" height="1001" fetchpriority="high" />
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <main>
+  <section class="block" aria-labelledby="flow-h">
+    <div class="container">
+      <p class="eyebrow">毎日の流れ</p>
+      <h2 class="section-title" id="flow-h">朝と夜に1回ずつ開くだけ</h2>
+      <p class="section-lead">「今日」の画面に朝と夜の2枚の札が並びます。済んだ方には印がつくので、次に何をするかが分かります。</p>
+      <div class="flow">
+        <div class="flow-card">
+          <div class="flow-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg></div>
+          <div>
+            <p class="when">朝・出発の前に</p>
+            <h3>乗務前の点呼</h3>
+            <ol>
+              <li>アルコール検知器の数値を数字で入れる</li>
+              <li>体調と日常点検は「いつもどおり」をひと押し</li>
+              <li>「運行してよいと確認して保存」</li>
+            </ol>
+          </div>
+        </div>
+        <div class="flow-card">
+          <div class="flow-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9z"/></svg></div>
+          <div>
+            <p class="when">夜・帰ったら</p>
+            <h3>乗務後の点呼と業務の記録</h3>
+            <ol>
+              <li>アルコール検知器の数値を入れる</li>
+              <li>到着時のメーターを入れる</li>
+              <li>前の日の地点・経過地点・荷主は引き継がれるので、変わった所だけ直す</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+      <p class="flow-note">夜の記録を忘れた日は、次の日の「今日」に「11月14日（土）の乗務後が未記入です」のように出て、押すとその日の分として書けます。酒気を検知したときは「運行しない」と決めた記録として保存できます。</p>
+    </div>
+  </section>
+
+  <section class="block white" aria-labelledby="shots-h">
+    <div class="container">
+      <p class="eyebrow">画面</p>
+      <h2 class="section-title" id="shots-h">ひとり点呼の画面</h2>
+      <p class="section-lead">片手で、立ったまま、暗い場所でも押せる大きさにしています。</p>
+      <ul class="shots">
+        <li><figure><img src="/apps/hitori-tenko/shots/lp-01-v1.webp" alt="今日の画面。紺の帯に11月16日（月）と車両番号、その下に未記入の知らせ、乗務前の点呼（済み）と乗務後の点呼と業務記録の札、この7日の記入の印が並ぶ" width="560" height="1218" loading="lazy" decoding="async" /><figcaption><b>今日</b>朝と夜の札と、この7日の印</figcaption></figure></li>
+        <li><figure><img src="/apps/hitori-tenko/shots/lp-02-v1.webp" alt="乗務前の点呼の画面。アルコール検知器の数値に0.00 mg/Lと入り、病気・けが、疲れ、睡眠不足と日常点検の項目にチェックが入っている" width="560" height="1218" loading="lazy" decoding="async" /><figcaption><b>乗務前の点呼</b>検知器の数値と体調・日常点検</figcaption></figure></li>
+        <li><figure><img src="/apps/hitori-tenko/shots/lp-03-v1.webp" alt="記録の画面。2026年11月の暦に、記入済みの日は緑の点、未記入の日は黄色の印がついている" width="560" height="1218" loading="lazy" decoding="async" /><figcaption><b>記録の暦</b>書きもれが黄色の印で分かる</figcaption></figure></li>
+        <li><figure><img src="/apps/hitori-tenko/shots/lp-04-v1.webp" alt="日の記録の画面。乗務前の点呼の点呼を行った者・運転者・車両番号・方法・酒気帯び・体調・日常点検・指示事項と、乗務後の点呼が表の形で並び、下にこの日をPDFにするボタン" width="560" height="1218" loading="lazy" decoding="async" /><figcaption><b>日の記録</b>表の形で見て、1日分をPDFに</figcaption></figure></li>
+        <li><figure><img src="/apps/hitori-tenko/shots/lp-05-v1.webp" alt="事故の記録の画面。発生日時、発生場所、乗務員の氏名、車両番号、相手の氏名、概要が入力されている" width="560" height="1218" loading="lazy" decoding="async" /><figcaption><b>事故の記録</b>8つの項目を残す</figcaption></figure></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="block" aria-labelledby="feat-h">
+    <div class="container">
+      <p class="eyebrow">できること</p>
+      <h2 class="section-title" id="feat-h">残す・見返す・出す</h2>
+      <p class="section-lead">記録すること、見返すこと、1日分ずつ紙にすること、機種変更で引き継ぐことは、無料で回数の上限なく使えます。</p>
+      <div class="rows">
+        <div class="row">
+          <img src="/apps/hitori-tenko/img/f-calendar-v1.webp" alt="" width="480" height="480" decoding="async" />
+          <div>
+            <h3>書きもれが、暦でひと目で分かる</h3>
+            <p>記録の画面は月の暦です。乗務前と乗務後が済んだ日は緑の点、片方が抜けた日は黄色の印、運行しなかった日は赤の印がつきます。日を押すと、その日の点呼と業務の記録を表の形で見られ、あとから直すこともできます。</p>
+          </div>
+        </div>
+        <div class="row">
+          <img src="/apps/hitori-tenko/img/f-paper-v1.webp" alt="" width="480" height="480" decoding="async" />
+          <div>
+            <h3>求められたら、PDFで出せる</h3>
+            <p>1日分の点呼と業務の記録、事故の記録1件ずつを、いつでもPDFにできます。元請けや荷主に見せる、印刷して綴じる、といった場面に。1か月分などをまとめて1つの書類にする機能と、表計算のファイル（CSV）への書き出しは有料プランです。</p>
+            <span class="plan-tag">期間まとめのPDF・CSVは有料プラン</span>
+          </div>
+        </div>
+        <div class="row">
+          <img src="/apps/hitori-tenko/img/f-device-v1.webp" alt="" width="480" height="480" decoding="async" />
+          <div>
+            <h3>記録はこのiPhoneの中に。自動で消しません</h3>
+            <p>点呼・業務・事故の記録は、すべてお使いのiPhoneの中に保存します。私たちのサーバーへは送りません。保存の目安を過ぎても、アプリが記録を自動で消すことはありません。機種変更のときは、設定の「今すぐ保存」で記録を1つのファイルにまとめ、新しいiPhoneで戻せます。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block white" aria-labelledby="rules-h">
+    <div class="container">
+      <p class="eyebrow">決まりとの関係</p>
+      <h2 class="section-title" id="rules-h">アプリの記入欄のもとにしたもの</h2>
+      <p class="section-lead">記入欄は、国の規則と国土交通省のFAQに書かれた記載事項をもとに作っています。各記録に、アプリが目安として出す保存期間は次のとおりです。</p>
+      <div class="rules">
+        <table>
+          <thead>
+            <tr><th scope="col">記録</th><th scope="col" class="col-what">主な記入欄</th><th scope="col">保存の目安</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">乗務前の点呼</th><td class="col-what">点呼を行った者・運転者、車両番号、日時、方法、酒気帯びの有無、疾病・疲労・睡眠不足等の状況、日常点検の状況、指示事項</td><td class="keep">1年</td></tr>
+            <tr><th scope="row">乗務後の点呼</th><td class="col-what">点呼を行った者・運転者、車両番号、日時、方法、自動車・道路・運行の状況、酒気帯びの有無</td><td class="keep">1年</td></tr>
+            <tr><th scope="row">業務の記録</th><td class="col-what">業務の開始・終了の地点と日時、主な経過地点、走った距離、休憩、荷主の都合による待機、荷役作業など</td><td class="keep">1年</td></tr>
+            <tr><th scope="row">事故の記録</th><td class="col-what">乗務員の氏名、車両番号、発生日時、発生場所、相手の氏名、概要（損害の程度を含む）、原因、再発防止対策</td><td class="keep">3年</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="src">もとにしたもの: 貨物自動車運送事業輸送安全規則 第7条（点呼）・第8条（業務の記録）・第9条の2（事故の記録）、国土交通省のFAQ、日常点検の項目は自動車点検基準 別表第1。国土交通省のFAQでは、記録・保存の方法として、パソコンやスマートフォンを利用することが挙げられています。</p>
+      <p class="disclaimer"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><path d="M12 9v4M12 17h.01"/></svg>このアプリは記録を残すための道具です。法律の助言や、決まりを満たすことの保証はしません。最新の決まりは国土交通省の案内でご確認ください。</p>
+    </div>
+  </section>
+
+  <section class="block" aria-labelledby="price-h">
+    <div class="container">
+      <p class="eyebrow">料金</p>
+      <h2 class="section-title" id="price-h">毎日の記録は、ずっと無料</h2>
+      <p class="section-lead">有料プランは「まとめて出す・知らせる・集計する・2台目」の手間を省く機能です。</p>
+      <div class="plans">
+        <table>
+          <thead>
+            <tr><th scope="col">機能</th><th scope="col" class="col">無料</th><th scope="col" class="col">有料<span class="price">月480円<br>年3,800円</span></th></tr>
+          </thead>
+          <tbody>
+            <tr class="group"><th colspan="3" scope="colgroup">記録する・見る</th></tr>
+            <tr><td>乗務前後の点呼・日常点検・業務の記録・事故の記録（回数の上限なし）</td><td class="c">○</td><td class="c">○</td></tr>
+            <tr><td>過去の記録を見る・直す</td><td class="c">○</td><td class="c">○</td></tr>
+            <tr><td>1日分・事故1件ずつのPDF</td><td class="c">○</td><td class="c">○</td></tr>
+            <tr><td>月の合計（稼働日数・走行距離・稼働時間）</td><td class="c">○</td><td class="c">○</td></tr>
+            <tr><td>バックアップと復元（機種変更）</td><td class="c">○</td><td class="c">○</td></tr>
+            <tr><td>登録できる車</td><td class="c">1台</td><td class="c">上限なし</td></tr>
+            <tr class="group"><th colspan="3" scope="colgroup">手間を省く</th></tr>
+            <tr><td>1か月分などをまとめた1つのPDF</td><td class="c"><span class="no">なし</span></td><td class="c">○</td></tr>
+            <tr><td>表計算のファイル（CSV）への書き出し</td><td class="c"><span class="no">なし</span></td><td class="c">○</td></tr>
+            <tr><td>記入もれを朝と夜にお知らせ</td><td class="c"><span class="no">なし</span></td><td class="c">○</td></tr>
+            <tr><td>日ごとの距離・経過地点ごとのまとめ</td><td class="c"><span class="no">なし</span></td><td class="c">○</td></tr>
+            <tr><td>事故の記録に写真を添える</td><td class="c"><span class="no">なし</span></td><td class="c">○</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="promise"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>点呼・業務記録・事故の記録、過去の閲覧、1日分ずつのPDF、バックアップは有料にしません。</p>
+      <p class="price-note">有料プランは月額 <b>480円</b> または年額 <b>3,800円</b>（税込）の自動更新のサブスクリプションで、年額には1週間の無料期間があります。お支払いはApp Storeを通じて行われます。期間が終わる24時間前までにiPhoneの「設定」から解約すれば、次の更新は行われません。年額の無料期間中に解約すれば料金はかかりません。詳しくは<a href="/apps/hitori-tenko/terms/">利用規約</a>をご覧ください。</p>
+    </div>
+  </section>
+
+  <section class="block white" aria-labelledby="faq-h">
+    <div class="container">
+      <p class="eyebrow">よくある質問</p>
+      <h2 class="section-title" id="faq-h">よくある質問</h2>
+      <div class="faq">
+        <details>
+          <summary>アルコール検知器とつながりますか</summary>
+          <p class="a">つながりません。検知器に出た数値を、数字のキーボードで入れる作りです。カメラでの読み取りもしません。どの検知器を使っているかは、設定に残しておけます。</p>
+        </details>
+        <details>
+          <summary>酒気を検知したらどうなりますか</summary>
+          <p class="a">数値の高低にかかわらず、画面が赤くなり「運行できません」と出ます。そのまま「運行しないとして保存」でき、その日の記録として残ります。時間をおいて測り直したときは、新しい点呼として記録します。</p>
+        </details>
+        <details>
+          <summary>夜の記録を忘れました</summary>
+          <p class="a">次の日に開くと「今日」の画面の上に、未記入の日が出ます。押すと、その日の分として書けます。記録の暦でも、未記入の日は黄色の印で分かります。</p>
+        </details>
+        <details>
+          <summary>機種変更のときは、どう移しますか</summary>
+          <p class="a">前のiPhoneの設定で「今すぐ保存」を押すと、記録が入ったファイルが1つできます。iCloud Drive やファイルアプリに保存し、新しいiPhoneの設定の「保存から戻す」で選びます。戻す前に、いまのデータは自動で控えを取ります。</p>
+        </details>
+        <details>
+          <summary>有料プランをやめたら、記録は消えますか</summary>
+          <p class="a">消えません。記録はそのまま見られ、毎日の記録も続けられます。まとめのPDF・CSV・お知らせなど、有料プランの機能が使えなくなります。</p>
+        </details>
+        <details>
+          <summary>何人かの運転者をまとめて管理できますか</summary>
+          <p class="a">できません。1人で事業をしている方が自分の記録を残すためのアプリです。遠隔点呼・IT点呼、管理者の画面、運転者の台帳もありません。</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta">
+    <div class="container inner">
+      <div>
+        <h2>ひとり点呼は、App Storeで公開予定です</h2>
+        <p>毎日の記録は無料で、回数の上限なく使えます。</p>
+      </div>
+      <div data-store></div>
+    </div>
+  </section>
+  </main>
+
+  <footer>
+    <div class="inner">
+      <p>© 2026 motytools</p>
+      <div class="links">
+        <a href="/apps/hitori-tenko/privacy/">プライバシーポリシー</a>
+        <a href="/apps/hitori-tenko/terms/">利用規約</a>
+        <a href="/apps/">ほかのアプリ</a>
+        <a href="/">motytools.com</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    /* App Store のリンクはここ1か所だけ。公開されたら APP_STORE_URL に
+       https://apps.apple.com/jp/app/id〇〇〇 を入れる（空のあいだは「近日公開」）。
+       あわせて <head> に <meta name="apple-itunes-app" content="app-id=〇〇〇"> を足し、
+       最後の案内の見出し「公開予定です」を「公開中です」に直す。 */
+    var APP_STORE_URL = '';
+    (function () {
+      var apple = '<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.05 20.28c-.98.95-2.05.8-3.08.35-1.09-.46-2.09-.48-3.24 0-1.44.62-2.2.44-3.06-.35C2.79 15.25 3.51 7.59 9.05 7.31c1.35.07 2.29.74 3.08.8 1.18-.24 2.31-.93 3.57-.84 1.51.12 2.65.72 3.4 1.8-3.12 1.87-2.38 5.98.48 7.13-.57 1.5-1.31 2.99-2.54 4.09zM12.03 7.25c-.15-2.23 1.66-4.07 3.74-4.25.29 2.58-2.34 4.5-3.74 4.25z"/></svg>';
+      var html = APP_STORE_URL
+        ? '<a class="store" href="' + APP_STORE_URL + '" target="_blank" rel="noopener">' + apple + '<span><span class="sub">Download on the</span><span class="main">App Store</span></span></a>'
+        : '<span class="store soon" role="note">' + apple + '<span><span class="sub">App Store</span><span class="main">近日公開</span></span></span>';
+      var slots = document.querySelectorAll('[data-store]');
+      for (var i = 0; i < slots.length; i++) slots[i].innerHTML = html;
+    })();
+  </script>
+</body>
+</html>
