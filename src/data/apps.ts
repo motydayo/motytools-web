@@ -243,6 +243,34 @@ export const APPS: AppEntry[] = [
     lpDescription:
       'ハンドメイド作家向けの原価計算・材料在庫管理アプリ「つくログ」。欲しい手取りから売値を逆算する値付けシミュレータ、minne・Creema・メルカリなど販路別の手取り計算、確定申告用CSVの書き出しに対応したiPhoneアプリです。',
   },
+  {
+    slug: 'okyakusama-karte',
+    name: 'お客様カルテ',
+    storeName: 'お客様カルテ - 個人サロンの写真つき顧客管理',
+    tagline: '施術前と仕上がりの写真を、お客さまごとに残す個人サロンのカルテ。',
+    audience: 'ネイル・まつげ・エステ・整体などを、ひとりで営むサロンの施術者',
+    features: [
+      'お客さまごとに施術前と仕上がりの写真・メニュー・金額・メモを残す',
+      '施術の前後を並べて、または重ねて見比べる',
+      '自分で入れる予定表と、今月の売上の自動集計',
+      '写真も含めてファイル1つで機種変更',
+      'アカウント登録なし。記録は端末の中だけ',
+    ],
+    pricing: '無料（お客さま30人まで）。有料プランは月額480円・年額4,600円',
+    appId: '6835035718',
+    storeUrl: store('6835035718'),
+    lpPath: '/apps/okyakusama-karte/',
+    icon: icon('okyakusama-karte'),
+    icon512: icon512('okyakusama-karte'),
+    category: 'money',
+    schemaCategory: 'BusinessApplication',
+    genre: '仕事効率化',
+    minIos: '16.4',
+    relatedTools: [],
+    lpTitle: '個人サロンの顧客カルテアプリ「お客様カルテ」｜施術前・仕上がりの写真と来店記録',
+    lpDescription:
+      'ひとりで営む個人サロン向けのiPhoneアプリ「お客様カルテ」。お客さまごとに施術前と仕上がりの写真、メニュー、金額、メモを残せます。ネイル・まつげ・エステ・整体に。広告なし・アカウント登録なし・データは端末の中だけ。',
+  },
 
   // ── 暮らし ──
   {

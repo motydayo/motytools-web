@@ -75,5 +75,5 @@
       ]
     }
   },
-  "existing": ["atoichi", "arumono-recipe", "machi-anzen-map", "pitto-kigen"]
+  "existing": ["atoichi", "arumono-recipe", "machi-anzen-map", "pitto-kigen", "apps/okyakusama-karte"]
 }
