@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>弓道の的中帳アプリ「弓道 中り暦」｜中り・外れを1回ずつ押すだけ</title>
+  <meta name="description" content="弓道の的中を、立ちごとに中り・外れの2つのボタンで記録するiPhoneアプリ。開いた画面にいつも今月の的中率。4射目で立ちが閉じ、皆中・残念も自動で数えます。記録・月の成績表・書き出しは無料。広告なし・アカウント登録なし。" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://motytools.com/apps/atarigoyomi/" />
+  <meta property="og:title" content="弓道の的中帳アプリ「弓道 中り暦」" />
+  <meta property="og:description" content="中り・外れを1回ずつ押すだけ。開いたら今月の的中率。広告なし・アカウント登録なし。" />
+  <meta property="og:url" content="https://motytools.com/apps/atarigoyomi/" />
+  <meta property="og:site_name" content="弓道 中り暦" />
+  <meta property="og:locale" content="ja_JP" />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="https://motytools.com/app-icons/atarigoyomi-512.png" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="theme-color" content="#5B3A8E" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="/app-icons/atarigoyomi-512.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    /* 色はアプリ本体に合わせる。薄い藤鼠の地・墨の文字・江戸紫1色 */
+    :root {
+      --shikon: #5B3A8E;
+      --shikon-dark: #221D27;
+      --shikon-soft: #ECE4F6;
+      --sub-on-dark: #D3CCD9;
+      --bg: #F4F1F5;
+      --card: #FFFFFF;
+      --line: #DCD5E1;
+      --text: #221D27;
+      --text-2: #3D3644;
+      --text-3: #5F5867;
+    }
+
+    html { scroll-behavior: smooth; }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+    body { background: var(--bg); color: var(--text); font-family: 'Inter', 'Noto Sans JP', sans-serif; line-height: 1.75; -webkit-font-smoothing: antialiased; border-top: 6px solid var(--shikon); }
+    img { max-width: 100%; height: auto; display: block; }
+    a { color: var(--shikon); }
+    a:focus-visible, summary:focus-visible { outline: 3px solid var(--shikon); outline-offset: 3px; border-radius: 8px; }
+    .container { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+
+    nav .inner { max-width: 1080px; margin: 0 auto; padding: 0 24px; height: 56px; display: flex; align-items: center; justify-content: space-between; }
+    .logo { font-size: 15px; font-weight: 700; color: var(--text); text-decoration: none; min-height: 44px; display: inline-flex; align-items: center; }
+    .logo span { color: var(--shikon); font-weight: 400; }
+    .nav-link { font-size: 14px; color: var(--text-2); text-decoration: none; min-height: 44px; display: inline-flex; align-items: center; padding: 0 8px; }
+
+    /* ── 絵が左・文が右 ── */
+    .hero { padding: 32px 0 72px; }
+    .hero .container { display: grid; grid-template-columns: 1fr 1.1fr; gap: 56px; align-items: center; }
+    .hero-art { display: flex; justify-content: center; }
+    .hero-art img { width: 100%; max-width: 340px; height: auto; aspect-ratio: 560 / 1218; border-radius: 28px; box-shadow: 0 12px 40px rgba(34,29,39,0.18); }
+    .hero-head { display: flex; align-items: center; gap: 16px; margin-bottom: 20px; }
+    .hero-head img { width: 64px; height: 64px; border-radius: 14px; }
+    .hero h1 { font-family: 'Noto Sans JP', 'Inter', sans-serif; font-size: 32px; font-weight: 800; line-height: 1.3; letter-spacing: 0.04em; }
+    .hero .kind { font-size: 14px; color: var(--text-3); }
+    .lead { font-size: 18px; line-height: 1.9; }
+    .facts { list-style: none; margin: 20px 0 28px; border-top: 1px solid var(--line); }
+    .facts li { font-size: 15px; font-weight: 700; padding: 10px 0; border-bottom: 1px solid var(--line); display: flex; gap: 10px; align-items: center; }
+    .facts li::before { content: ''; width: 8px; height: 8px; border-radius: 2px; background: var(--shikon); transform: rotate(45deg); flex: none; }
+    .store { display: inline-flex; align-items: center; gap: 10px; min-height: 52px; background: var(--shikon); color: #fff; border-radius: 10px; padding: 10px 22px; text-decoration: none; transition: transform 0.15s; }
+    a.store:active { transform: scale(0.97); }
+    .store .sub { display: block; font-size: 11px; line-height: 1.3; color: var(--sub-on-dark); }
+    .store .main { display: block; font-size: 16px; font-weight: 700; line-height: 1.3; }
+    .store.soon { cursor: default; }
+
+    section.block { padding: 72px 0; }
+    .h2 { font-family: 'Noto Sans JP', 'Inter', sans-serif; font-size: clamp(22px, 3.6vw, 28px); font-weight: 800; line-height: 1.4; margin-bottom: 32px; padding-left: 16px; border-left: 4px solid var(--shikon); }
+
+    /* ── 画面（墨の地） ── */
+    .dark { background: var(--shikon-dark); color: #fff; }
+    .dark .h2 { border-left-color: var(--sub-on-dark); }
+    .shots { list-style: none; display: grid; grid-template-columns: repeat(5, 1fr); gap: 20px; }
+    .shots figure { display: grid; gap: 10px; }
+    .shots img { width: 100%; height: auto; aspect-ratio: 560 / 1218; border-radius: 18px; background: var(--bg); }
+    .shots figcaption { font-size: 14px; color: var(--sub-on-dark); }
+
+    /* ── 挿絵つき2項目 ── */
+    .duo { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+    .duo img { width: 100%; height: auto; aspect-ratio: 1 / 1; max-width: 280px; border-radius: 8px; margin-bottom: 20px; }
+    .duo h3 { font-size: 20px; font-weight: 800; line-height: 1.5; margin-bottom: 4px; }
+    .duo p { font-size: 15px; color: var(--text-2); }
+
+    /* ── 数え方 ── */
+    .ways { max-width: 820px; background: var(--card); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+    .ways table { width: 100%; border-collapse: collapse; }
+    .ways th, .ways td { padding: 14px 20px; border-bottom: 1px solid var(--line); text-align: left; font-size: 15px; vertical-align: top; }
+    .ways th { width: 30%; font-weight: 700; background: var(--shikon-soft); color: var(--shikon-dark); }
+    .ways tr:last-child th, .ways tr:last-child td { border-bottom: 0; }
+    .ways .def { font-size: 12px; font-weight: 700; color: var(--shikon); border: 1px solid var(--shikon); border-radius: 4px; padding: 0 6px; margin-left: 6px; white-space: nowrap; }
+    .after { max-width: 820px; margin-top: 16px; font-size: 15px; color: var(--text-2); }
+
+    /* ── 記録の扱い ── */
+    .care { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .care li { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 20px; }
+    .care svg { color: var(--shikon); margin-bottom: 8px; }
+    .care b { display: block; font-size: 16px; line-height: 1.6; }
+
+    /* ── 料金 ── */
+    .plans { max-width: 820px; background: var(--card); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+    .plans table { width: 100%; border-collapse: collapse; }
+    .plans th, .plans td { padding: 14px 20px; border-bottom: 1px solid var(--line); font-size: 15px; text-align: left; line-height: 1.6; }
+    .plans thead th { font-size: 14px; color: var(--text-3); }
+    .plans thead th.col { text-align: center; width: 120px; }
+    .plans thead .price { display: block; font-size: 12px; font-weight: 500; font-variant-numeric: tabular-nums; }
+    .plans td.c { text-align: center; color: var(--shikon); font-weight: 700; }
+    .plans td.c .no { color: var(--text-3); font-weight: 400; font-size: 13px; }
+    .plans tr:last-child td { border-bottom: 0; }
+    .price-note { max-width: 820px; margin-top: 16px; font-size: 14px; color: var(--text-2); line-height: 1.8; }
+    .price-note b { font-variant-numeric: tabular-nums; }
+
+    .faq { max-width: 760px; }
+    .faq details { border-bottom: 1px solid var(--line); }
+    .faq summary { list-style: none; cursor: pointer; min-height: 56px; padding: 16px 40px 16px 0; font-size: 16px; font-weight: 700; position: relative; }
+    .faq summary::-webkit-details-marker { display: none; }
+    .faq summary::after { content: '+'; position: absolute; right: 8px; top: 50%; transform: translateY(-50%); font-size: 22px; font-weight: 400; color: var(--shikon); transition: transform 0.2s ease-out; }
+    .faq details[open] summary::after { transform: translateY(-50%) rotate(45deg); }
+    .faq summary:active { background: var(--shikon-soft); }
+    .faq .a { padding: 0 0 20px; font-size: 15px; color: var(--text-2); }
+
+    .cta { border-top: 1px solid var(--line); padding: 56px 0; }
+    .cta .inner { display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
+    .cta h2 { font-family: 'Noto Sans JP', 'Inter', sans-serif; font-size: clamp(20px, 3.2vw, 24px); font-weight: 800; line-height: 1.5; }
+
+    footer { background: var(--shikon-dark); padding: 32px 0; }
+    footer .inner { max-width: 1080px; margin: 0 auto; padding: 0 24px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+    footer p { font-size: 13px; color: var(--sub-on-dark); }
+    footer .links { display: flex; flex-wrap: wrap; gap: 4px 8px; }
+    footer .links a { font-size: 13px; color: #fff; text-decoration: none; min-height: 44px; display: inline-flex; align-items: center; padding: 0 8px; }
+    footer .links a:hover { text-decoration: underline; }
+    footer a:focus-visible { outline-color: #fff; }
+
+    @media (max-width: 1023px) {
+      .shots { grid-template-columns: repeat(3, 1fr); }
+      .care { grid-template-columns: 1fr; }
+    }
+    .note { max-width: 820px; margin-top: 16px; font-size: 15px; color: var(--text-2); }
+    @media (max-width: 767px) {
+      .hero-art img { max-width: 240px; }
+      .container, nav .inner, footer .inner { padding: 0 16px; }
+      .hero { padding: 16px 0 56px; }
+      .hero .container { grid-template-columns: 1fr; gap: 28px; }
+      .hero h1 { font-size: 26px; }
+      .lead { font-size: 16px; }
+      section.block { padding: 56px 0; }
+      .shots { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 12px; margin: 0 -16px; padding: 4px 16px 16px; -webkit-overflow-scrolling: touch; }
+      .shots li { flex: 0 0 200px; scroll-snap-align: center; }
+      .duo { grid-template-columns: 1fr; gap: 32px; }
+      .duo article { display: grid; grid-template-columns: 112px 1fr; gap: 16px; align-items: center; }
+      .duo img { width: 112px; margin-bottom: 0; }
+      .ways th, .ways td, .plans th, .plans td { padding: 12px; font-size: 14px; }
+      .plans thead th.col { width: 64px; padding-left: 4px; padding-right: 4px; }
+      .plans thead .price { display: none; }
+      footer .inner { flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav aria-label="サイト">
+    <div class="inner">
+      <a href="/" class="logo">moty<span>tools</span></a>
+      <a href="/apps/" class="nav-link">ほかのアプリ</a>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="container">
+      <div class="hero-art">
+        <img src="/apps/atarigoyomi/shots/lp-01-v1.webp" alt="今日の画面。上に今月の的中率 70.0% が大きく出て、下に中り・外れの大きな2枚のボタン。間に今日の立ちが ○ と × の縦の列で並ぶ" width="560" height="1218" fetchpriority="high" />
+      </div>
+      <div>
+        <div class="hero-head">
+          <img src="/app-icons/atarigoyomi-256.webp" alt="弓道 中り暦のアイコン" width="64" height="64" />
+          <div>
+            <h1>弓道 中り暦</h1>
+            <p class="kind">弓道の的中を立ちごとに残す iPhoneアプリ</p>
+          </div>
+        </div>
+        <p class="lead">立ちを引き終えたら、中り・外れを1回ずつ押すだけ。4射目で立ちが閉じ、皆中・残念も自動で数えます。開いた画面には、いつも今月の的中率。</p>
+        <ul class="facts" aria-label="このアプリの約束">
+          <li>記録・月の成績表・書き出しはずっと無料</li>
+          <li>広告なし・アカウント登録なし</li>
+          <li>記録はこのiPhoneの中だけ</li>
+        </ul>
+        <div data-store></div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+  <section class="block dark" aria-labelledby="shots-h">
+    <div class="container">
+      <h2 class="h2" id="shots-h">弓道 中り暦の画面</h2>
+      <ul class="shots">
+        <li><figure><img src="/apps/atarigoyomi/shots/lp-01-v1.webp" alt="今日の画面。今月の的中率と、今日の立ちの ○ × の列" width="560" height="1218" loading="lazy" decoding="async" /><figcaption>開いたら今月の的中率</figcaption></figure></li>
+        <li><figure><img src="/apps/atarigoyomi/shots/lp-02-v1.webp" alt="4射目を押した直後。板の上に「皆中」と1行出る" width="560" height="1218" loading="lazy" decoding="async" /><figcaption>4射目で立ちが閉じる</figcaption></figure></li>
+        <li><figure><img src="/apps/atarigoyomi/shots/lp-03-v1.webp" alt="月の成績。暦の升目に日ごとの的中率と射数" width="560" height="1218" loading="lazy" decoding="async" /><figcaption>暦で月の成績</figcaption></figure></li>
+        <li><figure><img src="/apps/atarigoyomi/shots/lp-04-v1.webp" alt="1日のまとめ。的中率・立ちの数・皆中・残念と立ちの並び" width="560" height="1218" loading="lazy" decoding="async" /><figcaption>1日のまとめ</figcaption></figure></li>
+        <li><figure><img src="/apps/atarigoyomi/shots/lp-05-v1.webp" alt="今日の条件。近的・遠的、坐射・立射、練習・試合、1立ちの射数を選ぶ" width="560" height="1218" loading="lazy" decoding="async" /><figcaption>条件を分けて記録</figcaption></figure></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="block" aria-labelledby="rule-h">
+    <div class="container">
+      <h2 class="h2" id="rule-h">記録の仕方と数え方</h2>
+      <div class="ways">
+        <table>
+          <tbody>
+            <tr><th scope="row">4射（1立ち）</th><td>1射目から順に中り・外れを押す。4射目で立ちが閉じます<span class="def">既定</span></td></tr>
+            <tr><th scope="row">2射（一手）</th><td>甲矢・乙矢の2射で立ちが閉じます</td></tr>
+            <tr><th scope="row">射込み</th><td>立ちに区切らず、押した数だけ数えます</td></tr>
+            <tr><th scope="row">射詰</th><td>1射ずつ。外れを押すまで続けて中った本数を数えます</td></tr>
+            <tr><th scope="row">皆中・残念</th><td>引き終えた立ちの矢が全部中ったら皆中、全部外れたら残念として数えます</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">的中率は「中りの数 ÷ 引いた矢の数」です。月の率は日ごとの率を平均せず、その月の全部の矢で計算します。1日は午前4時で区切ります（設定で変えられます）。押し間違えたら「1射もどす」、あとからは「直す・消す」で ○ と × を入れ替えられます。</p>
+    </div>
+  </section>
+
+  <section class="block" aria-labelledby="price-h" style="padding-top: 0;">
+    <div class="container">
+      <h2 class="h2" id="price-h">記録と月の成績は無料</h2>
+      <div class="plans">
+        <table>
+          <thead>
+            <tr><th scope="col">機能</th><th scope="col" class="col">無料</th><th scope="col" class="col">有料<span class="price">買い切り480円</span></th></tr>
+          </thead>
+          <tbody>
+            <tr><td>記録（何射でも）、直す・消す・戻す</td><td class="c">○</td><td class="c">○</td></tr>
+            <tr><td>今月・日・月の的中率、皆中・残念、暦</td><td class="c">○</td><td class="c">○</td></tr>
+            <tr><td>推移、矢所の入力</td><td class="c">○</td><td class="c">○</td></tr>
+            <tr><td>CSV と月の成績表 PDF の書き出し、バックアップ</td><td class="c">○</td><td class="c">○</td></tr>
+            <tr><td>好きな2つの月をくらべる</td><td class="c"><span class="no">なし</span></td><td class="c">○</td></tr>
+            <tr><td>条件ごとの内訳・何射目が中るか</td><td class="c"><span class="no">なし</span></td><td class="c">○</td></tr>
+            <tr><td>矢所の散らばりを1枚の的に重ねる</td><td class="c"><span class="no">なし</span></td><td class="c">○</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="price-note">有料の「くらべる・内訳」は <b>480円</b>（税込）の買い切りです。自動で更新される課金はありません。有料をやめても記録は消えません。詳しくは<a href="/apps/atarigoyomi/terms/">利用規約</a>へ。</p>
+    </div>
+  </section>
+
+  <section class="block" aria-labelledby="faq-h" style="padding-top: 0;">
+    <div class="container">
+      <h2 class="h2" id="faq-h">よくある質問</h2>
+      <div class="faq">
+        <details>
+          <summary>部活で学校にスマホを持ち込めません</summary>
+          <p class="a">家でまとめて入れられます。「直す・消す」で立ちの日付を選び直せます。</p>
+        </details>
+        <details>
+          <summary>試合と練習の記録を分けたい</summary>
+          <p class="a">条件の札で「試合・射会」を選んでから押してください。月の成績にはどちらも入り、「くらべる・内訳」で分けて見られます。</p>
+        </details>
+        <details>
+          <summary>遠的の得点は数えられますか</summary>
+          <p class="a">いまは中り・外れ（的中制）だけです。遠的も中り・外れで数えます。</p>
+        </details>
+        <details>
+          <summary>機種変更のときは、どう移しますか</summary>
+          <p class="a">設定の「書き出し・バックアップ」で「ファイルに保存」し、新しいiPhoneで「ファイルから戻す」を選びます。</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta">
+    <div class="container inner">
+      <h2>弓道 中り暦は、App Storeで公開予定です</h2>
+      <div data-store></div>
+    </div>
+  </section>
+  </main>
+
+  <footer>
+    <div class="inner">
+      <p>© 2026 motytools</p>
+      <div class="links">
+        <a href="/apps/atarigoyomi/privacy/">プライバシーポリシー</a>
+        <a href="/apps/atarigoyomi/terms/">利用規約</a>
+        <a href="/apps/">ほかのアプリ</a>
+        <a href="/">motytools.com</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    /* App Store のリンクはここ1か所だけ。公開されたら APP_STORE_URL に
+       App Store の「id」つきのURL（アプリIDは 6836654063）を入れる（空のあいだは「近日公開」）。
+       あわせて <head> に <meta name="apple-itunes-app" content="app-id=6836654063"> を足し、
+       最後の案内の見出し「公開予定です」を「公開中です」に直す。 */
+    var APP_STORE_URL = '';
+    (function () {
+      var apple = '<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.05 20.28c-.98.95-2.05.8-3.08.35-1.09-.46-2.09-.48-3.24 0-1.44.62-2.2.44-3.06-.35C2.79 15.25 3.51 7.59 9.05 7.31c1.35.07 2.29.74 3.08.8 1.18-.24 2.31-.93 3.57-.84 1.51.12 2.65.72 3.4 1.8-3.12 1.87-2.38 5.98.48 7.13-.57 1.5-1.31 2.99-2.54 4.09zM12.03 7.25c-.15-2.23 1.66-4.07 3.74-4.25.29 2.58-2.34 4.5-3.74 4.25z"/></svg>';
+      var html = APP_STORE_URL
+        ? '<a class="store" href="' + APP_STORE_URL + '" target="_blank" rel="noopener">' + apple + '<span><span class="sub">Download on the</span><span class="main">App Store</span></span></a>'
+        : '<span class="store soon" role="note">' + apple + '<span><span class="sub">App Store</span><span class="main">近日公開</span></span></span>';
+      var slots = document.querySelectorAll('[data-store]');
+      for (var i = 0; i < slots.length; i++) slots[i].innerHTML = html;
+    })();
+  </script>
+</body>
+</html>
