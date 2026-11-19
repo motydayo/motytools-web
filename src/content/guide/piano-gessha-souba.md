@@ -120,4 +120,4 @@ imageAlt: "明るいピアノ教室のグランドピアノの鍵盤と、譜面
 3. 理由を整理し、既存の生徒と新規の生徒で扱いを分けるかを決める
 4. 余裕を持って保護者へ案内する
 
-文面と時期の考え方は[月謝値上げのお知らせ文例](/guide/gessha-neage-oshirase/)に、月謝の管理方法は[月謝管理アプリの比較](/guide/gessha-kanri-app/)にまとめています。確定申告で収入をどう記録するかは[個人レッスン講師の確定申告](/guide/gessha-kakuteishinkoku/)を見てください。
+文面と時期の考え方は[月謝値上げのお知らせ文例](/guide/gessha-neage-oshirase/)に、月謝の管理方法は[月謝管理アプリの比較](/guide/gessha-kanri-app/)にまとめています。確定申告で収入をどう記録するかは[個人レッスン講師の確定申告](/guide/gessha-kakuteishinkoku/)を見てください。楽譜代や調律代などの費用を経費としてどう考えるかは[ピアノ講師の確定申告で経費になるもの一覧](/guide/piano-koushi-keihi/)にまとめました。
