@@ -97,6 +97,8 @@ draft: false
 | `memomail` | メモびゅん | 暮らし | /memomail/ |
 | `reptile-sns` | うちの爬虫類 | 趣味 | /reptile-sns/ |
 
+App Storeで公開前のアプリ（`src/data/upcoming-apps.ts`）も `app:` に書けます: `chakujun-memo`・`darts-renshu`・`gomi-no-hi`・`keshitemonaru`・`atarigoyomi`・`trip-nenpi`（2026-11-19時点）。この場合、誘導は `[[app]]` の位置に出る「近日公開」のブロック1つだけ（紹介ページへのリンク・App Storeなし）で、記事末尾の誘導ブロックは出ません。`[[app]]` は必ず1回書き、本文に「App Storeでの公開前」と書きます。
+
 ## 6. 書く前・出す前の確認
 
 - アプリの機能・料金・無料の範囲は、各LPと `src/data/apps.ts` に書いてあることだけを書く。分からないことは書かない

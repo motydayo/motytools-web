@@ -1,10 +1,12 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import AppCta from '../../components/AppCta.astro';
+import UpcomingCta from '../../components/UpcomingCta.astro';
 import AppRow from '../../components/AppRow.astro';
 import MoreLink from '../../components/MoreLink.astro';
 import { SITE } from '../../config';
 import { getApp, otherApps } from '../../data/apps';
+import { getGuideApp, releasedAppsFor } from '../../data/upcoming-apps';
 import { getGuides, updatedOf, isoDate, jaDate, splitBody, type GuideEntry } from '../../lib/guide';
 
 export async function getStaticPaths() {
@@ -17,7 +19,10 @@ interface Props {
 }
 const { entry } = Astro.props;
 const { title, description, faq, publishedAt, image, imageAlt } = entry.data;
-const app = getApp(entry.data.app);
+// 配信済み（apps.ts）か、近日公開（upcoming-apps.ts）か。近日公開は App Store へ張らず、紹介ページへのリンクを1つだけ出す
+const guideApp = getGuideApp(entry.data.app);
+const app = guideApp.app;
+const upcoming = guideApp.upcoming;
 const updated = updatedOf(entry);
 const path = `/guide/${entry.id}/`;
 const url = `${SITE.url}${path}`;
@@ -31,7 +36,7 @@ const related = (await getGuides())
   .filter((g) => g.data.app === app.slug && g.id !== entry.id)
   .sort((a, b) => Number(a.data.noindex) - Number(b.data.noindex))
   .slice(0, 6);
-const others = otherApps(app.slug, 3);
+const others = upcoming ? releasedAppsFor(app.category, 3) : otherApps(app.slug, 3);
 
 const jsonLd: object[] = [
   {
@@ -84,7 +89,7 @@ if (faq.length > 0) {
   ogType="article"
   ogImage={image}
   noindex={entry.data.noindex}
-  appleAppId={app.appId}
+  appleAppId={guideApp.upcoming ? undefined : guideApp.app.appId}
   jsonLd={jsonLd}
 >
   <div class="container">
@@ -99,10 +104,17 @@ if (faq.length > 0) {
 
     <article class="guide-wrap">
       <header class="guide-head">
-        <a class="guide-app-chip" href={app.lpPath}>
-          <img src={app.icon} width="24" height="24" alt="" />
-          {app.name}
-        </a>
+        {upcoming ? (
+          <span class="guide-app-chip">
+            <img src={app.icon} width="24" height="24" alt="" />
+            {app.name}
+          </span>
+        ) : (
+          <a class="guide-app-chip" href={app.lpPath}>
+            <img src={app.icon} width="24" height="24" alt="" />
+            {app.name}
+          </a>
+        )}
         <h1>{title}</h1>
         <p class="guide-lead">{description}</p>
         {image && imageAlt && (
@@ -127,11 +139,19 @@ if (faq.length > 0) {
 
       <div class="prose guide-body">
         {parts.map((p) =>
-          p.kind === 'html' ? <Fragment set:html={p.html} /> : <AppCta app={p.app ? getApp(p.app) : app} />
+          p.kind === 'html' ? (
+            <Fragment set:html={p.html} />
+          ) : p.app ? (
+            <AppCta app={getApp(p.app)} />
+          ) : guideApp.upcoming ? (
+            <UpcomingCta app={guideApp.app} />
+          ) : (
+            <AppCta app={guideApp.app} />
+          )
         )}
       </div>
 
-      <AppCta app={app} variant="end" />
+      {!guideApp.upcoming && <AppCta app={guideApp.app} variant="end" />}
 
       {faq.length > 0 && (
         <section class="mt-8" aria-labelledby="faq-heading">

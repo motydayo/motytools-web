@@ -160,3 +160,10 @@
 - GSC 28日は検索語0行のまま。被リンク（検索に出す記事からの文中リンク）が1本だけだった記事13本へ、話が続く箇所から12本張った（対象と理由は data/seo/new-articles.md）。updatedAt は据え置き。
 - 残り: 被リンク1本のままは jan-code-kensaku・obsidian-iphone-memo・rolling-stock-kanri・tochi-mukashi-shirabekata の4本（張れる文脈が無い）。内部リンクはほぼ打ち止め。次は 11/25 の第1段8本の登録確認、表示が出た記事の手直し。
 - コミット 6d00212、npm run deploy で本番反映、sitemap 398本すべて200、入れたリンク12本を本番で確認。git push はしていない（main は origin より先行。本番は wrangler で出る）。
+
+## 2026-11-19 新アプリ6本の誘導記事・第1弾12本（/guide/、未デプロイ）
+- 追加: mahjong-heikin-chakujun・mahjong-top-rentai-rasukaihi（着順メモ）、darts-bull-ritsu・darts-countup-ppr（家練カウンター）、gomi-dai2-dai4-kakushu・gomi-nenmatsu-nenshi（ごみの日きっちり）、interval-byousu-kimekata・iphone-timer-naranai（消しても鳴るタイマー）、kyudo-tekichuritsu・kyudo-kaichu-zannen（弓道 中り暦）、mantanhou-nenpi・bike-kyuyu-meyasu（トリップ燃費）。一覧・ねらう言葉・出典・アイキャッチは docs/guide-batch-2026-11-19.md。
+- 仕組み: 公開前のアプリは `src/data/upcoming-apps.ts`（近日公開の台帳）に置き、記事の frontmatter `app:` に使える（content.config の enum に追加）。記事ページは誘導ブロック `UpcomingCta.astro`（紹介ページへのリンク1つ・App Store なし）を `[[app]]` の位置に1回だけ出し、記事末尾の誘導ブロック・apple-itunes-app・先頭チップのリンクは出さない。/guide/・/guide/app/<slug>/・sitemap にも並ぶ。apps.ts・/apps/ ハブ・LP同期（sync-lp）は触っていない。
+- 配信が始まったら: upcoming-apps.ts から消して apps.ts に正式登録（記事の `app:` はそのまま）。記事末尾の「2026年11月時点ではApp Storeでの公開前です」の1文を直す（12本、grep で探せる）。
+- npm run build OK（414ページ・アイキャッチ検品142本OK）。公開で増えるファイル: 記事12・画像12・アプリ別一覧6（新規30）＋/guide/・sitemap.xml・/about/ の本数表示など。ビルドの並び順の揺れで同じ日付の記事一覧なども毎回差分が出るので、R2の書き込みは60前後の見込み。
+- 気づき（未対応・担当外）: /apps/keshitemonaru/（消しても鳴るタイマーの紹介ページ）が sitemap.xml の LEGACY_PATHS に入っていない（ほかの5本は入っている）。

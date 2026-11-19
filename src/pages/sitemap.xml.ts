@@ -4,6 +4,7 @@ import { existsSync } from 'node:fs';
 import { SITE } from '../config';
 import { TOOLS } from '../data/tools';
 import { APPS } from '../data/apps';
+import { UPCOMING_APPS } from '../data/upcoming-apps';
 import { getGuides, updatedOf, isoDate } from '../lib/guide';
 import { BOOKS } from '../data/zukan';
 
@@ -160,7 +161,8 @@ export const GET: APIRoute = async () => {
       urls.push({ loc: `/guide/${g.id}/`, lastmod: isoDate(updatedOf(g)), priority: '0.7' });
     }
     // 記事が1本以上あるアプリの記事一覧だけ（0本のページは noindex なので載せない）
-    for (const a of APPS) {
+    // 近日公開のアプリ（upcoming-apps.ts）の記事一覧も、記事があれば載せる
+    for (const a of [...APPS, ...UPCOMING_APPS]) {
       const own = guides.filter((g) => g.data.app === a.slug);
       if (own.length === 0) continue;
       urls.push({

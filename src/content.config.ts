@@ -1,6 +1,7 @@
 import { defineCollection, z } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { APP_SLUGS } from './data/apps';
+import { UPCOMING_SLUGS } from './data/upcoming-apps';
 
 // 使い方ガイドの記事。書式は src/content/guide/README.md を参照。
 const guide = defineCollection({
@@ -10,8 +11,8 @@ const guide = defineCollection({
     title: z.string().min(8).max(60),
     /** meta description（80〜120字） */
     description: z.string().min(40).max(160),
-    /** どのアプリの記事か（src/data/apps.ts の slug） */
-    app: z.enum(APP_SLUGS),
+    /** どのアプリの記事か（src/data/apps.ts の slug。近日公開のアプリは src/data/upcoming-apps.ts の slug） */
+    app: z.enum([...APP_SLUGS, ...UPCOMING_SLUGS] as [string, ...string[]]),
     /** 狙う主な検索語（例: 'インスタ レシピ 保存'）。画面には出ない */
     primary: z.string().min(2),
     publishedAt: z.coerce.date(),

@@ -1,20 +1,26 @@
 ---
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import AppCta from '../../../components/AppCta.astro';
+import UpcomingCta from '../../../components/UpcomingCta.astro';
 import AppRow from '../../../components/AppRow.astro';
 import MoreLink from '../../../components/MoreLink.astro';
 import { SITE } from '../../../config';
-import { APPS, otherApps, type AppEntry } from '../../../data/apps';
+import { APPS, otherApps } from '../../../data/apps';
+import { UPCOMING_APPS, getGuideApp, releasedAppsFor } from '../../../data/upcoming-apps';
 import { getGuides, updatedOf, jaDate, isoDate } from '../../../lib/guide';
 
-export function getStaticPaths() {
-  return APPS.map((app) => ({ params: { app: app.slug }, props: { app } }));
+export async function getStaticPaths() {
+  // 近日公開のアプリは、記事が1本以上あるものだけ一覧ページを作る
+  const guides = await getGuides();
+  const upcoming = UPCOMING_APPS.filter((a) => guides.some((g) => g.data.app === a.slug));
+  return [...APPS, ...upcoming].map((app) => ({ params: { app: app.slug }, props: { slug: app.slug } }));
 }
 
 interface Props {
-  app: AppEntry;
+  slug: string;
 }
-const { app } = Astro.props;
+const guideApp = getGuideApp(Astro.props.slug);
+const app = guideApp.app;
 // 検索に出している記事を先に（noindex の記事は後ろへ）
 const items = (await getGuides())
   .filter((g) => g.data.app === app.slug)
@@ -47,7 +53,7 @@ const jsonLd = [
   title={`${app.name}の使い方・関連記事`}
   description={`iPhoneアプリ「${app.name}」の使い方と、関連する記事の一覧。${app.tagline}`}
   path={path}
-  appleAppId={app.appId}
+  appleAppId={guideApp.upcoming ? undefined : guideApp.app.appId}
   jsonLd={jsonLd}
   noindex={items.length === 0}
 >
@@ -87,7 +93,11 @@ const jsonLd = [
         </ul>
       )}
 
-      <AppCta app={app} variant="end" kicker="iPhoneアプリ" />
+      {guideApp.upcoming ? (
+        <UpcomingCta app={guideApp.app} kicker="iPhoneアプリ（近日公開）" />
+      ) : (
+        <AppCta app={guideApp.app} variant="end" kicker="iPhoneアプリ" />
+      )}
     </div>
 
     <section class="mt-8" aria-labelledby="others-heading">
@@ -95,7 +105,7 @@ const jsonLd = [
         <h2 id="others-heading">ほかのiPhoneアプリ</h2>
         <MoreLink href="/apps/">アプリ一覧</MoreLink>
       </div>
-      <AppRow apps={otherApps(app.slug, 3)} />
+      <AppRow apps={guideApp.upcoming ? releasedAppsFor(app.category, 3) : otherApps(app.slug, 3)} />
     </section>
   </div>
 </BaseLayout>
