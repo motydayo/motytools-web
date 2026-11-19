@@ -158,4 +158,5 @@
 
 ## 2026-11-19 週次: 内部リンク6回目
 - GSC 28日は検索語0行のまま。被リンク（検索に出す記事からの文中リンク）が1本だけだった記事13本へ、話が続く箇所から12本張った（対象と理由は data/seo/new-articles.md）。updatedAt は据え置き。
-- 残り: 被リンク1本のままは obsidian-iphone-memo・rolling-stock-kanri・tochi-mukashi-shirabekata の3本（張れる文脈が無い）。内部リンクはほぼ打ち止め。次は 11/25 の第1段8本の登録確認、表示が出た記事の手直し。
+- 残り: 被リンク1本のままは jan-code-kensaku・obsidian-iphone-memo・rolling-stock-kanri・tochi-mukashi-shirabekata の4本（張れる文脈が無い）。内部リンクはほぼ打ち止め。次は 11/25 の第1段8本の登録確認、表示が出た記事の手直し。
+- コミット 6d00212、npm run deploy で本番反映、sitemap 398本すべて200、入れたリンク12本を本番で確認。git push はしていない（main は origin より先行。本番は wrangler で出る）。
