@@ -159,6 +159,21 @@ export const UPCOMING_APPS: UpcomingApp[] = [
     icon512: icon512('pet-tsuin'),
     category: 'life',
   },
+  {
+    slug: 'netsu-memo',
+    name: '熱の経過メモ',
+    tagline: '家族が熱を出したときの体温とお薬の時刻の記録帳。前回の熱の線と重ねて、前は何日目に下がったかを見返す',
+    features: [
+      '体温は数字のボタンで。熱が出てから下がるまでを西暦つきで残す（今年◯回）',
+      '今回の熱の線に、前回の熱の線を発熱からの時間で重ねる',
+      '先生に見せる1枚を画像・PDF に。お薬は決めた間隔がたつ時刻を計算するだけ（助言はしない）',
+    ],
+    pricing: '家族2人は記録・先生に見せる1枚・バックアップまで全部無料。3人目からは買い切り480円。',
+    lpPath: '/apps/netsu-memo/',
+    icon: icon('netsu-memo'),
+    icon512: icon512('netsu-memo'),
+    category: 'life',
+  },
 ];
 
 export const UPCOMING_SLUGS = UPCOMING_APPS.map((a) => a.slug);
