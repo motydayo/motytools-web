@@ -144,6 +144,21 @@ export const UPCOMING_APPS: UpcomingApp[] = [
     icon512: icon512('ketsuatsu-techo'),
     category: 'life',
   },
+  {
+    slug: 'pet-tsuin',
+    name: 'ペット通院メモ',
+    tagline: '持病や高齢の犬・猫の通院の帳面。前回の受診からの体重・お薬・様子を1画面にまとめて先生に見せる',
+    features: [
+      '前回の受診から今日までの体重の変化・お薬を飲ませた回数・様子を1画面に',
+      'そのまま先生に見せる・A4 の PDF にして送る・印刷する',
+      'お薬は○を押すだけ。なくなる日・次の通院・ワクチンもお知らせ',
+    ],
+    pricing: '1匹は記録・先生に見せる・PDF・バックアップまで全部無料。2匹目からは買い切り980円。',
+    lpPath: '/apps/pet-tsuin/',
+    icon: icon('pet-tsuin'),
+    icon512: icon512('pet-tsuin'),
+    category: 'life',
+  },
 ];
 
 export const UPCOMING_SLUGS = UPCOMING_APPS.map((a) => a.slug);
