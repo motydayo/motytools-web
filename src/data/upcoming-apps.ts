@@ -114,6 +114,21 @@ export const UPCOMING_APPS: UpcomingApp[] = [
     icon512: icon512('trip-nenpi'),
     category: 'life',
   },
+  {
+    slug: 'bowlinghitooshi',
+    name: 'ボウリング ひと押し帳',
+    tagline: '1投ごとに倒した本数を1回押すだけ。アベレージが自動でたまるスコア帳',
+    features: [
+      'ストライクは X、スペアは ／ を1回。点は規則どおり自動で計算',
+      '今日と今月のアベレージ・シリーズ・ストライク率・スペア率',
+      'ボールは何個でも。ボールごとのアベレージと手入れまでの残り',
+    ],
+    pricing: '記録・アベレージ・率・マイボール・書き出し・バックアップは無料。くわしい分析は買い切り600円。',
+    lpPath: '/apps/bowlinghitooshi/',
+    icon: icon('bowlinghitooshi'),
+    icon512: icon512('bowlinghitooshi'),
+    category: 'hobby',
+  },
 ];
 
 export const UPCOMING_SLUGS = UPCOMING_APPS.map((a) => a.slug);
