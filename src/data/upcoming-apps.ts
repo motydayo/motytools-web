@@ -129,6 +129,21 @@ export const UPCOMING_APPS: UpcomingApp[] = [
     icon512: icon512('bowlinghitooshi'),
     category: 'hobby',
   },
+  {
+    slug: 'ketsuatsu-techo',
+    name: '血圧棒グラフ手帳',
+    tagline: '家で測った血圧を朝晩2回ずつ残す帳面。上と下を1本の棒で結ぶグラフと紙の手帳と同じ表',
+    features: [
+      '大きな数字キーで 上→下→脈 と打つだけ。朝晩2回の平均は自動',
+      '上と下を結ぶ棒のグラフ（朝は塗り・晩は白抜き）と1か月の表',
+      '病院に見せる A4 1枚の PDF。バックアップと CSV も無料',
+    ],
+    pricing: '1人分は記録・グラフ・表・PDF・バックアップまで全部無料。家族の2人目からは買い切り800円。',
+    lpPath: '/apps/ketsuatsu-techo/',
+    icon: icon('ketsuatsu-techo'),
+    icon512: icon512('ketsuatsu-techo'),
+    category: 'life',
+  },
 ];
 
 export const UPCOMING_SLUGS = UPCOMING_APPS.map((a) => a.slug);
