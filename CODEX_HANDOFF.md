@@ -167,3 +167,11 @@
 - 配信が始まったら: upcoming-apps.ts から消して apps.ts に正式登録（記事の `app:` はそのまま）。記事末尾の「2026年11月時点ではApp Storeでの公開前です」の1文を直す（12本、grep で探せる）。
 - npm run build OK（414ページ・アイキャッチ検品142本OK）。公開で増えるファイル: 記事12・画像12・アプリ別一覧6（新規30）＋/guide/・sitemap.xml・/about/ の本数表示など。ビルドの並び順の揺れで同じ日付の記事一覧なども毎回差分が出るので、R2の書き込みは60前後の見込み。
 - 気づき（未対応・担当外）: /apps/keshitemonaru/（消しても鳴るタイマーの紹介ページ）が sitemap.xml の LEGACY_PATHS に入っていない（ほかの5本は入っている）。
+
+## 2026-11-23 Google 向けの入口記事2本（/guide/、下書きのまま・未公開）
+- 追加: `yachin-kanri-app-erabikata`（家賃管理アプリの選び方・大家ノート）、`gessha-kanri-app-erabikata`（月謝管理アプリの選び方・レッスン手帳）。既存の比較記事（yachin-kanri-app-hikaku・gessha-kanri-app、どちらも noindex）とは別物で、道具ごとの管理の手順・記入例・失敗しやすい点が中心。
+- **どちらも `draft: true`。** アイキャッチを画像生成で作れなかったため（Codex が使用量の上限。ログの表示では 11/26 11:16 に戻る）。指示文は非公開側 `deskclaude/projects/app-articles/eyecatch/batch-2026-11-23/*.prompt.txt` に置いてある。
+- 公開までの残り: (1) 上の指示文で画像を作る（`codex exec -m gpt-6-sol --skip-git-repo-check --sandbox danger-full-access - < <指示文>`）、(2) `node scripts/place-guide-eyecatch.mjs <slug> <画像> "<imageAlt>"`、(3) frontmatter の `draft: true` を消す、(4) `npm run build`、(5) 既存の yachin-kanrihyo-template・gessha-kanrihyo-excel などから文中リンクを1本ずつ張る（下書きの間はリンク切れになるので張っていない）。
+- 他社アプリの事実は 2026-11-23 に App Store の各ページ（説明文・アプリ内購入・バージョン履歴）で確認。公開が遅れたら確認日と中身を見直す。
+- 自社アプリの値段は「月額・年額とも初回7日間の無料期間つき」と書いた（11/23 から月額にもお試し）。11/23 朝の時点で App Store の説明文は「年額のみ7日間」のままだったので、公開前に店頭の表記とそろっているか確かめる。無料の範囲は大家ノート＝1物件・3室、レッスン手帳＝在籍5人（アプリのコードで確認）。
+- 確認: draft を外して仮の画像を当てた別フォルダへのビルドで、2本とも表示・375px 幅で横はみ出しなし（表は枠内で横スクロール）・内部リンク切れ0・sitemap.xml に2本載ることを確認。本番用の `npm run build` は下書きのまま通る（2本は出力されない）。
