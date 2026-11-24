@@ -218,9 +218,9 @@ export const TOOLS: Tool[] = [
   {
     slug: 'heic-jpg',
     name: 'HEIC→JPG変換',
-    title: 'HEIC JPG変換ツール｜iPhoneの写真をブラウザだけで変換',
+    title: 'HEIC JPG変換｜無料・アプリ不要・ブラウザだけで安全に変換',
     description:
-      'iPhoneで撮ったHEIC形式の写真を、アプリ不要でJPG・PNGに変換。画像はサーバーに送信されずブラウザ内で処理されるので安心。複数枚まとめて変換してすぐ保存できます。',
+      'iPhoneで撮ったHEIC形式の写真を、無料でJPG・PNGに変換。Windowsで開けないHEIC/HEIFファイルもブラウザ内で処理されるので安心。複数枚まとめて変換してすぐ保存できます。',
     short: 'iPhoneのHEIC写真をJPG/PNGへ。ブラウザ内で安全に変換。',
     category: 'text',
     keywords: ['HEIC JPG 変換', 'HEIC 変換', 'heic jpeg 変換 無料', 'iPhone 写真 jpg'],

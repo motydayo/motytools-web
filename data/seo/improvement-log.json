@@ -13,8 +13,16 @@
       "action": "titleに「早見表つき・2026年度対応」を追加。descriptionに「年収200万〜2,000万円の早見表つき」を追加。早見表の年収範囲を200〜2,000万（11段階）に拡大",
       "files": ["src/data/tools.ts", "src/pages/tedori/index.astro"],
       "status": "observing",
-      "nextReviewDate": "2026-11-21",
-      "reviews": []
+      "nextReviewDate": "2026-12-02",
+      "reviews": [
+        {
+          "date": "2026-11-25",
+          "position7d": null,
+          "impressions7d": 0,
+          "verdict": "no-data",
+          "note": "直近7日に表示なし。もう7日待つ"
+        }
+      ]
     }
   ]
 }
