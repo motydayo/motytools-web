@@ -23,6 +23,21 @@
           "note": "直近7日に表示なし。もう7日待つ"
         }
       ]
+    },
+    {
+      "id": "2026-11-25-001",
+      "keyword": "HEIC JPG 変換",
+      "targetUrl": "https://motytools.com/heic-jpg/",
+      "actionDate": "2026-11-25",
+      "rankAtAction": null,
+      "impressionsAtAction": 0,
+      "intent": "iPhoneで撮った写真をWindowsやWebサービスで使うためにHEIC→JPGの変換方法を探している人",
+      "gap": "上位はtitleに「無料」を明示、FAQ7問で網羅的。自サイトはtitleに「無料」なし、FAQ4問で「Windowsで開けない理由」「HEIF対応」「iPhoneから選ぶとJPEGになる」が欠落",
+      "action": "titleに「無料・アプリ不要」追加。descriptionに「Windows」「HEIF」追加。FAQ3問追加（Windows非対応の理由・HEIF対応・iPhone写真選択の挙動）",
+      "files": ["src/data/tools.ts", "src/pages/heic-jpg/index.astro"],
+      "status": "observing",
+      "nextReviewDate": "2026-12-02",
+      "reviews": []
     }
   ]
 }
