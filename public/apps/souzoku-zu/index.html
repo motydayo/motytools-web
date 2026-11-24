@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>相続関係図｜法定相続情報一覧図と相続関係説明図をスマホで作る</title>
+  <meta name="description" content="iPhoneアプリ「相続関係図」。質問に答えて家族を入れるだけで、法務局の記載例の形の「法定相続情報一覧図」と「相続関係説明図」をA4のPDFで作れます。入力と確認は無料、PDFの書き出しは1件1,800円の買い切り。広告なし・登録なし。" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://motytools.com/apps/souzoku-zu/" />
+  <meta property="og:title" content="相続関係図｜法定相続情報一覧図と相続関係説明図をスマホで作る" />
+  <meta property="og:description" content="iPhoneアプリ「相続関係図」。質問に答えて家族を入れるだけで、法務局の記載例の形の「法定相続情報一覧図」と「相続関係説明図」をA4のPDFで作れます。入力と確認は無料、PDFの書き出しは1件1,800円の買い切り。広告なし・登録なし。" />
+  <meta property="og:url" content="https://motytools.com/apps/souzoku-zu/" />
+  <meta property="og:site_name" content="相続関係図" />
+  <meta property="og:locale" content="ja_JP" />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="https://motytools.com/app-icons/souzoku-zu-512.png" />
+  <meta name="twitter:card" content="summary" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="/app-icons/souzoku-zu-512.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    /* 色はアプリ本体（明るい表示）に合わせる。アクセントは1色 */
+    :root {
+      --accent: #7A4B2A;
+      --accent-dark: #5F3A20;
+      --accent-soft: #F0E3D8;
+      --bg: #F6F4F0;
+      --bg-2: #EDE9E2;
+      --border: #DDD6CB;
+      --text: #1F1B17;
+      --text-2: #4A433B;
+      --text-3: #625A50;
+      --ok: #4A6B40;
+      --ok-soft: #E7EEE0;
+    }
+
+    html { scroll-behavior: smooth; }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', 'Noto Sans JP', sans-serif;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+    img { max-width: 100%; height: auto; display: block; }
+    a { color: var(--accent); }
+    a:focus-visible, button:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 8px; }
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+
+    .container { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+
+    /* ── NAV ── */
+    nav { border-bottom: 1px solid var(--border); background: var(--bg); }
+    nav .inner { max-width: 1080px; margin: 0 auto; padding: 0 24px; height: 56px; display: flex; align-items: center; justify-content: space-between; }
+    .logo { font-size: 15px; font-weight: 700; letter-spacing: -0.02em; color: var(--text); text-decoration: none; min-height: 44px; display: inline-flex; align-items: center; }
+    .logo span { color: var(--text-3); font-weight: 400; }
+    .nav-app { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 700; color: var(--text); }
+    .nav-app img { width: 28px; height: 28px; border-radius: 7px; }
+
+    /* ── HERO ── */
+    .hero { padding: 64px 0 72px; background: linear-gradient(180deg, var(--bg) 0%, var(--bg-2) 100%); }
+    .hero-grid { display: grid; grid-template-columns: 1fr 1.1fr; gap: 48px; align-items: center; }
+    .hero-app { display: flex; align-items: center; gap: 16px; margin-bottom: 24px; }
+    .hero-app img { width: 72px; height: 72px; border-radius: 16px; box-shadow: 0 8px 24px rgba(27,29,34,0.16); }
+    .hero h1 { font-family: 'Noto Sans JP', 'Inter', sans-serif; font-size: 32px; font-weight: 900; letter-spacing: -0.01em; line-height: 1.3; }
+    .hero .kind { font-size: 14px; color: var(--text-2); font-weight: 500; }
+    .lead { font-size: 18px; line-height: 1.8; color: var(--text); margin-bottom: 24px; max-width: 34em; }
+    .facts { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 32px; }
+    .facts li { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 700; color: var(--ok); background: var(--ok-soft); border-radius: 999px; padding: 6px 14px; }
+    .hero-art { border-radius: 24px; overflow: hidden; box-shadow: 0 24px 56px rgba(27,29,34,0.18); aspect-ratio: 1600 / 1001; }
+    .hero-art img { width: 100%; height: auto; aspect-ratio: 1600 / 1001; }
+
+    /* App Store ボタン（公開前は「近日公開」） */
+    .store { display: inline-flex; align-items: center; gap: 10px; min-height: 52px; background: var(--text); color: #FFFFFF; border-radius: 12px; padding: 10px 22px; text-decoration: none; transition: transform 0.15s, box-shadow 0.15s; }
+    a.store:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(27,29,34,0.24); }
+    a.store:active { transform: scale(0.97); }
+    .store .sub { display: block; font-size: 11px; line-height: 1.3; color: #D9D0C6; }
+    .store .main { display: block; font-size: 16px; font-weight: 700; line-height: 1.3; }
+    .store.soon { background: var(--bg-2); color: var(--text); border: 1px solid var(--border); cursor: default; }
+    .store.soon .sub { color: var(--text-3); }
+    .store-note { margin-top: 12px; font-size: 13px; color: var(--text-3); }
+
+    /* ── 共通の見出し ── */
+    section.block { padding: 80px 0; }
+    section.block.alt { background: var(--bg-2); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+    .section-title { font-family: 'Noto Sans JP', 'Inter', sans-serif; font-size: clamp(22px, 3.6vw, 28px); font-weight: 800; letter-spacing: -0.01em; line-height: 1.4; margin-bottom: 12px; }
+    .section-lead { font-size: 16px; color: var(--text-2); margin-bottom: 40px; max-width: 40em; }
+
+    /* ── 画面 ── */
+    .shots { list-style: none; display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; }
+    .shots figure { display: grid; gap: 12px; }
+    .shots img { width: 100%; height: auto; aspect-ratio: 560 / 1218; border-radius: 16px; border: 1px solid var(--border); box-shadow: 0 8px 24px rgba(27,29,34,0.08); background: var(--bg-2); }
+    .shots figcaption { font-size: 14px; line-height: 1.6; color: var(--text-2); }
+    .shots figcaption b { display: block; color: var(--text); font-size: 15px; }
+
+    /* ── できること ── */
+    .feature-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .feature { background: var(--bg); border: 1px solid var(--border); border-radius: 16px; padding: 24px; }
+    .feature-icon { width: 44px; height: 44px; border-radius: 12px; background: var(--accent-soft); color: var(--accent); display: flex; align-items: center; justify-content: center; margin-bottom: 16px; }
+    .feature h3 { font-size: 17px; font-weight: 700; line-height: 1.5; margin-bottom: 8px; }
+    .feature p { font-size: 15px; color: var(--text-2); line-height: 1.75; }
+    .plan-tag { display: inline-block; margin-top: 12px; font-size: 12px; font-weight: 700; color: var(--accent-dark); background: var(--accent-soft); border-radius: 999px; padding: 2px 10px; }
+
+    /* 挿絵つきの3項目 */
+    .pairs { display: grid; gap: 24px; margin-top: 48px; }
+    .pair { display: grid; grid-template-columns: 200px 1fr; gap: 32px; align-items: center; background: var(--bg); border: 1px solid var(--border); border-radius: 20px; padding: 24px 32px 24px 24px; }
+    .pair img { width: 200px; height: 200px; border-radius: 16px; }
+    .pair h3 { font-size: 20px; font-weight: 700; line-height: 1.5; margin-bottom: 8px; }
+    .pair p { font-size: 16px; color: var(--text-2); line-height: 1.8; }
+
+    /* ── 価格 ── */
+    .price-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; max-width: 840px; }
+    .price-card { background: var(--bg); border: 1px solid var(--border); border-radius: 20px; padding: 28px; }
+    .price-card.featured { border-color: rgba(122,75,42,0.45); box-shadow: 0 8px 24px rgba(122,75,42,0.10); }
+    .price-card .plan { font-size: 15px; font-weight: 700; color: var(--accent); margin-bottom: 8px; }
+    .price-card .price { font-family: 'Noto Sans JP', 'Inter', sans-serif; font-size: 32px; font-weight: 900; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; line-height: 1.3; }
+    .price-card .price .unit { font-size: 14px; font-weight: 700; color: var(--text-3); }
+    .price-card .sub-price { font-size: 14px; color: var(--text-2); margin: 4px 0 16px; font-variant-numeric: tabular-nums; }
+    .price-card ul { list-style: none; display: grid; gap: 8px; }
+    .price-card li { position: relative; padding-left: 24px; font-size: 15px; color: var(--text-2); line-height: 1.6; }
+    .price-card li svg { position: absolute; left: 0; top: 4px; color: var(--ok); }
+    .promise { display: flex; gap: 12px; align-items: flex-start; max-width: 840px; margin-top: 16px; background: var(--ok-soft); color: var(--ok); border-radius: 16px; padding: 16px 20px; font-size: 15px; font-weight: 700; line-height: 1.7; }
+    .promise svg { flex: none; margin-top: 3px; }
+    .price-note { max-width: 840px; margin-top: 16px; font-size: 14px; color: var(--text-3); line-height: 1.8; }
+
+    /* ── よくある質問 ── */
+    .faq { max-width: 760px; display: grid; gap: 12px; }
+    .faq details { background: var(--bg); border: 1px solid var(--border); border-radius: 12px; }
+    .faq summary { list-style: none; cursor: pointer; min-height: 56px; padding: 16px 48px 16px 20px; font-size: 16px; font-weight: 700; position: relative; }
+    .faq summary::-webkit-details-marker { display: none; }
+    .faq summary::after { content: ''; position: absolute; right: 20px; top: 50%; width: 10px; height: 10px; border-right: 2px solid var(--text-3); border-bottom: 2px solid var(--text-3); transform: translateY(-70%) rotate(45deg); transition: transform 0.2s ease-out; }
+    .faq details[open] summary::after { transform: translateY(-30%) rotate(225deg); }
+    .faq summary:active { background: var(--bg-2); border-radius: 12px; }
+    .faq .a { padding: 0 20px 20px; font-size: 15px; color: var(--text-2); line-height: 1.8; }
+
+    /* ── 最後の案内 ── */
+    .cta { padding: 80px 0; text-align: center; }
+    .cta h2 { font-family: 'Noto Sans JP', 'Inter', sans-serif; font-size: clamp(20px, 3.4vw, 26px); font-weight: 800; margin-bottom: 12px; line-height: 1.5; }
+    .cta p { font-size: 15px; color: var(--text-2); margin-bottom: 24px; }
+
+    /* ── FOOTER ── */
+    footer { border-top: 1px solid var(--border); padding: 32px 0; }
+    footer .inner { max-width: 1080px; margin: 0 auto; padding: 0 24px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+    footer p { font-size: 13px; color: var(--text-3); }
+    footer .links { display: flex; flex-wrap: wrap; gap: 4px 8px; }
+    footer .links a { font-size: 13px; color: var(--text-2); text-decoration: none; min-height: 44px; display: inline-flex; align-items: center; padding: 0 8px; }
+    footer .links a:hover { color: var(--accent); text-decoration: underline; }
+
+    @media (max-width: 1023px) {
+      .shots { grid-template-columns: repeat(3, 1fr); }
+      .feature-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 767px) {
+      .container, nav .inner, footer .inner { padding: 0 16px; }
+      .hero { padding: 40px 0 48px; }
+      .hero-grid { grid-template-columns: 1fr; gap: 32px; }
+      .hero h1 { font-size: 28px; }
+      .lead { font-size: 16px; }
+      section.block { padding: 56px 0; }
+      .shots { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 12px; margin: 0 -16px; padding: 4px 16px 16px; -webkit-overflow-scrolling: touch; }
+      .shots li { flex: 0 0 200px; scroll-snap-align: center; }
+      .feature-grid, .price-grid { grid-template-columns: 1fr; }
+      .pair { grid-template-columns: 1fr; gap: 16px; padding: 20px; }
+      .pair img { width: 160px; height: 160px; }
+      .cta { padding: 56px 0; }
+      footer .inner { flex-direction: column; align-items: flex-start; }
+    }
+  
+    .shots{grid-template-columns:repeat(5,1fr)}
+    .lead-note{font-size:13px;color:var(--text-3);margin-top:8px;max-width:34em}
+    .hero-grid{grid-template-columns:1fr 1fr}
+    .hero-art{display:flex;justify-content:center;gap:16px;box-shadow:none;border-radius:0;aspect-ratio:auto;overflow:visible}
+    .hero-art img{width:46%;aspect-ratio:560/1218;border-radius:20px;border:1px solid var(--border);box-shadow:0 24px 56px rgba(27,29,34,.18);background:var(--bg-2)}
+    .hero-art img+img{margin-top:32px}
+    @media(max-width:767px){.hero-art img{width:44%}}
+</style>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"相続関係図","description":"質問に答えるだけで、法定相続情報一覧図と相続関係説明図をA4のPDFで作る相続の書類アプリ。","operatingSystem":"iOS","applicationCategory":"BusinessApplication","image":"https://motytools.com/app-icons/souzoku-zu-512.png","url":"https://motytools.com/apps/souzoku-zu/","inLanguage":"ja","publisher":{"@type":"Organization","name":"motytools","url":"https://motytools.com"}}</script>
+</head>
+<body>
+  <nav>
+    <div class="inner">
+      <a href="/" class="logo">moty<span>tools</span></a>
+      <span class="nav-app"><img src="/app-icons/souzoku-zu-256.webp" alt="" width="28" height="28" />相続関係図</span>
+    </div>
+  </nav>
+  <main>
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <div class="hero-app">
+          <img src="/app-icons/souzoku-zu-256.webp" alt="相続関係図のアイコン" width="72" height="72" />
+          <div><h1>相続関係図</h1><p class="kind">相続の手続きをする人・事務所向け iPhoneアプリ</p></div>
+        </div>
+        <p class="lead">親や配偶者を亡くして、相続登記や預金の解約を自分でする人のために。質問に答えて家族を入れると、法務局の記載例の形の一覧図と説明図が、A4のPDFで出ます。</p>
+        <ul class="facts" aria-label="このアプリの約束"><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>広告なし</li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>アカウント登録なし</li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>戸籍の情報はこのiPhoneの中だけ</li></ul>
+        <div data-store></div>
+        <p class="store-note">入力と画面での確認は無料です</p>
+        <p class="lead-note">作る図は書き方の参考です。法務局などに受理されることを保証するものではありません。法的な助言もしません。</p>
+      </div>
+      <div class="hero-art"><img src="/apps/souzoku-zu/shots/lp-02-v1.webp" alt="法定相続情報一覧図の確認画面。被相続人の情報と相続人が並ぶA4の紙面に、薄い「見本」の文字が入っている" width="560" height="1218" fetchpriority="high" /><img src="/apps/souzoku-zu/shots/lp-03-v1.webp" alt="相続関係説明図の確認画面。A4の紙面に、薄い「見本」の文字が入っている" width="560" height="1218" fetchpriority="high" /></div>
+    </div>
+  </section>
+  <section class="block" aria-labelledby="shots-h">
+    <div class="container">
+      <h2 class="section-title" id="shots-h">相続関係図の画面</h2>
+      <p class="section-lead">質問に答えて、できた図を画面で確かめてから書き出します。</p>
+      <ul class="shots">
+<li><figure><img src="/apps/souzoku-zu/shots/lp-01-v1.webp" alt="質問に答える画面。「子はいますか」と聞かれ、子の一覧に長男と長女が入っている" width="560" height="1218" loading="lazy" decoding="async" /><figcaption><b>質問に答える</b>配偶者・子・兄弟姉妹などを順に入れる</figcaption></figure></li>
+<li><figure><img src="/apps/souzoku-zu/shots/lp-02-v1.webp" alt="法定相続情報一覧図の確認画面。被相続人の情報と相続人が並ぶA4の紙面に、薄い「見本」の文字が入っている" width="560" height="1218" loading="lazy" decoding="async" /><figcaption><b>法定相続情報一覧図</b>記載例の形で、A4の紙面を確認</figcaption></figure></li>
+<li><figure><img src="/apps/souzoku-zu/shots/lp-03-v1.webp" alt="相続関係説明図の確認画面。A4の紙面に、薄い「見本」の文字が入っている" width="560" height="1218" loading="lazy" decoding="async" /><figcaption><b>相続関係説明図</b>相続登記に添える図も同じ入力から</figcaption></figure></li>
+<li><figure><img src="/apps/souzoku-zu/shots/lp-04-v1.webp" alt="図の一覧画面。複数の相続の図が並び、それぞれの状態が出ている" width="560" height="1218" loading="lazy" decoding="async" /><figcaption><b>図の一覧</b>家族ごとに図を保存</figcaption></figure></li>
+<li><figure><img src="/apps/souzoku-zu/shots/lp-05-v1.webp" alt="購入の画面。この1件1,800円と、件数無制限の年額から選べる" width="560" height="1218" loading="lazy" decoding="async" /><figcaption><b>購入</b>1件1,800円。または件数無制限</figcaption></figure></li>
+      </ul>
+    </div>
+  </section>
+  <section class="block alt" aria-labelledby="feat-h">
+    <div class="container">
+      <h2 class="section-title" id="feat-h">できること</h2>
+      <p class="section-lead">無料のWebやExcelでは作りにくい形まで、スマホで質問に答えるだけで作れます。</p>
+      <div class="feature-grid">
+<div class="feature"><div class="feature-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3 3-5 6-5s6 2 6 5"/><path d="M16 5a3 3 0 0 1 0 6M21 20c0-2.5-1.8-4.3-4-4.8"/></svg></div><h3>質問に答えるだけ</h3><p>配偶者・子・親・兄弟姉妹を順に入れます。むずかしい書式は考えなくて大丈夫です。</p></div>
+<div class="feature"><div class="feature-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M8 13h8M8 17h5"/></svg></div><h3>一覧図と説明図の両方が出る</h3><p>法務局に出す「法定相続情報一覧図」と、相続登記に添える「相続関係説明図」を同じ入力から作ります。</p></div>
+<div class="feature"><div class="feature-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg></div><h3>子が先に亡くなった家・兄弟姉妹が相続人の家にも</h3><p>孫が代わりに相続する場合、養子を含む場合、父だけ・母だけが同じ兄弟姉妹がいる場合など、記載例にある形に対応します。</p></div>
+<div class="feature"><div class="feature-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></div><h3>作れない形は理由を出して止める</h3><p>書き方を確かめられない形では、間違った図を出さず「この形は作れません」と理由を示します。</p></div>
+<div class="feature"><div class="feature-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg></div><h3>事務所の資格者名での作成にも</h3><p>司法書士などが代理で作る場合の、作成者欄の書き方にも対応します。</p></div>
+<div class="feature"><div class="feature-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg></div><h3>バックアップをファイルで取れる</h3><p>機種変更や入れ直しに備えて、入力した内容をファイルに書き出して戻せます。</p></div>
+      </div>
+    </div>
+  </section>
+  <section class="block" aria-labelledby="price-h">
+    <div class="container">
+      <h2 class="section-title" id="price-h">料金</h2>
+      <p class="section-lead">正しく出来るかを無料で確かめてから、書き出しのときだけ払います。</p>
+      <div class="price-grid">
+<div class="price-card"><p class="plan">無料</p><p class="price">¥0</p><p class="sub-price">入力と確認は件数も期間も無制限</p><ul><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>質問への入力と保存</li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>画面での確認（「見本」の透かし入り）</li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>バックアップの書き出しと取り込み</li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>作れない形かどうかの判定</li></ul></div>
+<div class="price-card featured"><p class="plan">PDFの書き出し</p><p class="price">¥1,800<span class="unit"> / 1件</span></p><p class="sub-price">買い切り・更新なし（件数無制限は年額 ¥9,800）</p><ul><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>PDFの書き出し・印刷・共有</li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>一覧図と説明図の両方</li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>「見本」の透かしなし</li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>直したあとも何度でも書き出せる</li></ul></div>
+      </div>
+      <p class="promise"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>戸籍の情報を扱う画面に、広告は置きません。</p>
+      <p class="price-note">「この1件」は消耗しない買い切りで、1つの相続（被相続人の出生日と死亡日）に結びつきます。1件ずつの購入は5件までで、6件目からは件数無制限（自動更新の年額・お試しなし）をお選びください。年額は期間が終わる24時間前までにiPhoneの「設定」から解約すれば更新されません。お支払いはApp Storeを通じて行われます。価格は税込です。詳しくは<a href="/apps/souzoku-zu/terms/">利用規約</a>をご覧ください。</p>
+    </div>
+  </section>
+  <section class="block alt" aria-labelledby="faq-h">
+    <div class="container">
+      <h2 class="section-title" id="faq-h">よくある質問</h2>
+      <div class="faq">
+<details><summary>法務局に必ず受理されますか</summary><p class="a">受理を保証するものではありません。法務局の記載例の形に合わせて作りますが、提出前に、記載内容と添付する戸籍などを法務局や専門家でご確認ください。</p></details>
+<details><summary>戸籍の読み取りはできますか</summary><p class="a">できません。戸籍を見ながら、ご自身で入力します。</p></details>
+<details><summary>作れない家族の形はありますか</summary><p class="a">あります。今の配偶者との子でない子がいる場合、兄弟姉妹の子（甥・姪）が代わりに相続する場合、数次相続、再代襲などは、書き方を確かめられないため「作れません」と理由を出して止めます。相続放棄した人がいる場合は、一覧図は作れますが説明図は作れません。</p></details>
+<details><summary>機種変更したら、買った分はどうなりますか</summary><p class="a">「購入を復元」で戻せます。バックアップのファイルに購入の記録は入りません。</p></details>
+      </div>
+    </div>
+  </section>
+  <section class="cta">
+    <div class="container">
+      <h2>相続関係図は、近日公開です</h2>
+      <p>公開したら、このページからApp Storeへ進めます。</p>
+      <div data-store></div>
+    </div>
+  </section>
+  </main>
+  <footer>
+    <div class="inner">
+      <p>© 2026 motytools</p>
+      <div class="links">
+        <a href="/apps/souzoku-zu/privacy/">プライバシーポリシー</a>
+        <a href="/apps/souzoku-zu/terms/">利用規約</a>
+        <a href="/apps/">ほかのアプリ</a>
+        <a href="/">motytools.com</a>
+      </div>
+    </div>
+  </footer>
+  <script>
+    /* App Store のリンクはここ1か所だけ。公開して番号が決まったら URL を入れる（空のあいだは「近日公開」）。 */
+    var APP_STORE_URL = '';
+    (function () {
+      var apple = '<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.05 20.28c-.98.95-2.05.8-3.08.35-1.09-.46-2.09-.48-3.24 0-1.44.62-2.2.44-3.06-.35C2.79 15.25 3.51 7.59 9.05 7.31c1.35.07 2.29.74 3.08.8 1.18-.24 2.31-.93 3.57-.84 1.51.12 2.65.72 3.4 1.8-3.12 1.87-2.38 5.98.48 7.13-.57 1.5-1.31 2.99-2.54 4.09zM12.03 7.25c-.15-2.23 1.66-4.07 3.74-4.25.29 2.58-2.34 4.5-3.74 4.25z"/></svg>';
+      var html = APP_STORE_URL
+        ? '<a class="store" href="' + APP_STORE_URL + '" target="_blank" rel="noopener">' + apple + '<span><span class="sub">Download on the</span><span class="main">App Store</span></span></a>'
+        : '<span class="store soon" role="note">' + apple + '<span><span class="sub">App Store</span><span class="main">近日公開</span></span></span>';
+      var slots = document.querySelectorAll('[data-store]');
+      for (var i = 0; i < slots.length; i++) slots[i].innerHTML = html;
+    })();
+  </script>
+</body>
+</html>
