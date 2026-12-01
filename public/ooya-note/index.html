@@ -4,12 +4,12 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>家賃管理アプリ「大家ノート」｜個人大家の物件管理・賃貸経営をiPhoneで</title>
-  <meta name="description" content="家賃の入金チェック・契約の更新日・火災保険の期日・年間収支を管理できる、個人大家向けの家賃管理アプリ「大家ノート」。期日を通知し、申告前の集計をCSV・PDFで書き出せます。データは端末内保存・会員登録不要。" />
+  <meta name="description" content="家賃の入金チェック・契約の更新日・火災保険の期日・年間収支を管理できる、個人大家向けの家賃管理アプリ「大家ノート」。期日を通知し、申告前の集計をCSV・PDFで書き出せます。会員登録・ログインなし、記録はiPhoneの中だけ。月額・年額・買い切りから選べます。" />
   <meta name="keywords" content="大家ノート,賃貸管理アプリ,家賃管理,個人大家,アパート経営,家賃入金確認,契約更新管理,収支管理,不動産所得,iPhoneアプリ" />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://motytools.com/ooya-note/" />
   <meta property="og:title" content="家賃管理アプリ「大家ノート」｜個人大家の物件管理・賃貸経営をiPhoneで" />
-  <meta property="og:description" content="家賃の入金チェック・契約の更新日・火災保険の期日・年間収支を管理できる、個人大家向けの家賃管理アプリ「大家ノート」。期日を通知し、申告前の集計をCSV・PDFで書き出せます。データは端末内保存・会員登録不要。" />
+  <meta property="og:description" content="家賃の入金チェック・契約の更新日・火災保険の期日・年間収支を管理できる、個人大家向けの家賃管理アプリ「大家ノート」。期日を通知し、申告前の集計をCSV・PDFで書き出せます。会員登録・ログインなし、記録はiPhoneの中だけ。月額・年額・買い切りから選べます。" />
   <meta property="og:url" content="https://motytools.com/ooya-note/" />
   <meta property="og:site_name" content="大家ノート" />
   <meta property="og:locale" content="ja_JP" />
@@ -313,6 +313,88 @@
       padding: 3px 10px;
     }
 
+    /* ── 安心の3点（ヒーロー内） ── */
+    .assure {
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px 20px;
+      max-width: 640px;
+      margin: 24px auto 0;
+    }
+    .assure li {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-2);
+      line-height: 1.6;
+      text-align: left;
+    }
+    .assure svg { flex: none; color: var(--accent); }
+
+    /* ── この先の見通し ── */
+    .forecast {
+      margin-top: 16px;
+      border: 1px solid rgba(13,148,136,0.25);
+      background: var(--accent-soft);
+      border-radius: 16px;
+      padding: 28px;
+    }
+    .forecast .ver {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--accent-dark);
+      background: #fff;
+      border: 1px solid rgba(13,148,136,0.25);
+      border-radius: 100px;
+      padding: 3px 10px;
+      margin-bottom: 12px;
+    }
+    .forecast h3 {
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      margin-bottom: 8px;
+    }
+    .forecast p {
+      font-size: 13px;
+      color: var(--text-2);
+      line-height: 1.8;
+    }
+    .forecast .tiers {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 12px;
+      margin: 16px 0;
+    }
+    .forecast .tier {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+    }
+    .forecast .tier b {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent-dark);
+      margin-bottom: 4px;
+    }
+    .forecast .tier span {
+      font-size: 13px;
+      color: var(--text);
+      line-height: 1.7;
+    }
+    .forecast .caution {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
     /* ── PRICE ── */
     .pricing {
       background: var(--bg-2);
@@ -436,6 +518,8 @@
     @media (max-width: 600px) {
       .hero { padding: 64px 0 56px; }
       .step-grid, .feature-grid { grid-template-columns: 1fr; }
+      .assure { flex-direction: column; align-items: flex-start; width: fit-content; }
+      .forecast { padding: 24px 20px; }
       footer .inner { flex-direction: column; align-items: flex-start; }
     }
   </style><link rel="stylesheet" href="/assets/lp-shots.v1.css" />
@@ -484,7 +568,7 @@
           <path d="M10 18h4"/>
         </svg>
       </div>
-      <div><span class="badge">iOS アプリ・データは端末の中だけ</span></div>
+      <div><span class="badge">iOS アプリ・会員登録なし</span></div>
       <h1>家賃の入金、<br /><span class="accent">もう見落とさない。</span></h1>
       <p class="tagline">物件・部屋・契約を登録するだけ。毎月の家賃チェックも、更新日・保険の期日も、年間の収支も、スマホの中でいつも一目でわかります。小規模な個人大家のための賃貸管理アプリです。</p>
       <a class="store-placeholder" href="https://apps.apple.com/jp/app/id6798743723" target="_blank" rel="noopener">
@@ -494,9 +578,14 @@
           <span class="main">App Store</span>
         </span>
       </a>
-      <p class="free-note">無料でダウンロード（一部機能は月額課金のPremiumで解放（7日間無料のお試しあり））</p>
-    <!--lp-shots-hero:start--><figure class="lps-hero"><img class="lps-shot" src="/ooya-note/shots/lp-01-v1.webp" alt="ホーム画面。今月の入金状況が5件中3件入金済みと表示され、滞納の警告と直近の期日が並ぶ" width="560" height="1214" fetchpriority="high" /></figure><!--lp-shots-hero:end--></div>
-  </section><!--lp-shots:start--><section class="lps" aria-labelledby="lps-h"><div class="lps-in"><h2 id="lps-h" class="lps-title">大家ノートの画面</h2><ul class="lps-row"><li><img class="lps-shot" src="/ooya-note/shots/lp-02-v1.webp" alt="家賃の画面。部屋ごとに入金済み・未確認・一部入金が分かれ、期日を過ぎた部屋は赤で出る" width="560" height="1214" loading="lazy" decoding="async" /></li><li><img class="lps-shot" src="/ooya-note/shots/lp-03-v1.webp" alt="契約更新・火災保険・点検の期限の一覧。満了までの日数が近い順に並ぶ" width="560" height="1214" loading="lazy" decoding="async" /></li><li><img class="lps-shot" src="/ooya-note/shots/lp-04-v1.webp" alt="収支の画面。修繕費や税金などの支出と駐車場の収入を、物件ごとに月別で記録している" width="560" height="1214" loading="lazy" decoding="async" /></li><li><img class="lps-shot" src="/ooya-note/shots/lp-05-v1.webp" alt="年間レポートの画面。家賃収入・経費・不動産所得の参考額が物件別に集計されている" width="560" height="1214" loading="lazy" decoding="async" /></li></ul></div></section><!--lp-shots:end-->
+      <p class="free-note">無料でダウンロード（一部機能はPremium。月額・年額とも7日間無料のお試しあり・買い切りも選べます）</p>
+      <ul class="assure">
+        <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>会員登録・ログインなしで使える</li>
+        <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>記録はiPhoneの外に送らない</li>
+        <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>解約はiPhoneの設定から</li>
+      </ul>
+    <!--lp-shots-hero:start--><figure class="lps-hero"><img class="lps-shot" src="/ooya-note/shots/lp-01-v2.webp" alt="家賃の画面。部屋ごとに入金済み・未確認・一部入金が分かれ、期日を過ぎた部屋は赤で出る" width="560" height="1214" fetchpriority="high" /></figure><!--lp-shots-hero:end--></div>
+  </section><!--lp-shots:start--><section class="lps" aria-labelledby="lps-h"><div class="lps-in"><h2 id="lps-h" class="lps-title">大家ノートの画面</h2><ul class="lps-row lps-n5"><li><img class="lps-shot" src="/ooya-note/shots/lp-02-v2.webp" alt="この先の見通しの画面（1.0.12から）。記録から計算した20年間の手残りと年ごとの棒グラフ。予測であり税金は含まないと書いてある" width="560" height="1214" loading="lazy" decoding="async" /></li><li><img class="lps-shot" src="/ooya-note/shots/lp-03-v2.webp" alt="ホーム画面。今月の入金状況と滞納の警告、契約更新・火災保険・点検の期日が近い順に並ぶ" width="560" height="1214" loading="lazy" decoding="async" /></li><li><img class="lps-shot" src="/ooya-note/shots/lp-04-v2.webp" alt="収支の画面。修繕費やローン利息などの支出と駐車場の収入を、物件ごとに月別で記録している" width="560" height="1214" loading="lazy" decoding="async" /></li><li><img class="lps-shot" src="/ooya-note/shots/lp-05-v2.webp" alt="年間レポートの画面。家賃収入・経費・減価償却費・不動産所得の参考値が物件別に集計されている" width="560" height="1214" loading="lazy" decoding="async" /></li><li><img class="lps-shot" src="/ooya-note/shots/lp-06-v2.webp" alt="物件の一覧。物件ごとに部屋数・入居率・月の家賃が並ぶ" width="560" height="1214" loading="lazy" decoding="async" /></li></ul></div></section><!--lp-shots:end-->
 
   <section class="steps">
     <div class="container">
@@ -525,7 +614,7 @@
             <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
           </div>
           <h3>年間レポートをワンタップ</h3>
-          <p>申告前の集計や物件ごとの収支を、CSV・PDFでいつでも書き出せます。5分で終わります。</p>
+          <p>申告前の集計や物件ごとの収支を、CSV・PDFでいつでも書き出せます。</p>
         </div>
       </div>
     </div>
@@ -557,8 +646,8 @@
           <div class="feature-icon">
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
           </div>
-          <h3>申告前の集計が5分で終わる</h3>
-          <p>年間の家賃収入・経費・キャッシュフローを自動集計。申告用の参考集計としてCSV・PDFで書き出せます。</p>
+          <h3>申告前の集計を自動でまとめる</h3>
+          <p>年間の家賃収入・経費・減価償却費・キャッシュフローを自動集計。申告用の参考集計としてCSV・PDFで書き出せます。</p>
           <span class="plan-tag">Premium</span>
         </div>
 
@@ -574,8 +663,8 @@
           <div class="feature-icon">
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
           </div>
-          <h3>領収書もまとめて保存</h3>
-          <p>修繕費や管理費の領収書を撮影してそのまま記録に添付。経費の証跡も端末の中にまとまります。</p>
+          <h3>領収書も書類もまとめて保管</h3>
+          <p>修繕費や管理費の領収書は、撮影してそのまま記録に添付。契約書・保険証券・重要事項説明書などの書類も、物件や契約ごとに写真で保管できます。</p>
           <span class="plan-tag">Premium</span>
         </div>
 
@@ -583,18 +672,46 @@
           <div class="feature-icon">
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
           </div>
-          <h3>データは、あなたの端末の中だけ</h3>
-          <p>入居者情報や収支はすべて端末内にのみ保存。会員登録もクラウドへの送信も必要ありません。</p>
+          <h3>会員登録なし。記録はiPhoneの中だけ</h3>
+          <p>会員登録もログインもありません。入居者の情報や収支の記録はiPhoneの外に送らないので、営業の電話やメールが来ることもありません。</p>
         </div>
 
         <div class="feature">
           <div class="feature-icon">
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7"/><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/></svg>
           </div>
-          <h3>機種変更もこわくない</h3>
-          <p>設定画面からデータをまるごとファイルに書き出せます。新しい端末で読み込めば、そのまま続きから使えます。</p>
+          <h3>写真ごとバックアップ。機種変更もこわくない</h3>
+          <p>領収書や書類の写真も入った1つのファイルに、データをまるごと書き出せます。新しいiPhoneで読み込めば、そのまま続きから使えます。設定画面に機種変更のときの手順も載せています。</p>
         </div>
 
+        <div class="feature">
+          <div class="feature-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="5" rx="1"/><path d="M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8"/><path d="M10 12h4"/></svg>
+          </div>
+          <h3>売却した物件は「保管」で残せる</h3>
+          <p>売却・手放した物件は、記録を消さずに保管できます。お知らせや未入金の集計からは外れ、年間レポートとCSV・PDFにはそのまま入ります。あとから元に戻すこともできます。</p>
+        </div>
+
+        <div class="feature">
+          <div class="feature-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="14" height="14" rx="4"/><circle cx="18" cy="6" r="3"/></svg>
+          </div>
+          <h3>アイコンに未入金の件数</h3>
+          <p>今月までの家賃で、まだ入金を確認できていない件数をアプリのアイコンに数字で出します。アプリを開かなくても残りに気づけます（通知を許可している場合。数字はアプリを開いたときに更新されます）。</p>
+        </div>
+
+      </div>
+
+      <div class="forecast" id="forecast">
+        <span class="ver">バージョン 1.0.12 から</span>
+        <h3>この先の見通し</h3>
+        <p>家賃・経費・固定資産税・ローン・減価償却の記録から、何年か先までの手残りを自動で計算します。開いたときに結果が出て、変えたい前提だけ変えられます。計算はiPhoneの中で行い、外には何も送りません。</p>
+        <div class="tiers">
+          <div class="tier"><b>無料</b><span>1年目の手残りと内訳</span></div>
+          <div class="tier"><b>Premium</b><span>2年目から先の年ごとの見通し、前提の変更、ローン・大きな修繕の予定</span></div>
+        </div>
+        <p class="caution">予測であり結果を約束するものではありません。税金は含みません。</p>
+        <p>バージョン1.0.12はApp Storeの審査中です。公開され次第、アプリを更新するとお使いいただけます。</p>
       </div>
     </div>
   </section>
@@ -608,22 +725,22 @@
           <p class="plan">無料</p>
           <p class="price">¥0</p>
           <p class="sub-price">ずっと無料</p>
-          <p class="desc">1物件・3室まで。家賃チェック・期日通知・収支記録など、基本の機能はすべて無料で使えます。</p>
+          <p class="desc">1物件・3室まで。家賃チェック・期日通知・収支記録・写真ごとのバックアップ・売却した物件の保管が使えます。</p>
         </div>
         <div class="price-card featured">
           <p class="plan">Premium <span class="recommend">おすすめ</span></p>
           <p class="price">¥980<span class="unit">/月</span></p>
           <p class="sub-price">年額¥9,800（月あたり¥817）・月額・年額とも7日間無料でお試し</p>
-          <p class="desc">物件・部屋は無制限。領収書写真の保存、申告用の年間レポート・CSV/PDF出力が使えます。</p>
+          <p class="desc">物件・部屋は無制限。領収書の写真と書類の保管、申告用の年間レポート・CSV/PDF出力、この先の見通しの2年目以降（1.0.12から）が使えます。解約はiPhoneの設定からできます。</p>
         </div>
         <div class="price-card">
-          <p class="plan">買い切り</p>
-          <p class="price">¥19,800</p>
-          <p class="sub-price">一度の購入でずっと</p>
-          <p class="desc">月額・年額と同じ機能を、更新なしで使い続けられます。</p>
+          <p class="plan">ずっと使えるプラン</p>
+          <p class="price">¥19,800<span class="unit">/買い切り</span></p>
+          <p class="sub-price">自動更新なし・解約の手続きは不要</p>
+          <p class="desc">サブスクが苦手な方へ。一度のお支払いで、月額・年額と同じPremiumの機能をずっと使えます。追加の請求はありません。</p>
         </div>
       </div>
-      <p class="price-note">月額・年額のサブスクリプションは自動更新です（買い切りは更新されません）。現在の期間終了の24時間前までにApp Storeの設定から解約すれば、次回の更新は行われません。価格は税込表示です。</p>
+      <p class="price-note">月額・年額は7日間の無料お試しのあと自動更新されます（お試しははじめての方のみ）。現在の期間終了の24時間前までにiPhoneの「設定」から解約すれば、次回の更新は行われません。買い切りの「ずっと使えるプラン」は自動更新されず、解約の手続きも要りません。価格は税込表示です。</p>
     </div>
   </section>
 

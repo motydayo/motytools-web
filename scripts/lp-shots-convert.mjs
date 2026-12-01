@@ -10,7 +10,7 @@ for (const [slug, app] of Object.entries(cfg.apps)) {
   const out = path.join('public', slug, 'shots');
   fs.mkdirSync(out, { recursive: true });
   for (let i = 0; i < app.shots.length; i++) {
-    const dest = path.join(out, `lp-${String(i + 1).padStart(2, '0')}-v1.webp`);
+    const dest = path.join(out, `lp-${String(i + 1).padStart(2, '0')}-v${app.ver || 1}.webp`);
     let q = 80, buf;
     do { buf = await sharp(path.join(root, app.shots[i].src)).resize({ width: 560 }).webp({ quality: q }).toBuffer(); q -= 6; } while (buf.length > 140000 && q > 40);
     fs.writeFileSync(dest, buf);

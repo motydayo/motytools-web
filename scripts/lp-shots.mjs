@@ -13,7 +13,8 @@ const HSTART = '<!--lp-shots-hero:start-->', HEND = '<!--lp-shots-hero:end-->';
 const MAX_BYTES = 150 * 1024;
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 const lpPath = (slug) => path.join(PUB, slug, 'index.html');
-const files = (slug, n) => Array.from({ length: n }, (_, i) => `/${slug}/shots/lp-${String(i + 1).padStart(2, '0')}-v1.webp`);
+// 画像を差し替えるときは data/lp-shots.json の ver を上げてファイル名を変える（同名の上書きは古い画像が残る）
+const files = (slug, n, ver = 1) => Array.from({ length: n }, (_, i) => `/${slug}/shots/lp-${String(i + 1).padStart(2, '0')}-v${ver}.webp`);
 
 async function imgTag(url, alt, attrs) {
   const m = await sharp(path.join(PUB, url)).metadata();
@@ -28,7 +29,7 @@ async function inject() {
     // 既存ブロックと、旧版の飾り画像を外す
     html = html.replace(new RegExp(`${HSTART}[\\s\\S]*?${HEND}`), '').replace(new RegExp(`\\s*${START}[\\s\\S]*?${END}`), '');
     if (!html.includes('/assets/lp-shots.v1.css')) html = html.replace('</head>', '  <link rel="stylesheet" href="/assets/lp-shots.v1.css" />\n</head>');
-    const urls = files(slug, app.shots.length);
+    const urls = files(slug, app.shots.length, app.ver);
     // ヒーロー内に代表の1枚（hero:false のページは本文の頭に全部並べる）
     const heroN = app.hero ? 1 : 0;
     const secEnd = html.indexOf('</section>', html.indexOf('<section'));

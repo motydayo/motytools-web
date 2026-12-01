@@ -17,13 +17,14 @@
       ]
     },
     "ooya-note": {
-      "name": "大家ノート", "hero": true,
+      "name": "大家ノート", "hero": true, "ver": 2,
       "shots": [
-        {"src": "ooya-note/APP_IPHONE_67/03.png", "alt": "ホーム画面。今月の入金状況が5件中3件入金済みと表示され、滞納の警告と直近の期日が並ぶ"},
-        {"src": "ooya-note/APP_IPHONE_67/01.png", "alt": "家賃の画面。部屋ごとに入金済み・未確認・一部入金が分かれ、期日を過ぎた部屋は赤で出る"},
-        {"src": "ooya-note/APP_IPHONE_67/04.png", "alt": "契約更新・火災保険・点検の期限の一覧。満了までの日数が近い順に並ぶ"},
-        {"src": "ooya-note/APP_IPHONE_67/05.png", "alt": "収支の画面。修繕費や税金などの支出と駐車場の収入を、物件ごとに月別で記録している"},
-        {"src": "ooya-note/APP_IPHONE_67/02.png", "alt": "年間レポートの画面。家賃収入・経費・不動産所得の参考額が物件別に集計されている"}
+        {"src": "ooya-note/store/appstore-1.0.11/6.7/01.png", "alt": "家賃の画面。部屋ごとに入金済み・未確認・一部入金が分かれ、期日を過ぎた部屋は赤で出る"},
+        {"src": "ooya-note/store/appstore-1.0.12/6.7/forecast.png", "alt": "この先の見通しの画面（1.0.12から）。記録から計算した20年間の手残りと年ごとの棒グラフ。予測であり税金は含まないと書いてある"},
+        {"src": "ooya-note/store/appstore-1.0.10/6.7/03.png", "alt": "ホーム画面。今月の入金状況と滞納の警告、契約更新・火災保険・点検の期日が近い順に並ぶ"},
+        {"src": "ooya-note/store/appstore-1.0.10/6.7/04.png", "alt": "収支の画面。修繕費やローン利息などの支出と駐車場の収入を、物件ごとに月別で記録している"},
+        {"src": "ooya-note/store/appstore-1.0.10/6.7/02.png", "alt": "年間レポートの画面。家賃収入・経費・減価償却費・不動産所得の参考値が物件別に集計されている"},
+        {"src": "ooya-note/store/appstore-1.0.10/6.7/06.png", "alt": "物件の一覧。物件ごとに部屋数・入居率・月の家賃が並ぶ"}
       ]
     },
     "apps/tsukulog": {
