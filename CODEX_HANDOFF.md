@@ -180,3 +180,11 @@
 - `yachin-kanri-app-erabikata` の下書きを外して公開。アイキャッチは画像生成で作成（文字「家賃の管理」「motytools」、後載せなしを記録で確認）。大家ノートの料金を 1.0.10（11/26配信）の店頭表記に合わせ、買い切り19,800円を追記。publishedAt/updatedAt は 2026-11-26。
 - 文中リンク: yachin-kanrihyo-template の文末にあった noindex の比較記事へのリンクを、新記事宛てに差し替え。
 - 残り: `gessha-kanri-app-erabikata`（指示文は app-articles/eyecatch/batch-2026-11-23/）と、9bc1268 の下書き3本（gessha-kanri-hajimekata・shomikigen-kireru-mae-kotsu・yachin-kanri-hajimekata）はアイキャッチ未作成で draft のまま。レッスン手帳も買い切りが入ったかを店頭で確かめてから出す。
+
+## 2026-12-01 大家ノートの紹介ページを 1.0.12 に合わせて更新・公開
+- `public/ooya-note/index.html`: 買い切り「ずっと使えるプラン」（自動更新なし・解約不要）、売却した物件の保管、写真ごとのバックアップと機種変更、書類の保管（Premium）、アイコンの未入金の件数、「この先の見通し」（1.0.12 から・審査中と明記・断り書きつき）を追加。ヒーローに「会員登録なし／外に送らない／解約は設定から」の3点。「5分で終わる」は外した。
+- 画像は6枚に差し替え（`shots/lp-0N-v2.webp`。元は ooya-note/store の appstore-1.0.10〜1.0.12 の 6.7）。`data/lp-shots.json` に `ver` を足せるようにした（`scripts/lp-shots.mjs`・`lp-shots-convert.mjs`。無ければ従来どおり v1）。
+- privacy・terms: 書類の写真（端末内のみ・ライブラリ全体は求めない）、写真入りバックアップ、月額・年額ともお試し、買い切り、見通しの断り書き。最終改定日 2026-12-01。
+- 公開: `npm run deploy` 済み。本番で LP・privacy・terms・画像6枚 200、ヘッダー5種、sitemap 438件すべて 200、390px・360px で横はみ出しなし。
+- 知っておくこと: この作業フォルダは枝 `lp-pricing-1124`（main より先。main は取り込み済みの祖先）。本番はこの枝から出している。node_modules が消えていたので `npm ci` で入れ直した。
+- 残り: 1.0.12 が公開されたら見通しの節の「審査中です」の1文を外す。
