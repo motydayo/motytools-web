@@ -165,6 +165,50 @@ const example = calcFukuri(0, 30000, 5, 20, 'nisa');
       例えば初期投資0円・毎月3万円・想定利回り年5%で20年間積み立てると、元本合計は720万円ですが、複利の効果で最終資産額は約{example ? fmtMan(example.finalValue) : '1,233万円'}まで増える計算になります（運用収益は約{example ? fmtMan(example.unyouEki) : '513万円'}）。
     </p>
 
+    <h2 id="tanpuku">単利と複利の違い</h2>
+    <p>
+      単利は元本にだけ利息がつきます。複利は「元本＋利息」に次の利息がつくため、年数が経つほど差が広がります。元本100万円・年利5%の場合の比較です。
+    </p>
+    <div class="table-wrap">
+      <table class="table">
+        <thead>
+          <tr><th>経過年数</th><th class="num">単利</th><th class="num">複利</th><th class="num">差額</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>5年</td><td class="num">125.0万円</td><td class="num">127.6万円</td><td class="num">+2.6万円</td></tr>
+          <tr><td>10年</td><td class="num">150.0万円</td><td class="num">162.9万円</td><td class="num">+12.9万円</td></tr>
+          <tr><td>20年</td><td class="num">200.0万円</td><td class="num">265.3万円</td><td class="num">+65.3万円</td></tr>
+          <tr><td>30年</td><td class="num">250.0万円</td><td class="num">432.2万円</td><td class="num">+182.2万円</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>
+      30年で差額は182万円。期間が長いほど複利の効果が大きくなることがわかります。
+    </p>
+
+    <h2 id="rule72">72の法則</h2>
+    <p>
+      「72の法則」は、複利で元本が2倍になるまでの年数をざっくり求める計算式です。<strong>72 ÷ 年利（%） = 2倍になるまでの年数</strong>で求まります。
+    </p>
+    <div class="table-wrap">
+      <table class="table">
+        <thead>
+          <tr><th>年利</th><th class="num">2倍になるまでの年数</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>1%</td><td class="num">約72年</td></tr>
+          <tr><td>2%</td><td class="num">約36年</td></tr>
+          <tr><td>3%</td><td class="num">約24年</td></tr>
+          <tr><td>5%</td><td class="num">約14.4年</td></tr>
+          <tr><td>7%</td><td class="num">約10.3年</td></tr>
+          <tr><td>10%</td><td class="num">約7.2年</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>
+      たとえば年利5%なら72÷5=14.4年で元本が2倍に。投資先を比べるときの目安として使えます。
+    </p>
+
     <h2 id="nisa">新NISAとの関係</h2>
     <p>
       新NISAの年間投資枠は、つみたて投資枠120万円と成長投資枠240万円を合わせた最大360万円です。毎月の積立額に換算すると月30万円が上限の目安になります。また、生涯にわたって非課税で保有できる上限額（生涯投資枠）は1,800万円と定められています。積立額がこれらの上限に近づく場合は、複数の口座や制度の組み合わせを検討する必要があります。

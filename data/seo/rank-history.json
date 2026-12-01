@@ -181,6 +181,107 @@
         }
       },
       "unregistered": []
+    },
+    {
+      "recordedAt": "2026-12-02",
+      "startDate": "2026-11-02",
+      "endDate": "2026-11-29",
+      "days": 28,
+      "totalRows": 0,
+      "totalQueries": 0,
+      "rows": {
+        "手取り 計算": {
+          "position": null,
+          "impressions": 0,
+          "clicks": 0,
+          "page": null
+        },
+        "heic jpg 変換": {
+          "position": null,
+          "impressions": 0,
+          "clicks": 0,
+          "page": null
+        },
+        "複利 計算": {
+          "position": null,
+          "impressions": 0,
+          "clicks": 0,
+          "page": null
+        },
+        "住宅ローン シミュレーション": {
+          "position": null,
+          "impressions": 0,
+          "clicks": 0,
+          "page": null
+        },
+        "qrコード 作成 無料": {
+          "position": null,
+          "impressions": 0,
+          "clicks": 0,
+          "page": null
+        },
+        "年齢 計算": {
+          "position": null,
+          "impressions": 0,
+          "clicks": 0,
+          "page": null
+        },
+        "西暦 和暦 変換": {
+          "position": null,
+          "impressions": 0,
+          "clicks": 0,
+          "page": null
+        },
+        "画像 圧縮": {
+          "position": null,
+          "impressions": 0,
+          "clicks": 0,
+          "page": null
+        },
+        "電気代 計算": {
+          "position": null,
+          "impressions": 0,
+          "clicks": 0,
+          "page": null
+        },
+        "1rm 計算": {
+          "position": null,
+          "impressions": 0,
+          "clicks": 0,
+          "page": null
+        },
+        "営業日 計算": {
+          "position": null,
+          "impressions": 0,
+          "clicks": 0,
+          "page": null
+        },
+        "文字数 カウント": {
+          "position": null,
+          "impressions": 0,
+          "clicks": 0,
+          "page": null
+        },
+        "減価償却 計算": {
+          "position": null,
+          "impressions": 0,
+          "clicks": 0,
+          "page": null
+        },
+        "パーセント 計算": {
+          "position": null,
+          "impressions": 0,
+          "clicks": 0,
+          "page": null
+        },
+        "日数 計算": {
+          "position": null,
+          "impressions": 0,
+          "clicks": 0,
+          "page": null
+        }
+      },
+      "unregistered": []
     }
   ]
 }
