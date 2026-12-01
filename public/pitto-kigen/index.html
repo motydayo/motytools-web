@@ -336,6 +336,28 @@
       line-height: 1.75;
     }
 
+    /* ── NEXT（次の版で加わる機能） ── */
+    .features.next { padding-top: 0; }
+    .features.next .section-title { margin-bottom: 12px; }
+    .section-lead {
+      max-width: 560px;
+      margin: 0 auto 36px;
+      font-size: 13px;
+      color: var(--text-2);
+      line-height: 1.8;
+      text-align: center;
+    }
+    .feature-grid.two {
+      grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+    }
+    .next-note {
+      margin-top: 20px;
+      font-size: 12px;
+      color: var(--text-3);
+      line-height: 1.8;
+      text-align: center;
+    }
+
     /* ── PRICE ── */
     .pricing {
       background: var(--bg-2);
@@ -599,10 +621,54 @@
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
           </div>
           <h3>プライバシー第一</h3>
-          <p>ふだんのデータは端末の中だけに保存。「家族と共有」で世帯を作る・参加したときだけ、その間の在庫が家族と共有するためにクラウドに保存されます。</p>
+          <p>ふだんのデータは端末の中だけに保存。「家族と共有」で世帯を作る・参加したときだけ、その間の在庫（1.4.0からは買い物リストも）が家族と共有するためにクラウドに保存されます。</p>
         </div>
 
       </div>
+    </div>
+  </section>
+
+  <section class="features next" id="shopping">
+    <div class="container">
+      <p class="section-label">バージョン 1.4.0 から</p>
+      <h2 class="section-title">買い物リストが加わります。</h2>
+      <p class="section-lead">バージョン1.4.0で加わる機能です。1.4.0はこれから公開する版で、App Storeで1.4.0に更新すると使えるようになります。</p>
+      <div class="feature-grid two">
+
+        <div class="feature">
+          <div class="feature-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9.5 12 3l9 6.5V20a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/><path d="m9 14 2 2 4-4"/></svg>
+          </div>
+          <h3>家にある数と期限が見える</h3>
+          <p>買う物が家にあると、リストの行に「家に2個・あと3日」と出ます。家にあるのに買ってしまう、を防げます。名前が似た別の品に当たることがあるので、行を押すと家にある物の内訳を確かめられます。</p>
+        </div>
+
+        <div class="feature">
+          <div class="feature-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg>
+          </div>
+          <h3>使い切ったら、ひと押しでリストへ</h3>
+          <p>最後の1個を使ったときに出る知らせの「買い物リストへ」を押すだけ。品名を入力して足すことも、最近使い切った物から選んで足すこともできます。</p>
+        </div>
+
+        <div class="feature">
+          <div class="feature-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg>
+          </div>
+          <h3>買ったら、そのまま在庫へ</h3>
+          <p>買った物に印をつけて「在庫に入れる」を押すと、1品ずつ賞味期限を入れて在庫に登録できます。品名を打ち直す必要はありません。</p>
+        </div>
+
+        <div class="feature">
+          <div class="feature-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          </div>
+          <h3>家族と同じリストを使える</h3>
+          <p>「家族と共有」を使っている間は、買い物リストも家族と共有されます。共有している間は、在庫と同じくリストもクラウドに保存されます。</p>
+        </div>
+
+      </div>
+      <p class="next-note">買い物リストは無料で使えます。ピッと期限プラスでは、使い切った物を自動でリストに入れる設定も選べます。</p>
     </div>
   </section>
 
@@ -615,13 +681,13 @@
           <p class="plan">無料</p>
           <p class="price">¥0</p>
           <p class="sub-price">ずっと無料</p>
-          <p class="desc">食品を30件まで登録できます。バーコード・期限の読み取り、通知、家族との共有など、基本の機能は無料で使えます（画面の下に広告が表示されます）。会員登録もログインも不要です。</p>
+          <p class="desc">食品を30件まで登録できます。バーコード・期限の読み取り、通知、家族との共有など、基本の機能は無料で使えます（画面の下に広告が表示されます）。1.4.0から加わる買い物リストも無料です。会員登録もログインも不要です。</p>
         </div>
         <div class="price-card featured">
           <p class="plan">ピッと期限プラス <span class="recommend">おすすめ</span></p>
           <p class="price">¥600</p>
           <p class="sub-price">買い切り・一度の購入でずっと</p>
-          <p class="desc">登録できる件数が無制限になります。月額課金ではなく、更新はありません。</p>
+          <p class="desc">登録できる件数が無制限になります。1.4.0からは、使い切った物を自動で買い物リストに入れる設定も使えます。月額課金ではなく、更新はありません。</p>
         </div>
       </div>
     </div>
