@@ -196,3 +196,9 @@
 - ピッと期限に利用規約のページは無い（/terms/pitto-kigen は 404・アプリも参照していない）。
 - 公開: `npm run deploy` 相当（build → wrangler deploy）済み。本番で 3ページ 200、ヘッダー5種、sitemap 438件すべて 200、375px で横はみ出しなし。コミット af59dd2、枝 lp-pricing-1124 を push 済み。
 - 残り: 1.4.0 が公開されたら、節の「これから公開する版」の1文と各所の「1.4.0から」を外す。紹介画像を買い物リストに差し替えるかは未決。
+
+## 2026-12-03 週次: 月謝管理アプリの選び方を公開
+- `gessha-kanri-app-erabikata` の下書きを外して公開（publishedAt/updatedAt 2026-12-03）。アイキャッチは画像生成（文字「月謝の管理」「motytools」、後載せなしを記録で確認）。
+- 他社5本とレッスン手帳を 12/3 に App Store で再確認: 最終更新日（おけいこ月謝帳 11/25・月謝袋アプリ 12/1・レッスン手帳 12/2）、月謝袋アプリのアプリ内購入名（プレミアム 買い切り2,800円など）、レッスン手帳の買い切り9,800円と回数券（1.0.10）を反映。
+- 文中リンク: gessha-kanrihyo-excel の文末の noindex 比較記事宛てリンクを新記事宛てに差し替え。
+- 残り: 下書き3本（gessha-kanri-hajimekata・shomikigen-kireru-mae-kotsu・yachin-kanri-hajimekata）はアイキャッチ未作成で draft のまま。gessha-kanrihyo-excel ほかのレッスン手帳の料金の記述に買い切り9,800円が未反映。
