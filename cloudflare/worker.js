@@ -33,6 +33,25 @@ const REWRITES = {
   '/uchino-hachu/guidelines/': '/reptile-sns/guidelines/',
 };
 
+// 数える転送リンク（2026-12-09）。プロフィールに貼り、押された数をアプリ別・日別に数えてから先へ飛ばす。
+// 行き先はここに書いたものだけ（知らない目印は404。よそへの転送に悪用されないように）。
+// 数の確認は scripts/go-stats.sh。
+const SSF_LINE = 'https://line-jump-609325633353.asia-northeast1.run.app/r/test_manual';
+const GO_LINKS = {
+  ig: SSF_LINE, // 現場のしごと図鑑 インスタ
+  tt: SSF_LINE, // 同 TikTok
+  yt: SSF_LINE, // 同 YouTube
+};
+const NOT_A_PERSON = /bot|crawl|spider|facebookexternalhit|meta-externalagent|preview|curl|wget|python|headless|httpclient|okhttp/i;
+
+async function countClick(env, key) {
+  if (!env.GO_COUNT) return;
+  const day = new Date(Date.now() + 9 * 3600 * 1000).toISOString().slice(0, 10); // 日本時間の日付
+  const k = `go:${key}:${day}`;
+  const now = parseInt((await env.GO_COUNT.get(k)) || '0', 10);
+  await env.GO_COUNT.put(k, String(now + 1));
+}
+
 function withHeaders(res, extra = {}) {
   const out = new Response(res.body, res);
   for (const [k, v] of Object.entries({ ...SECURITY_HEADERS, ...extra })) out.headers.set(k, v);
@@ -52,7 +71,7 @@ async function servePost(id) {
 }
 
 export default {
-  async fetch(request, env) {
+  async fetch(request, env, ctx) {
     const url = new URL(request.url);
 
     // www と古い vercel.app は本体へ（試し用の workers.dev はそのまま配る）
@@ -61,6 +80,18 @@ export default {
     }
 
     const path = url.pathname;
+
+    const go = path.match(/^\/go\/([a-z0-9_-]+)\/?$/);
+    if (go) {
+      const dest = GO_LINKS[go[1]];
+      if (!dest) return withHeaders(new Response('Not found', { status: 404 }));
+      const ua = request.headers.get('user-agent') || '';
+      if (request.method === 'GET' && ua && !NOT_A_PERSON.test(ua)) ctx.waitUntil(countClick(env, go[1]));
+      return withHeaders(new Response(null, {
+        status: 302,
+        headers: { Location: dest, 'Cache-Control': 'no-store' },
+      }));
+    }
     if (REDIRECTS[path]) {
       const to = REDIRECTS[path].startsWith('http') ? REDIRECTS[path] : `https://motytools.com${REDIRECTS[path]}`;
       return withHeaders(Response.redirect(to, 302));

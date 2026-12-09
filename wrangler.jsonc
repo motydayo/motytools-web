@@ -13,6 +13,8 @@
     "run_worker_first": true
   },
   "workers_dev": true,
+  // /go/<目印> の転送で、押された数を日ごとに数える置き場（2026-12-09）
+  "kv_namespaces": [{ "binding": "GO_COUNT", "id": "f66820a2ced544a3a9947bcc1951a640" }],
   "routes": [
     { "pattern": "motytools.com/*", "zone_name": "motytools.com" },
     { "pattern": "www.motytools.com/*", "zone_name": "motytools.com" }
